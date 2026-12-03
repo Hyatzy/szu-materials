@@ -1,0 +1,238 @@
+% 实验后部分：五、数据处理 —— 七、思考题，以及批阅栏
+% 五从新的一页开头，完整版前几页与预习版逐页相同
+\clearpage
+\MainHead{五、数据处理}
+\SubHead{（1）实验前准备}
+\ItemHead{1. 实验连线：}
+\Let{a.}{\B{发射/接受：}接到超声波探头}
+\Let{b.}{\B{射频：}接到示波器 1 通道（或者 2 通道）}
+\Let{c.}{\B{触发：}接到示波器的外触发（外触发在示波器后面）}
+\Let{d.}{\B{衰减：}接直探头的时候调到约 70 到 90；接斜探头的时候调到约 20–50}
+\FigTwo{fig15a.jpg}{fig15b.jpg}{170}{图15 正确连线及调节衰减至 77}
+\ItemHead{2. 参数设定：}
+\Fig[width=300bp]{fig16.jpg}{图16 示波器参数设定}
+
+\SubHead{（2）纵波速度测量}
+\ContPara{$t_1$、$t_2$ 为试件底部第一次、第二次回波的时刻，$\Delta t=t_2-t_1$ 为两次回波的时间间隔。测量得：$d=5.95\,\mathrm{cm}$}
+\Tab{表1 纵波声速的测量数据}{%
+\begin{tabular}{|T{50}|T{58}|T{58}|T{58}|T{50}|T{58}|T{58}|T{58}|}\hline
+测量次数 & $t_1$（$\upmu$s） & $t_2$（$\upmu$s） & $\Delta t$（$\upmu$s） & 测量次数 & $t_1$（$\upmu$s） & $t_2$（$\upmu$s） & $\Delta t$（$\upmu$s）\\\hline
+1 & 19.2 & 38.0 & 18.8 & 6 & 18.8 & 38.2 & 19.4\\\hline
+2 & 19.0 & 37.6 & 18.6 & 7 & 19.0 & 38.4 & 19.4\\\hline
+3 & 19.2 & 38.4 & 19.2 & 8 & 18.8 & 38.2 & 19.4\\\hline
+4 & 18.8 & 38.0 & 19.2 & 9 & 19.0 & 38.0 & 19.0\\\hline
+5 & 18.8 & 38.2 & 19.4 &  &  &  & \\\hline
+\multicolumn{6}{|c|}{平均值} & \multicolumn{2}{c|}{19.16}\\\hline
+\end{tabular}}
+\LeadPara{0}{由纵波计算公式：}
+\EqNoNum{v_l=\frac{2d}{\overline{\Delta t}}}
+\LeadPara{0}{由平均值公式：}
+\EqNoNum{\overline{\Delta t}=\frac{\Delta t_1+\Delta t_2+\cdots+\Delta t_9}{9}=19.16\,\upmu\mathrm{s}}
+\ContPara{得：$V_{\text{纵}}=6212.3\,\mathrm{m/s}$}
+\ContPara{查阅资料可得：在铝块中，纵波（纵波是指质点的振动方向与传播方向同轴的波）\B{速度约为 6420\,m/s}。}
+\LeadPara{0}{由相对误差计算公式：}
+\EqNoNum{\Delta=\frac{\left|V\Avg-V\Std\right|}{V\Std}}
+\ContPara{得：$\Delta_{\text{纵}}=3.24\%$}
+\ContPara{相对误差较小，说明实验结果较为准确合理。}
+\Fig[width=300bp]{fig17.jpg}{图17 示波器的回波图}
+
+\SubHead{（3）横波速度的测量}
+\Num{1.}{$t_1$、$t_2$ 为试件侧边小圆柱面、大圆柱面回波的时刻，$\Delta t=t_2-t_1$ 为两者的时间间隔。}
+\Num{2.}{找到超声波回波最大的位置。}
+\Tab{表2 横波声速的测量数据}{%
+\begin{tabular}{|T{50}|T{58}|T{58}|T{58}|T{50}|T{58}|T{58}|T{58}|}\hline
+测量次数 & $t_1$（$\upmu$s） & $t_2$（$\upmu$s） & $\Delta t$（$\upmu$s） & 测量次数 & $t_1$（$\upmu$s） & $t_2$（$\upmu$s） & $\Delta t$（$\upmu$s）\\\hline
+1 & 43.9 & 62.7 & 18.8 & 4 & 43.3 & 62.0 & 18.7\\\hline
+2 & 43.1 & 61.6 & 18.5 & 5 & 42.5 & 61.1 & 18.6\\\hline
+3 & 43.5 & 62.1 & 18.6 & 6 & 43.5 & 61.7 & 18.2\\\hline
+\multicolumn{6}{|c|}{平均值} & \multicolumn{2}{c|}{18.57}\\\hline
+\end{tabular}}
+\LeadPara{0}{试件中横波声速：}
+\EqNoNum{v_S=\frac{2(R_2-R_1)}{\Delta t}=\frac{H}{\Delta t}}
+\LeadPara{0}{由平均值公式：}
+\EqNoNum{\overline{\Delta t}=\frac{\Delta t_1+\Delta t_2+\cdots+\Delta t_6}{6}=18.57\,\upmu\mathrm{s}}
+\ContPara{其中 $H=2(R_2-R_1)=5.97\,\mathrm{cm}$，得：$V_{\text{横}}=3215.4\,\mathrm{m/s}$}
+\ContPara{查阅资料可得：在铝块中，横波（剪切波）速度约为 \Q{3040}{m/s}。}
+\LeadPara{0}{由相对误差计算公式：}
+\EqNoNum{\Delta=\frac{\left|V\Avg-V\Std\right|}{V\Std}}
+\ContPara{得：$\Delta_{\text{横}}=5.77\%$}
+\ContPara{相对误差较小，说明实验结果较为准确合理。}
+
+\SubHead{（4）A、B、C 孔的深度测量}
+\par\addvspace{3bp}\noindent\begin{minipage}{\linewidth}\centering
+\setlength{\unitlength}{1bp}%
+\begin{picture}(330,133.3)
+\put(0,0){\includegraphics[width=330bp]{figures/fig18.jpg}}
+\put(76,68){\makebox(0,0){\fontsize{20bp}{20bp}\selectfont A}}
+\put(165,22){\makebox(0,0){\fontsize{20bp}{20bp}\selectfont B}}
+\put(240,58){\makebox(0,0){\fontsize{20bp}{20bp}\selectfont C}}
+\end{picture}
+\Caption{图18 ABC 三孔的具体位置图}\end{minipage}\par\addvspace{3bp}
+% 6 次测量的横排表
+\newcommand{\HoleTab}[8]{\Tab{#1}{%
+\begin{tabular}{|T{62}|T{40}|T{40}|T{40}|T{40}|T{40}|T{40}|T{50}|}\hline
+测量次数 & 1 & 2 & 3 & 4 & 5 & 6 & 平均值\\\hline
+$\Delta t$（$\upmu$s） & #2 & #3 & #4 & #5 & #6 & #7 & #8\\\hline
+\end{tabular}}}
+\Num{1.}{$\Delta t$ 为试件底部回波和 A 孔反射回波之间的时间间隔。测量得：$H_{\text{A标}}=2.00\,\mathrm{cm}$}
+\HoleTab{表3 A 孔深度的测量数据}{6.2}{6.6}{6.0}{6.5}{6.6}{6.1}{6.33}
+\LeadPara{0}{试件中 A 孔的深度为：}
+\EqNoNum{H_{\mathrm{A}}=\frac{v_L\cdot\Delta t}{2}}
+\ContPara{得：$H_{\mathrm{A}}=1.967\,\mathrm{cm}$}
+\LeadPara{0}{由相对误差计算公式：}
+\EqNoNum{\Delta=\frac{\left|H\Avg-H\Std\right|}{H\Std}}
+\ContPara{得：$\Delta_{\mathrm{A}}=1.64\%$}
+\ContPara{相对误差很小，说明实验结果准确合理。}
+\par\addvspace{6bp}\Num{2.}{$\Delta t$ 为试件底部回波和 B 孔反射回波之间的时间间隔。测量得：$H_{\text{B标}}=5.00\,\mathrm{cm}$}
+\HoleTab{表4 B 孔深度的测量数据}{15.4}{15.3}{15.4}{15.5}{15.4}{15.6}{15.43}
+\LeadPara{0}{试件中 B 孔的深度为：}
+\EqNoNum{H_{\mathrm{B}}=\frac{v_L\cdot\Delta t}{2}}
+\ContPara{得：$H_{\mathrm{B}}=4.794\,\mathrm{cm}$}
+\LeadPara{0}{由相对误差计算公式：}
+\EqNoNum{\Delta=\frac{\left|H\Avg-H\Std\right|}{H\Std}}
+\ContPara{得：$\Delta_{\mathrm{B}}=4.12\%$}
+\ContPara{相对误差较小，说明实验结果较为准确合理。}
+\par\addvspace{6bp}\Num{3.}{$\Delta t$ 为试件底部回波和 C 孔反射回波之间的时间间隔。测量得：$H_{\text{C标}}=3.00\,\mathrm{cm}$}
+\HoleTab{表5 C 孔深度的测量数据}{8.8}{8.7}{8.9}{8.6}{8.8}{8.8}{8.77}
+\LeadPara{0}{试件中 C 孔的深度为：}
+\EqNoNum{H_{\mathrm{C}}=\frac{v_L\cdot\Delta t}{2}}
+\ContPara{得：$H_{\mathrm{C}}=2.723\,\mathrm{cm}$}
+\LeadPara{0}{由相对误差计算公式：}
+\EqNoNum{\Delta=\frac{\left|H\Avg-H\Std\right|}{H\Std}}
+\ContPara{得：$\Delta_{\mathrm{C}}=9.23\%$}
+\ContPara{相对误差偏大。A、B、C 三孔的测量值都比标准值小，与本次纵波声速比标准值偏低 3.24\% 一致；C 孔回波较弱，读取回波起点的误差占比更大。}
+
+\SubHead{（5）材料参数测量}
+\Num{1.}{\B{在各向同性的固体材料中，超声波传播的特征方程：}}
+\EqNoNum{\nabla^2\Phi=\frac{1}{v^2}\,\frac{\partial^2\Phi}{\partial t^2}}
+\ContPara{其中 $v$ 为传播速度，$\Phi$ 为势函数}
+\LeadPara{0}{纵波声速：}
+\EqNoNum{V_L=\sqrt{\frac{E(1-\sigma)}{\rho(1+\sigma)(1-2\sigma)}}}
+\LeadPara{0}{横波声速：}
+\EqNoNum{V_S=\sqrt{\frac{E}{2\rho(1+\sigma)}}}
+\ContPara{通过测量介质的纵波声速和横波声速，可以计算介质的弹性常数。}
+\par\addvspace{6bp}\Num{2.}{\B{杨氏模量：}}
+\LeadPara{0}{固体在外力作用下，变形时的应力与应变之比，一般用 $E$ 表示。}
+\EqNoNum{E=\frac{\rho v_s^2(3T^2-4)}{T^2-1}}
+\ContPara{计算得：$E=7.35\times10^{10}\,\mathrm{N/m^2}=73.5\,\mathrm{GPa}$}
+\ContPara{查阅资料得：铝的杨氏模量大约为 $E\Std=70\,\mathrm{GPa}=7\times10^{10}\,\mathrm{N/m^2}$}
+\LeadPara{0}{由相对误差计算公式：}
+\EqNoNum{\Delta=\frac{\left|E-E\Std\right|}{E\Std}}
+\ContPara{得：$\Delta=5.04\%$}
+\ContPara{相对误差较小，说明实验结果较为准确合理。}
+\par\addvspace{6bp}\Num{3.}{\B{泊松比：}}
+\LeadPara{0}{固体在应力作用下，横向应变与纵向应变之比，记做 $\mu$，它也是表示材料弹性性质的一个物理量。}
+\EqNoNum{\mu=\frac{T^2-2}{2(T^2-1)}}
+\LeadPara{0}{其中：}
+\EqNoNum{{\color{NoteMagenta}T=\frac{v_L}{v_S}}}
+\ContPara{$\rho$：介质的密度，约为 $2700\,\mathrm{kg/m^3}$}
+\ContPara{$T=6212.3/3215.4=1.932$}
+\ContPara{计算得：$\mu=0.317$}
+\ContPara{查阅资料得：铝的泊松比大约在 $\mu\Std=0.33$。}
+\LeadPara{0}{由相对误差计算公式：}
+\EqNoNum{\Delta=\frac{\left|\mu-\mu\Std\right|}{\mu\Std}}
+\ContPara{得：$\Delta=3.94\%$}
+\ContPara{相对误差较小，说明实验结果较为准确合理。}
+
+\MainHead{六、结果陈述}
+\SubHead{（1）实验结果陈述}
+\ItemHead{1. 超声波纵波速度测量：}
+\Let{a.}{在实验中，我们通过测量铝块中纵波的声速，使用直探头和示波器记录了反射波的时间差。}
+\Let{b.}{实验数据显示，\B{测量得到的纵波平均速度为 6212.3\,m/s。与铝块中纵波速度的标准值 6420\,m/s 相比，相对误差为 3.24\%。}}
+\Let{c.}{这一结果与理论值接近，验证了实验方法的准确性和可靠性。}
+\ItemHead{2. 超声波横波速度测量：}
+\Let{a.}{对于横波速度的测量，我们使用了斜探头，并根据斯特令折射定律计算了横波速度。}
+\Let{b.}{实验测得的\B{横波平均速度为 3215.4\,m/s，而铝块中横波速度的标准值约为 3040\,m/s，相对误差为 5.77\%。}}
+\Let{c.}{虽然相对误差略高于纵波测量，但结果仍然在可接受范围内，说明实验方法对于横波速度的测量也是有效的。}
+\ItemHead{3. 材料的杨氏模量和泊松比计算：}
+\ContPara{通过测量纵波和横波速度，我们进一步计算了材料的杨氏模量和泊松比。这些参数对于理解材料的力学性质至关重要。具体的数值结果如下：}
+\Bul{\B{杨氏模量：$E=7.35\times10^{10}\,\mathrm{N/m^2}=73.5\,\mathrm{GPa}$，与铝的标准值 70\,GPa 相比，相对误差为 5.04\%}}
+\Bul{\B{泊松比：$\mu=0.317$，与铝的标准值 0.33 相比，相对误差为 3.94\%}}
+\ContPara{这些结果进一步证实了实验的准确性和可靠性。}
+\ItemHead{4. 缺陷位置探测：}
+\ContPara{在探测材料中的缺陷位置方面，我们使用直探头孔位测量了 A、B、C 孔的深度。实验中，我们记录了无缺陷和孔隙的第一次回波时间，并计算了时间差。通过这些数据，我们能够确定孔隙距底面的位置。以下是各孔位的具体测量结果：}
+\Bul{\B{A 孔深度：}\Q{1.967}{cm}，相对误差为 1.64\%。}
+\Bul{\B{B 孔深度：}\Q{4.794}{cm}，相对误差为 4.12\%。}
+\Bul{\B{C 孔深度：}\Q{2.723}{cm}，相对误差为 9.23\%。}
+\ContPara{A、B 两孔的相对误差较小；C 孔的相对误差偏大，三孔测量值都偏小，主要来自纵波声速偏低和弱回波起点的读数误差。}
+\ItemHead{5. 实验操作技能和数据处理：}
+\ContPara{通过本次实验，我们不仅提高了使用超声实验仪、示波器等实验设备的技能，还增强了数据处理和分析的能力。我们学会了如何评估实验中的不确定度，这对于提高实验结果的准确性和可靠性至关重要。}
+\ItemHead{6. 实验总结：}
+\ContPara{综上所述，我们的实验结果与理论值相吻合，实验方法科学有效。通过实际操作，我们深入理解了超声波探伤原理，并掌握了超声波探伤技术。这些技能对于我们未来的学术研究和工程实践具有重要意义。同时，我们也认识到了实验中的局限性，并将在未来的工作中继续探索和改进。}
+
+\SubHead{（2）误差分析}
+% 误差来源 / 解决方法 的固定写法
+\newcommand{\ErrSrc}[1]{\ContPara{\B{误差来源：}#1}\par\Needspace{30bp}\ContPara{\B{解决方法：}}\nobreak}
+\ItemHead{1. 纵波速度测量误差分析及解决方法}
+\ErrSrc{纵波速度的测量误差可能来源于探头与样品接触不良、时间测量的不精确以及样品厚度的测量误差。由表 1，前 2 组 $\Delta t$ 为 18.6–18.8\,$\upmu$s，后 7 组为 19.0–19.4\,$\upmu$s，标准偏差 0.30\,$\upmu$s，读数随探头按压和耦合剂厚度变化；本次声速比标准值偏低 3.24\%，以回波时间读数偏大的系统误差为主。}
+\Let{a.}{确保探头与样品之间有良好的耦合，使用适量的耦合剂以减少声波在探头和样品界面的损失。}
+\Let{b.}{提高时间测量的精度，使用高精度的示波器和计时设备。}
+\Let{c.}{多次测量样品厚度并取平均值，以减少由于厚度测量误差带来的影响。}
+\ItemHead{2. 横波速度测量误差分析及解决方法}
+\ErrSrc{横波速度的测量误差可能由于探头角度调整不准确、圆弧型材料的半径测量不精确以及回波时间的识别误差造成。}
+\Let{a.}{精确调整探头角度，并使用角度测量工具确保角度的准确性。}
+\Let{b.}{使用精确的测量工具来确定圆弧型材料的半径，并进行多次测量以提高准确性。}
+\Let{c.}{对于回波时间的识别，可以通过增加测量次数和使用自动化的信号处理软件来减少人为误差。}
+\ItemHead{3. 孔位深度测量误差分析及解决方法}
+\ErrSrc{孔位深度测量的误差可能由于探头定位不准确、回波时间的测量误差以及声速的计算误差造成。孔深按 $H=v_L\Delta t/2$ 计算，纵波声速偏低 3.24\% 会使三孔深度同时偏小；改用标准值 6420\,m/s 计算，A、B、C 孔深度为 2.033、4.954、2.814\,cm。}
+\Let{a.}{使用精确的定位设备和方法来确保探头的准确定位。}
+\Let{b.}{提高回波时间测量的精度，可以通过使用更高精度的示波器和信号处理技术来实现。}
+\Let{c.}{对声速的计算进行校准，确保使用的声速值是准确和最新的。}
+\ItemHead{4. 材料参数测量误差分析及解决方法}
+\ErrSrc{材料参数（如杨氏模量和泊松比）的测量误差可能由于声速测量不准确、计算方法的误差以及材料本身的不均匀性造成。}
+\Let{a.}{通过多次测量和校准来提高声速测量的准确性。}
+\Let{b.}{检查和验证计算方法，确保使用的公式和计算过程是正确的。}
+\Let{c.}{对样品进行预处理，如退火或热处理，以减少材料内部的不均匀性。}
+\ItemHead{5. 系统误差分析及解决方法}
+\ErrSrc{系统误差可能来源于实验设备的校准不准确、环境因素（如温度和湿度）的变化以及实验操作的不一致性。}
+\Let{a.}{定期对实验设备进行校准，确保设备的性能稳定和准确。}
+\Let{b.}{在实验过程中控制环境条件，如使用恒温恒湿的实验室环境。}
+\Let{c.}{标准化实验操作流程，减少操作者之间的差异。}
+\ItemHead{6. 数据处理误差分析及解决方法}
+\ErrSrc{数据处理误差可能由于计算方法的不准确、数据记录的错误以及统计分析的不恰当造成。}
+\Let{a.}{使用经过验证的计算方法，并进行双重检查以确保计算的准确性。}
+\Let{b.}{仔细记录原始数据，并进行数据的交叉验证以减少记录错误。}
+\Let{c.}{使用合适的统计方法来分析数据，并进行多次重复实验以提高结果的可靠性。}
+
+\MainHead{七、思考题}
+% 题目顶格；回答以“答：”开头并缩进一级；答案内分点用圈码，与题号区分
+\newcommand{\Ques}[1]{\par\addvspace{4bp}\Needspace{44bp}{\B{#1}\par}\nobreak}
+\newcommand{\Ans}[1]{\IndPara{21}{\B{答：}#1}}
+\newcommand{\AnsPara}[1]{\IndPara{21}{#1}}
+\newcommand{\AnsItem}[2]{\ListPara{21}{15.84}{#1}{#2}}
+\Ques{1. 查阅资料，回答什么是探头延迟。}
+\Ans{探头延迟是指在超声波检测过程中，超声波从探头发射出去到达被检测物体，然后反射回来再次被探头接收所需的时间中，探头内部信号处理和传播所引入的时间延迟。}
+\AnsPara{这种延迟包括探头本身电子部件的响应时间以及声波在探头材料中传播的时间。}
+\AnsPara{探头延迟的存在会影响对物体距离的准确测量，因为它增加了从发射到接收超声波波阵面的总时间。在精确的测量中，必须对探头延迟进行校准或补偿，以确保测量结果的准确性。}
+
+\Ques{2. 超声波在空气中和金属中的衰减有什么不同？}
+\Ans{超声波在空气中和金属中的衰减特性存在显著差异：}
+\AnsItem{{\FA ①}}{\B{在空气中：}超声波的衰减较快，主要由于空气的密度较低，声阻抗小，导致声波能量在传播过程中迅速散失。此外，空气的温度、湿度和压力变化也会影响声速和衰减程度。空气中的衰减还受到介质不均匀性（如风和温度梯度）的影响，这会导致声波传播速度的变化和额外的衰减。}
+\AnsItem{{\FA ②}}{\B{在金属中：}超声波的衰减相对较小，因为金属的密度高，声阻抗大，声波在金属中的传播损失小，探测深度大。金属中的衰减主要包括散射衰减和吸收衰减。散射衰减是由于金属内部结构的不均匀性，如晶粒大小、内应力等引起的；吸收衰减则是由于金属介质内部的粘滞性和热传导引起的能量损失。金属的高密度和高声阻抗使得超声波能够更有效地传输，因此衰减较小。}
+
+\Ques{3. 超声波还有哪些应用，举例说明。}
+\Ans{超声波的应用非常广泛，以下是一些主要的应用领域：}
+\AnsItem{{\FA ①}}{\B{医学领域：}超声波在医学诊断中扮演着重要角色，如 B 超和彩超用于观察人体内部结构，以及超声碎石和超声洁牙等治疗手段。}
+\AnsItem{{\FA ②}}{\B{工业领域：}在工业中，超声波用于清洗机械零件和电子元件，利用空化效应去除污垢。同时，超声波焊接技术也被用于塑料和金属的连接。}
+\AnsItem{{\FA ③}}{\B{军事领域：}超声波在水下探测和潜艇通信中有重要应用，利用其良好的指向性和穿透能力进行远距离通信和探测。}
+\AnsItem{{\FA ④}}{\B{农业领域：}超声波用于检测水果和蔬菜的成熟度，以及用于杀虫和杀菌。}
+\AnsItem{{\FA ⑤}}{\B{交通领域：}超声波用于汽车的倒车雷达系统，实现测速和测距功能，提高驾驶安全。}
+\AnsItem{{\FA ⑥}}{\B{家居领域：}超声波技术也被应用于加湿器，通过将超声波通入水中产生雾化，增加室内湿度。}
+\AnsItem{{\FA ⑦}}{\B{环保领域：}超声波技术可用于检测水质、空气质量和土壤污染等环保问题。}
+\AnsItem{{\FA ⑧}}{\B{安防领域：}超声波技术可用于探测物体的位置和运动状态，用于安防系统的监控和防盗。}
+\AnsPara{这些应用展示了超声波技术的多样性和实用性，随着技术的发展，超声波的应用领域还在不断扩展。}
+
+% ---------------- 指导教师批阅意见、成绩评定 ----------------
+\par\Needspace{172bp}\SectionRule
+{\B{指导教师批阅意见}\par}
+\vspace{28bp plus 1fill}
+\SectionRule
+{\B{成绩评定}\par}\vspace{8bp}
+\begin{center}
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\centering\arraybackslash}p{56bp}|>{\centering\arraybackslash}p{74bp}|>{\centering\arraybackslash}p{112bp}|>{\centering\arraybackslash}p{56bp}|>{\centering\arraybackslash}p{84bp}|>{\centering\arraybackslash}p{66bp}|}\hline
+预习 & 操作及记录 & 数据处理与结果陈述 & 思考题 & 报告整体 & \\[-1.5bp]
+（20 分） & （40 分） & （30 分） & （10 分） & 印\quad 象 & \smash{\raisebox{7bp}{总分}}\\\hline
+ & & & & & \\[14bp]\hline
+\end{tabular}
+\end{center}

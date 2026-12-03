@@ -1,0 +1,34 @@
+% 原始数据记录表：单独起页，不加正文边框（实验时手填）
+% 表格形式照典范报告的表 1、表 2：两张表，A 的位置印在表内，10 次读数加平均
+\clearpage
+\label{rawpage}%
+\vspace*{16bp}
+\IndPara{33}{{\fontsize{15bp}{18bp}\selectfont\B{原始数据记录表}}}
+\vspace{10bp}
+\IndPara{33}{组号\ \underline{\makebox[58bp]{\GroupNo}}\qquad 姓名\ \underline{\makebox[108bp]{\StuName}}}
+\vspace{8bp}
+\newcommand{\RawTitle}[1]{\par\vspace{2bp}\IndPara{33}{\B{#1}}\vspace{3bp}}
+\newcommand{\RawTable}[6]{%
+  \noindent\hspace*{33bp}\begin{tabular}{|T{40}|T{34}|T{76}|T{40}|T{34}|T{76}|}\hline
+  \multicolumn{3}{|c|}{\hspace*{5bp}波形第一次重叠（导轨左端）cm\hspace*{5bp}} & \multicolumn{3}{c|}{\hspace*{5bp}波形第二次重叠（导轨右端）cm\hspace*{5bp}}\\\hline
+  \multicolumn{3}{|c|}{$#1$} & \multicolumn{3}{c|}{$#2$}\\\hline
+  \multirow{10}{*}{$#3$} & 1 & & \multirow{10}{*}{$#4$} & 1 & \\\cline{2-3}\cline{5-6}
+   & 2 & & & 2 & \\\cline{2-3}\cline{5-6}
+   & 3 & & & 3 & \\\cline{2-3}\cline{5-6}
+   & 4 & & & 4 & \\\cline{2-3}\cline{5-6}
+   & 5 & & & 5 & \\\cline{2-3}\cline{5-6}
+   & 6 & & & 6 & \\\cline{2-3}\cline{5-6}
+   & 7 & & & 7 & \\\cline{2-3}\cline{5-6}
+   & 8 & & & 8 & \\\cline{2-3}\cline{5-6}
+   & 9 & & & 9 & \\\cline{2-3}\cline{5-6}
+   & 10 & & & 10 & \\\hline
+  \multicolumn{2}{|c|}{平均~$#5$} & & \multicolumn{2}{c|}{平均~$#6$} & \\\hline
+  \end{tabular}}
+\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{0pt}
+\RawTitle{表 1\quad 第一组}
+\RawTable{A_0=1.00}{A_{2\pi}=51.00}{B_0}{B_{2\pi}}{\bar B_0}{\bar B_{2\pi}}
+\RawTitle{表 2\quad 第二组}
+\RawTable{A_0'=5.00}{A_{2\pi}'=55.00}{B_0'}{B_{2\pi}'}{\bar B_0'}{\bar B_{2\pi}'}
+
+\vspace{14bp}
+\IndPara{33}{指导教师签字\ \underline{\makebox[110bp]{}}\qquad 日期\ \underline{\makebox[90bp]{}}}

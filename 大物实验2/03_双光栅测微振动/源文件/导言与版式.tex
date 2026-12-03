@@ -1,0 +1,121 @@
+% !TeX program = xelatex
+% 深圳大学实验报告：封面按学校模板坐标复刻，正文为原生 LaTeX 排版。
+% 本文件由 预习版 / 完整版 两个入口文件 \input，不单独编译。
+
+% ---------------- 当次信息（改这里即可） ----------------
+\newcommand{\ExpName}{双光栅测微振动}
+\newcommand{\ExpRoom}{204A}
+\newcommand{\ExpYear}{}\newcommand{\ExpMonth}{}\newcommand{\ExpDay}{}
+\newcommand{\SubYear}{}\newcommand{\SubMonth}{}\newcommand{\SubDay}{}
+\newcommand{\StuName}{\hspace*{60bp}}
+\newcommand{\GroupNo}{\hspace*{30bp}}
+% 姓名、学号、组号、教师、课程编号在 封面.tex 内按坐标排布。
+
+\documentclass{article}
+\usepackage[a4paper,margin=0bp]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,eso-pic,graphicx,xcolor,array,refcount}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ---------------- 字体 ----------------
+\newcommand{\WordFonts}{/Applications/Microsoft Word.app/Contents/Resources/DFonts/}
+\IfFileExists{\WordFonts Simsun.ttc}{%
+  \newfontfamily\FA[Path={\WordFonts},FontIndex=0]{Simsun.ttc}%
+}{\newfontfamily\FA{FandolSong-Regular.otf}}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}[BoldFont={Times New Roman},BoldFeatures={FakeBold=5}]%
+  \newfontfamily\FB{Times New Roman}\newfontfamily\FC{Times New Roman Bold}%
+}{%
+  \setmainfont{texgyretermes-regular.otf}[BoldFont={texgyretermes-regular.otf},BoldFeatures={FakeBold=5}]%
+  \newfontfamily\FB{texgyretermes-regular.otf}\newfontfamily\FC{texgyretermes-bold.otf}}
+% 公式：字母、数字用 Times New Roman，运算符用配套的 TeX Gyre Termes Math
+\setmathfont{texgyretermes-math.otf}
+\IfFontExistsTF{Times New Roman}{%
+  \setmathfont[range=up/{Latin,latin,Greek,greek,num}]{Times New Roman}%
+  \setmathfont[range=it/{Latin,latin,Greek,greek}]{Times New Roman Italic}%
+  \setmathrm{Times New Roman}%
+}{\setmathrm{texgyretermes-regular.otf}}
+\setoperatorfont\mathrm
+\usepackage{xeCJK,needspace}
+\IfFileExists{\WordFonts Simsun.ttc}{%
+  \setCJKmainfont[Path={\WordFonts},FontIndex=0,AutoFakeBold=5]{Simsun.ttc}%
+}{\setCJKmainfont[AutoFakeBold=5]{FandolSong-Regular.otf}}
+
+% ---------------- 封面用的坐标排布命令 ----------------
+\newcommand{\C}[3]{\put(#1,#2){#3}}
+\newcommand{\Run}[4]{\begingroup\csname F#1\endcsname\fontsize{#2bp}{#2bp}\selectfont
+  \ifnum#3=1\special{pdf:literal direct q 2 Tr 0.528 w}\fi
+  #4\ifnum#3=1\special{pdf:literal direct Q}\fi\endgroup}
+\newcommand{\ReportPage}[1]{\AddToShipoutPictureFG*{\setlength{\unitlength}{1bp}#1}\null\clearpage}
+
+% ---------------- 正文版式 ----------------
+\newcommand{\B}[1]{\textbf{#1}}
+\setlength{\abovedisplayskip}{3bp}
+\setlength{\belowdisplayskip}{3bp}
+\setlength{\abovedisplayshortskip}{3bp}
+\setlength{\belowdisplayshortskip}{3bp}
+% 大节之间的通栏横线：放在可丢弃的 leaders 里，落在页首时自动消失
+\newcommand{\SectionRule}{\par\addvspace{6bp}%
+  \cleaders\vbox to .48bp{\hbox to\hsize{\hskip-5.52bp\vrule height .48bp width 498bp\hss}\vss}\vskip .5bp
+  \nobreak\vskip 4bp}
+\newcommand{\MainHead}[1]{\par\Needspace{76bp}\SectionRule
+  {\fontsize{11.5bp}{14bp}\selectfont\B{#1}\par}\nobreak\vspace{2bp}}
+\newcommand{\SubHead}[1]{\par\addvspace{4bp}\Needspace{34bp}{\B{#1}\par}\nobreak}
+\newcommand{\ItemHead}[1]{\par\addvspace{2.5bp}\Needspace{30bp}{\B{#1}\par}\nobreak}
+% 首行缩进两字的正文段
+\newcommand{\BodyPara}[1]{\par\noindent\hspace*{2em}#1\par}
+% 接在公式、图之后的续接段，或整体缩进的段：#1 为左缩进（bp）
+\newcommand{\IndPara}[2]{\par\begingroup\leftskip=#1bp\noindent #2\par\endgroup}
+\newcommand{\ContPara}[1]{\IndPara{0}{#1}}
+% 引出公式的短行（“其中：”“拍频：”等）：与后面的公式留在同一页
+\newcommand{\LeadPara}[2]{\par\Needspace{58bp}\IndPara{#1}{#2}\nobreak}
+% 分点：#1 左缩进，#2 编号占位宽度，#3 编号，#4 内容；续行悬挂对齐
+\newcommand{\ListPara}[4]{\par\begingroup\interlinepenalty=10000\leftskip=#1bp\hangindent=#2bp\hangafter=1
+  \noindent\makebox[#2bp][l]{#3}#4\par\endgroup}
+\newcommand{\Num}[2]{\ListPara{0}{18}{#1}{#2}}          % 一级：1. 2. 3.
+\newcommand{\Let}[2]{\ListPara{10.56}{15.84}{#1}{#2}}   % 二级：a. b. c.
+\newcommand{\LetLet}[2]{\ListPara{21.12}{15.84}{#1}{#2}}% 位于二级标签之下的 a. b. c.
+\newcommand{\Caption}[1]{\par\vspace{1.5bp}{\fontsize{9.4bp}{11bp}\selectfont\B{#1}\par}}
+\newcommand{\Fig}[3][]{\par\addvspace{3bp}\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[#1]{figures/#2}\Caption{#3}\end{minipage}\par\addvspace{3bp}}
+\newcommand{\Eq}[2]{\par\Needspace{31bp}\vspace{2bp}\noindent
+  \hbox to\linewidth{\hfil$\displaystyle #1$\hfil\llap{\textup{(#2)}}}\par\vspace{3bp}}
+% 左起固定位置的带编号公式（几条相关公式左端对齐时用）：#1 左缩进
+\newcommand{\EqL}[3]{\par\Needspace{31bp}\vspace{2bp}\noindent
+  \hbox to\linewidth{\hskip #1bp$\displaystyle #2$\hfil\llap{\textup{(#3)}}}\par\vspace{3bp}}
+\newcommand{\EqNoNum}[1]{\par\vspace{2bp}\noindent\hbox to\linewidth{\hfil$\displaystyle #1$\hfil}\par\vspace{3bp}}
+
+% ---------------- 公式与物理量的简写 ----------------
+\newcommand{\Q}[2]{\ensuremath{#1\,\mathrm{#2}}}                     % 数值 + 单位
+\newcommand{\fp}{f_{\text{拍}}}                           % 拍频
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\HalfT}{\frac{T}{2}}
+\newcommand{\AmpInt}{A=\frac{1}{2}\int_{0}^{\HalfT}v(t)\,\dd t
+  =\frac{1}{2}\int_{0}^{\HalfT}\frac{\fp}{n}\,\dd t
+  =\frac{1}{2n}\int_{0}^{\HalfT}\fp\,\dd t}
+\definecolor{NoteRed}{RGB}{190,30,45}
+\definecolor{NotePink}{RGB}{255,153,204}
+\definecolor{NoteNavy}{RGB}{0,0,128}
+\definecolor{NoteMagenta}{RGB}{226,31,214}
+\definecolor{NoteBlue}{RGB}{120,170,220}
+\newcommand{\RedBox}[1]{\mbox{\setlength{\fboxsep}{3bp}\setlength{\fboxrule}{.6bp}%
+  \fcolorbox{NoteRed}{white}{$\displaystyle #1$}}}
+
+% ---------------- 正文页：边框、页码、字号 ----------------
+\newcommand{\BodyStart}{%
+  \newgeometry{left=57.12bp,right=50.95bp,top=80bp,bottom=83bp}%
+  \AddToShipoutPictureBG{\AtPageLowerLeft{\setlength{\unitlength}{1bp}%
+    \ifnum\value{page}=\getpagerefnumber{rawpage}\relax\else
+      \ifnum\value{page}=\getpagerefnumber{gradepage}\relax
+        \put(51.6,124){\framebox(498,645.89){}}% 批阅页：边框收短，下方留给“注”
+        \put(88,106){\parbox[t]{420bp}{\fontsize{10.56bp}{14.1bp}\selectfont
+          \hspace*{1em}注：正文统一用 5 号字，标题可大一号，图表名可小一号；\par
+          \hspace*{3em}原始数据记录表需单独起页（表格自拟，作为预习报告评分的一部分），提交报告时附在最后；}}%
+      \else
+        \put(51.6,76.89){\framebox(498,693){}}%
+      \fi
+    \fi
+    \put(500.88,51.64){\FB\fontsize{9.12bp}{9.12bp}\selectfont\thepage}}}%
+  \fontsize{10.56bp}{14.1bp}\selectfont
+  \raggedbottom\emergencystretch=12bp\widowpenalty=10000\clubpenalty=10000}

@@ -1,0 +1,18 @@
+% 原始数据记录表：单独起页，不加正文边框（实验时手填）
+\clearpage
+\label{rawpage}%
+\vspace*{30bp}
+\IndPara{33}{{\fontsize{15bp}{18bp}\selectfont\B{原始数据记录表}}}
+\vspace{20bp}
+\IndPara{33}{组号\ \underline{\makebox[58bp]{\GroupNo}}\qquad 姓名\ \underline{\makebox[108bp]{\StuName}}}
+\vspace{14bp}
+\noindent\hspace*{33bp}{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.8}%
+\newcolumntype{L}{>{\centering\arraybackslash}p{108bp}}%
+\newcolumntype{D}{>{\centering\arraybackslash}p{36bp}}%
+\begin{tabular}{|L|*{9}{D|}}\hline
+\multirow{2}{*}{温度 $\degC$（$T_1=\underline{\hspace{20bp}}\,\degC$）} & $T_2$ & $T_3$ & $T_4$ & $T_5$ & $T_6$ & $T_7$ & $T_8$ & $T_9$ & $T_{10}$\\\cline{2-10}
+ & & & & & & & & & \\\hline
+干涉环变化数 $N$ & & & & & & & & & \\\hline
+试件伸长量 $\Delta d$（nm） & & & & & & & & & \\\hline
+线胀系数 $\alpha$（$\times10^{-6}\,\degC^{-1}$） & & & & & & & & & \\\hline
+\end{tabular}}

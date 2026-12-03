@@ -1,0 +1,28 @@
+\clearpage
+\label{rawpage}%
+\vspace*{24bp}
+\IndPara{33}{{\fontsize{15bp}{18bp}\selectfont\B{原始数据记录表}}}
+\vspace{16bp}
+\IndPara{33}{组号\ \underline{\makebox[58bp]{\GroupNo}}\qquad 姓名\ \underline{\makebox[108bp]{\StuName}}}
+\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{0pt}
+\newcommand{\RawHead}[1]{\par\vspace{14bp}\IndPara{33}{\B{#1}}\vspace{4bp}}
+\newcommand{\RawRow}[2]{测量次数 & #1\\\hline $\Delta t$（$\upmu$s） & #2\\\hline}
+\RawHead{1. 纵波速度测量\qquad 样品厚度 $d=$\underline{\makebox[60bp]{}}\,cm}
+\noindent\hspace*{33bp}\begin{tabular}{|T{62}|*{9}{T{40}|}}\hline
+\RawRow{1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9}{ & & & & & & & & }
+\RawRow{10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18}{ & & & & & & & & }
+\end{tabular}
+\RawHead{2. 横波速度测量\qquad $H=2(R_2-R_1)=$\underline{\makebox[60bp]{}}\,cm}
+\noindent\hspace*{33bp}\begin{tabular}{|T{62}|*{6}{T{60}|}}\hline
+\RawRow{1 & 2 & 3 & 4 & 5 & 6}{ & & & & & }
+\RawRow{7 & 8 & 9 & 10 & 11 & 12}{ & & & & & }
+\end{tabular}
+\RawHead{3. 孔位深度测量}
+\noindent\hspace*{33bp}\begin{tabular}{|T{62}|T{60}|*{6}{T{50}|}}\hline
+孔位 & $H_{\text{标}}$（cm） & \multicolumn{6}{c|}{$\Delta t$（$\upmu$s）}\\\hline
+A & & & & & & & \\\hline
+B & & & & & & & \\\hline
+C & & & & & & & \\\hline
+\end{tabular}
+\vspace{24bp}
+\IndPara{33}{指导教师签字\ \underline{\makebox[110bp]{}}\qquad 日期\ \underline{\makebox[90bp]{}}}

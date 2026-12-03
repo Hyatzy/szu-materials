@@ -1,0 +1,121 @@
+% 实验后部分：五、数据处理 —— 七、思考题，以及批阅栏
+% 五从新的一页开头，完整版前几页与预习版逐页相同
+\clearpage
+\MainHead{五、数据处理}
+\SubHead{（1）平均流入速度 $U_{\mathrm{mean}}=1$~m/s}
+\Fig[width=452bp]{fig03.png}{图3 $U_{\mathrm{mean}}=1$~m/s 时的速度分布}
+
+\ItemHead{1. 振动频率和升力}
+\Let{a.}{在 3.5~s 之后选取升力系数的 6 个峰值；}
+\Let{b.}{相邻两峰的时间差近似为一个周期，用逐差法计算振动周期；}
+\Let{c.}{由周期计算卡门涡街的振动频率；}
+\Let{d.}{取圆柱长度为 1~m，由升力系数的定义式~(2) 计算升力的峰值。}
+\Fig[width=330bp]{fig04.png}{图4 $U_{\mathrm{mean}}=1$~m/s 时升力系数随时间的变化}
+\ContPara{升力系数开始时振幅较小，随时间逐渐增大，3.5~s 以后稳定地规律振荡。选取的 6 个峰值见表~2，升力按 $F_{\mathrm{L}}=\frac{1}{2}C_{\mathrm{L}}\rho U_{\mathrm{mean}}^2A$ 换算，其中 $\rho=1$~kg/m$^3$，$A=2R\times1\ \mathrm{m}=0.100$~m$^2$。}
+\Tab{表2 $U_{\mathrm{mean}}=1$~m/s 时选取的 6 个峰值}{%
+\begin{tabular}{|T{64}|*{6}{T{58}|}}\hline
+$t$（s） & 4.92 & 5.26 & 5.60 & 5.96 & 6.30 & 6.64\\\hline
+$C_{\mathrm{L}}$ & 0.890 & 0.896 & 0.895 & 0.880 & 0.892 & 0.899\\\hline
+$F_{\mathrm{L}}$（mN） & 44.50 & 44.80 & 44.75 & 44.00 & 44.60 & 44.95\\\hline
+\end{tabular}}
+\LeadPara{0}{用逐差法计算振动周期：}
+\Eq{T=\frac{\left(t_4+t_5+t_6\right)-\left(t_1+t_2+t_3\right)}{3\times3}=\frac{\left(5.96+6.30+6.64\right)-\left(4.92+5.26+5.60\right)}{9}\ \mathrm{s}=0.347\ \mathrm{s}}{6}
+\LeadPara{0}{振动频率为}
+\Eq{f=\frac{1}{T}=2.88\ \mathrm{Hz}}{7}
+\LeadPara{0}{升力峰值取 6 个峰的平均：}
+\Eq{F_{\mathrm{L}}=\frac{F_1+F_2+F_3+F_4+F_5+F_6}{6}=44.60\ \mathrm{mN}}{8}
+\ContPara{\B{圆柱体在竖直方向受卡门涡街影响的升力峰值约为 44.6~mN，振动频率约为 2.88~Hz。}}
+
+\ItemHead{2. 曳力系数}
+\ContPara{曳力逐渐趋于一个稳定值，在稳定段取曳力系数的平均值估算曳力。取圆柱长度为 1~m，由曳力系数的定义式~(2) 得到曳力 $F_{\mathrm{D}}$。}
+\Fig[width=310bp]{fig05.png}{图5 $U_{\mathrm{mean}}=1$~m/s 时曳力系数随时间的变化}
+\ContPara{曳力系数开始时逐渐增大，然后趋于稳定。稳定段取平均值 $C_{\mathrm{D}}=3.14$，得}
+\Eq{F_{\mathrm{D}}=\frac{1}{2}C_{\mathrm{D}}\rho U_{\mathrm{mean}}^2A=3.14\times\frac{1\times1^2\times0.100}{2}\ \mathrm{N}=157.0\ \mathrm{mN}}{9}
+\ContPara{\B{曳力系数稳定时取平均值 $C_{\mathrm{D}}=3.14$，曳力 $F_{\mathrm{D}}=157.0$~mN。}}
+
+\SubHead{（2）平均流入速度 $U_{\mathrm{mean}}=2$~m/s}
+\Fig[width=452bp]{fig06.png}{图6 $U_{\mathrm{mean}}=2$~m/s 时的速度分布}
+
+\ItemHead{1. 振动频率和升力}
+\ContPara{按与 $U_{\mathrm{mean}}=1$~m/s 相同的方法，在 3.5~s 之后选取 6 个峰值，用逐差法求周期和频率，并由式~(2) 计算升力的峰值。}
+\Fig[width=400bp]{fig07.png}{图7 $U_{\mathrm{mean}}=2$~m/s 时升力系数随时间的变化}
+\ContPara{升力系数开始时振幅较小，随时间逐渐增大，然后稳定地规律振荡。选取的 6 个峰值见表~3，此时 $\frac{1}{2}\rho U_{\mathrm{mean}}^2A=0.200$~N。}
+\Tab{表3 $U_{\mathrm{mean}}=2$~m/s 时选取的 6 个峰值}{%
+\begin{tabular}{|T{64}|*{6}{T{58}|}}\hline
+$t$（s） & 3.80 & 3.96 & 4.14 & 4.30 & 4.46 & 4.62\\\hline
+$C_{\mathrm{L}}$ & 1.53 & 1.51 & 1.38 & 1.47 & 1.52 & 1.52\\\hline
+$F_{\mathrm{L}}$（mN） & 306 & 302 & 276 & 294 & 304 & 304\\\hline
+\end{tabular}}
+\LeadPara{0}{用逐差法计算振动周期：}
+\Eq{T=\frac{\left(t_4+t_5+t_6\right)-\left(t_1+t_2+t_3\right)}{3\times3}=\frac{\left(4.30+4.46+4.62\right)-\left(3.80+3.96+4.14\right)}{9}\ \mathrm{s}=0.164\ \mathrm{s}}{10}
+\LeadPara{0}{振动频率为}
+\Eq{f=\frac{1}{T}=6.08\ \mathrm{Hz}}{11}
+\LeadPara{0}{升力峰值取 6 个峰的平均：}
+\Eq{F_{\mathrm{L}}=\frac{F_1+F_2+F_3+F_4+F_5+F_6}{6}=297.67\ \mathrm{mN}}{12}
+\ContPara{\B{圆柱体在竖直方向受卡门涡街影响的升力峰值约为 297.67~mN，振动频率约为 6.08~Hz。}}
+
+\ItemHead{2. 曳力系数}
+\Fig[width=320bp]{fig08.png}{图8 $U_{\mathrm{mean}}=2$~m/s 时曳力系数随时间的变化}
+\ContPara{曳力系数开始时逐渐增大，然后趋于稳定。稳定段取平均值 $C_{\mathrm{D}}=2.97$，得}
+\Eq{F_{\mathrm{D}}=\frac{1}{2}C_{\mathrm{D}}\rho U_{\mathrm{mean}}^2A=2.97\times\frac{1\times2^2\times0.100}{2}\ \mathrm{N}=594.0\ \mathrm{mN}}{13}
+\ContPara{\B{曳力系数稳定时取平均值 $C_{\mathrm{D}}=2.97$，曳力 $F_{\mathrm{D}}=594.0$~mN。}}
+
+\MainHead{六、结果陈述}
+\SubHead{（1）卡门涡街现象的模拟}
+\ContPara{用 COMSOL 的二维层流模型模拟了流体流经圆柱体后的卡门涡街。两种流速下，圆柱下游都出现周期性脱落的涡对，涡在两侧交替形成、交错排列，构成典型的卡门涡街，如图~3~和图~6~所示。}
+
+\SubHead{（2）升力系数和曳力系数的分析}
+\ContPara{两种流速下的结果汇总于表~4，雷诺数由式~(1) 计算，斯特劳哈尔数由式~(3) 计算。}
+\Tab{表4 两种流速下的结果}{%
+\begin{tabular}{|T{76}|T{40}|T{56}|T{44}|T{72}|T{44}|T{64}|}\hline
+$U_{\mathrm{mean}}$（m/s） & $\mathrm{Re}$ & $f$（Hz） & $\mathrm{Sr}$ & $F_{\mathrm{L}}$ 峰值（mN） & $C_{\mathrm{D}}$ & $F_{\mathrm{D}}$（mN）\\\hline
+1 & 100 & 2.88 & 0.288 & 44.6 & 3.14 & 157.0\\\hline
+2 & 200 & 6.08 & 0.304 & 297.67 & 2.97 & 594.0\\\hline
+\end{tabular}}
+\Bul{\B{升力系数：}3.5~s 以后升力系数等幅振荡，表明涡的脱落是周期性的。流速由 1~m/s 增至 2~m/s，振动频率由 2.88~Hz 增至 6.08~Hz，约为原来的 2.1 倍，与 $f=\mathrm{Sr}\,U/D$ 的正比关系相符；略高于 2 倍是因为斯特劳哈尔数随雷诺数由 0.288 增大到 0.304。}
+\Bul{\B{升力峰值：}升力峰值由 44.6~mN 增至 297.67~mN，约为原来的 6.7 倍。升力与 $U^2$ 成正比只贡献 4 倍，其余来自升力系数峰值由 0.89 增大到 1.49，雷诺数越高，涡越强。}
+\Bul{\B{曳力系数：}曳力系数开始时逐渐增大，随后趋于稳定，稳定值由 3.14 降到 2.97；曳力由 157.0~mN 增至 594.0~mN，约为原来的 3.8 倍，接近 $U^2$ 给出的 4 倍。}
+
+\SubHead{（3）实际影响}
+\ContPara{升力方向不停改变，结构长期承受交变载荷会产生疲劳破坏；涡街频率接近结构的固有频率时还会发生共振。塔科马海峡大桥的坍塌与卡门涡街引起的振动有关，虎门大桥的抖动也是涡激共振。}
+
+\SubHead{（4）结论}
+\ContPara{\B{仿真复现了圆柱绕流的卡门涡街：$U_{\mathrm{mean}}=1$~m/s 时涡街频率 2.88~Hz、升力峰值 44.6~mN、曳力 157.0~mN；$U_{\mathrm{mean}}=2$~m/s 时涡街频率 6.08~Hz、升力峰值 297.67~mN、曳力 594.0~mN。}流速加倍，涡街频率约加倍，受力增大到 4 倍以上。用仿真软件可以预测固体与流体之间的相互作用力，为桥梁、高楼、烟囱等结构的抗涡振设计提供依据。}
+
+\MainHead{七、思考题}
+\newcommand{\Ques}[1]{\par\addvspace{4bp}\Needspace{44bp}{\B{#1}\par}\nobreak}
+\newcommand{\Ans}[1]{\IndPara{21}{\B{答：}#1}}
+\newcommand{\AnsPara}[1]{\IndPara{21}{#1}}
+\newcommand{\AnsItem}[2]{\ListPara{21}{15.84}{#1}{#2}}
+\Ques{1. 为什么升力系数随时间振荡？这在实际中带来哪些影响？请举例说明。}
+\Ans{升力系数振荡的根源是涡的交替脱落。}
+\AnsItem{{\FA ①}}{\B{受力机制：}来流绕过圆柱时，边界层在圆柱两侧先后分离，涡从一侧脱落时该侧流速增大、压强减小，圆柱受到指向该侧的横向力；下一个涡从另一侧脱落时，横向力反向。涡以固定周期交替脱落，升力就随之作零均值的周期性振荡，振荡频率等于涡街频率。}
+\AnsItem{{\FA ②}}{\B{影响：}升力方向不断改变，结构长期承受交变载荷，容易产生疲劳裂纹；若涡街频率接近结构的固有频率，还会发生共振，振幅迅速增大。塔科马海峡大桥的破坏、虎门大桥的抖动都属于涡激振动。工程上通过改变截面形状、加装螺旋线或扰流板把涡的脱落打乱，或者调整结构的刚度使固有频率避开涡街频率。}
+\AnsItem{{\FA ③}}{\B{本实验的数据：}图~4~中 $C_{\mathrm{L}}$ 在 3.5~s 以后在正负之间等幅振荡，峰值约 0.89，正是上述交替受力的表现；换算成升力，峰值约 44.6~mN。流速增至 2~m/s 时（图~7），峰值约 1.49，升力峰值约 297.67~mN。}
+
+\Ques{2. 简述卡门涡街流量计的工作原理。}
+\Ans{利用涡街频率与流速成正比的关系测流量。}
+\AnsItem{{\FA ①}}{\B{结构：}在管道中垂直插入一个非流线型的阻流体（三角柱或圆柱），流体绕过它时在下游交替脱落涡。}
+\AnsItem{{\FA ②}}{\B{测频：}由 $\mathrm{Sr}=fD/U$ 得 $f=\mathrm{Sr}\,U/D$。在一定的雷诺数范围内 $\mathrm{Sr}$ 近似为常数，阻流体尺寸 $D$ 固定，脱落频率就与流速成正比。用热敏、压电或超声传感器检测涡交替脱落引起的压力或流速脉动，得到 $f$，即可算出 $U$。}
+\AnsItem{{\FA ③}}{\B{换算流量：}体积流量 $q_V=UA$，$A$ 为管道截面积，于是 $q_V$ 与 $f$ 成正比，仪表可以直接按频率标定成流量读数。这类流量计没有可动部件、压损小，适合气体和液体，但要求流速落在 $\mathrm{Sr}$ 近似常数的范围内。}
+
+\Ques{3. 流速与升力系数振荡频率的关系是什么？}
+\Ans{在斯特劳哈尔数近似为常数的范围内，振荡频率与流速成正比、与圆柱直径成反比。}
+\AnsItem{{\FA ①}}{\B{关系式：}由 $\mathrm{Sr}=fD/U$ 得 $f=\mathrm{Sr}\,U/D$。$\mathrm{Sr}$ 只与雷诺数和截面形状有关，在 $10^2<\mathrm{Re}<10^5$ 内基本不变，所以流速加倍，频率也加倍；直径加倍，频率减半。}
+\AnsItem{{\FA ②}}{\B{本实验的检验：}$D=0.100$~m，$U_{\mathrm{mean}}=1$~m/s 时 $f=2.88$~Hz，$U_{\mathrm{mean}}=2$~m/s 时 $f=6.08$~Hz。流速加倍，频率约为原来的 2.1 倍，基本符合正比关系；斯特劳哈尔数由 0.288 增大到 0.304，说明 $\mathrm{Sr}$ 随雷诺数略有变化，频率比因此略大于 2。}
+\AnsItem{{\FA ③}}{\B{适用范围：}上述正比关系只在 $\mathrm{Sr}$ 为常数的区间成立。雷诺数很低（$\mathrm{Re}<47$）时涡街不出现，流动是稳定的；雷诺数很高时尾迹转为湍流，$\mathrm{Sr}$ 也会随 $\mathrm{Re}$ 缓慢变化，这时要按具体的 $\mathrm{Re}$ 取值而不能当作常数。}
+
+% ---------------- 指导教师批阅意见、成绩评定 ----------------
+\par\Needspace{172bp}\SectionRule
+{\B{指导教师批阅意见}\par}
+\vspace{28bp plus 1fill}
+\SectionRule
+{\B{成绩评定}\par}\vspace{8bp}
+\begin{center}
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|>{\centering\arraybackslash}p{56bp}|>{\centering\arraybackslash}p{74bp}|>{\centering\arraybackslash}p{112bp}|>{\centering\arraybackslash}p{56bp}|>{\centering\arraybackslash}p{84bp}|>{\centering\arraybackslash}p{66bp}|}\hline
+预习 & 操作及记录 & 数据处理与结果陈述 & 思考题 & 报告整体 & \\[-1.5bp]
+（20 分） & （40 分） & （30 分） & （10 分） & 印\quad 象 & \smash{\raisebox{7bp}{总分}}\\\hline
+ & & & & & \\[14bp]\hline
+\end{tabular}
+\end{center}

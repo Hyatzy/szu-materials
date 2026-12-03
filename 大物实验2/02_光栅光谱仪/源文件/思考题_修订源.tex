@@ -1,0 +1,52 @@
+% !TeX program = xelatex
+% 光栅光谱仪完整报告第 11–12 页“思考题”；由 patch_thought_questions_v2.py 叠加。
+% 层级：题目（数字）→ 答 / 答案小标题（圈码）→ 字母分点 → 圆点，每级右移 21bp。
+\documentclass{article}
+\usepackage[a4paper,margin=0bp]{geometry}
+\usepackage{fontspec,xeCJK,textpos}
+\setmainfont{Times New Roman}
+% AutoFakeBold=5 对应 .5225bp 描边，与报告前半部粗体字重一致。
+\setCJKmainfont[Path={/Applications/Microsoft Word.app/Contents/Resources/DFonts/},FontIndex=0,AutoFakeBold=5]{Simsun.ttc}
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2473}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\TPHorizModule}{1bp}
+\setlength{\TPVertModule}{1bp}
+\newcommand{\Ans}[1]{\par\begingroup\leftskip=21bp\noindent #1\par\endgroup}
+\newcommand{\Head}[1]{\par\vspace{2bp}\begingroup\leftskip=21bp\noindent\bfseries #1\par\endgroup}
+\newcommand{\Aitem}[2]{\par\begingroup\leftskip=42bp\hangindent=21bp\hangafter=1\noindent\makebox[21bp][l]{#1}#2\par\endgroup}
+\newcommand{\Bitem}[1]{\par\begingroup\leftskip=63bp\hangindent=21bp\hangafter=1\noindent\makebox[21bp][l]{\textbullet}#1\par\endgroup}
+\begin{document}
+\fontsize{10.45bp}{13.6bp}\selectfont
+\begin{textblock*}{483bp}(57bp,503bp)
+\noindent\textbf{七、思考题}\par
+\noindent\textbf{1. 查找相关资料，阐述光谱定性分析的基本原理，说明光谱定性分析的过程。}\par
+\Ans{\textbf{答：}光谱定性分析依据物质吸收、发射或散射光的\textbf{特征波长与强度}，判断其组成和结构。}
+\Head{①\hspace{.5em}光谱定性分析的基本原理}
+\Aitem{a.}{元素的\textbf{原子结构不同}，特征谱线也不同，可据此识别样品中的元素。}
+\Aitem{b.}{原子受激后发生\textbf{能级跃迁}，产生特定波长的谱线；能级结构决定谱线位置，使其具有特征性。}
+\Aitem{c.}{检查样品谱中\textbf{有无相应特征谱线}，即可判断元素是否存在。}
+\Head{②\hspace{.5em}光谱定性分析的过程}
+\Aitem{a.}{\textbf{光源的激发：}激发样品，使原子或分子的电子跃迁至高能级。}
+\Aitem{b.}{\textbf{光谱的产生：}电子回到低能级时发出特定波长的光，形成发射光谱。}
+\Aitem{c.}{\textbf{光谱的记录：}用摄谱仪、分光光度计等记录样品的发射或吸收光谱。}
+\Aitem{d.}{\textbf{光谱的分析：}将实测谱线与已知元素的谱线对照，识别样品中的元素。}
+\Aitem{e.}{\textbf{定性分析方法：}}
+\Bitem{\textbf{标准试样光谱比较法：}将待检元素纯物质或纯化合物与样品同板并列摄谱，比对谱线。}
+\Bitem{\textbf{铁光谱比较法：}以铁谱作波长标尺，识别未知谱线。}
+\Aitem{f.}{\textbf{灵敏线的选择：}选用激发电位低、跃迁概率高的灵敏线（常为共振线），提高检出能力。}
+\Ans{据此可快速识别样品元素，应用于化学、物理和天文学等领域。}
+\end{textblock*}
+\null\newpage
+\fontsize{10.45bp}{13.6bp}\selectfont
+\begin{textblock*}{483bp}(57bp,65bp)
+\noindent\textbf{2. 设计外部入射光路，能够接收并扫描太阳光的光谱。}\par
+\Ans{\textbf{答：}}
+\Aitem{a.}{\textbf{外部光路：}太阳光$\to$跟踪平面镜$\to$\textbf{太阳观测专用减光片}$\to$成像透镜$\to$入射狭缝；减光片置于汇聚元件前。}
+\Aitem{b.}{\textbf{对准与跟踪：}调节平面镜，使减光后的太阳像稳定落在狭缝上，并随太阳位置变化跟踪；狭缝宽度兼顾信号强度与分辨率。}
+\Aitem{c.}{\textbf{标定与扫描：}用汞灯谱线校准波长；光在仪器内经准直、光栅分光后，驱动光栅在允许波段\textbf{逐点扫描}，记录连续谱与吸收线。}
+\Aitem{d.}{\textbf{数据处理：}扣除暗信号，必要时校正仪器响应，得到相对太阳光谱。}
+\end{textblock*}
+\null\newpage
+\end{document}

@@ -1,0 +1,2224 @@
+{
+  "description": "光栅光谱仪预习报告正文段落结构（已脱敏，不含封面段落）",
+  "paragraphs": [
+    {
+      "index": 22,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "一、实验目的",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 23,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "理解光栅光谱仪的历史背景：通过学习光栅光谱仪的发展历史，包括牛顿的光的色散实验、夫琅和费的衍射光栅发现，以及本生与基尔霍夫的实用光谱学发展，学生将了解光谱仪器的科学和技术背景。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "26",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 24,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "掌握光栅光谱仪的工作原理：学生将学习光栅光谱仪的核心部件——光栅的工作原理，包括光栅方程：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "26",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 25,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "28",
+        "ilvl": "0",
+        "format": "decimalEnclosedCircle",
+        "label_pattern": "%1　",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 26,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "28",
+        "ilvl": "0",
+        "format": "decimalEnclosedCircle",
+        "label_pattern": "%1　",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 27,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "d sin θ = kλ",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 28,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "的应用，以及如何通过对衍射角的测量来确定光源的波长。",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 29,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "学习光谱的产生和分析：学生将了解光谱的产生机制，包括电子的能级变化，以及光谱分析的两种主要类型——定性分析和定量分析。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "26",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 30,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "掌握光栅的特性及其选择：学生将学习光栅的两个重要特性——分辨本领和角色散，以及如何根据实验目标选择合适的光栅，包括光栅闪耀波长、测量范围和分辨率等因素。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "26",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 31,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "实践光栅光谱仪的操作技术：学生将通过实际操作光栅光谱仪，学习实验光路的搭建、光源的选择、狭缝的调节以及光谱数据的采集。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "26",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 32,
+      "section": "一、实验目的",
+      "table_index": 1,
+      "row_index": 0,
+      "text": "波长校准和数据处理：学生将学习如何使用标准光谱线进行波长校准，以及如何通过数据处理软件进行光谱数据的分析和处理。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "26",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 33,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "实验原理",
+      "style": "Normal",
+      "numPr": {
+        "numId": "15",
+        "ilvl": "0",
+        "format": "chineseCountingThousand",
+        "label_pattern": "%1、",
+        "start": "2"
+      },
+      "images": []
+    },
+    {
+      "index": 34,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "实验原理概述",
+      "style": "Normal",
+      "numPr": {
+        "numId": "20",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "（%1）",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 35,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "光谱学是研究光与物质相互作用的科学，涉及光的发射、吸收和散射等现象，能够提供关于物质成分、结构和性质的重要信息。光栅光谱仪的工作原理基于光栅——一个具有规则排列的微小缝隙的光学元件——来分散入射光，形成光谱。光栅能够将复合光分解成单色光，即不同波长的光，这是通过光栅方程 dsinθ=kλ实现的，其中 dd 是光栅常数，θ是衍射角，k是衍射级数，λ是光波的波长。这个方程是理解和操作光栅光谱仪的核心。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 36,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "光谱的产生与电子的能级变化有关，包括跃迁、转动和振动等过程。光谱分析分为定性分析和定量分析，用于识别和测量物质的组成。光栅的两个重要特性是分辨本领和角色散，分辨本领描述了光栅区分接近波长的能力，而角色散描述了光栅将光谱分散的能力。在选择光栅时，需要考虑闪耀波长、测量范围、分辨率和实验经费等因素。闪耀波长是光栅衍射效率最高的波长，对实验结果有重要影响。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 37,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "实验光路包括入射狭缝、准直球面反射镜、光栅和聚焦球面反射镜等组件。光路的设计使得待测光线经过狭缝、反射、衍射和聚焦后形成光谱。利用光栅光谱仪进行光谱测量时，需要掌握的技术包括光源的选择、狭缝的调节、波长的校准和光谱数据的采集与分析。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 38,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 39,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "具体实验原理",
+      "style": "Normal",
+      "numPr": {
+        "numId": "20",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "（%1）",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 40,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "\t\t光谱的产生和分析：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "38",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 41,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "光谱的产生是一个基于量子力学的过程，涉及到原子或分子中电子的能级变化。这些能级变化通常伴随着能量的放出或吸收，表现为光的发射或吸收。具体来说，电子在原子或分子中的能级跃迁包括以下几种：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "33",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 42,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "跃迁：电子从一个能级跳跃到另一个能级时，会吸收或释放特定波长的光。这种跃迁可以是从一个较低的能级到一个较高的能级（吸收光谱），也可以是从较高的能级到较低的能级（发射光谱）。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "43",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 43,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "转动：分子的转动能级变化也会导致光谱的产生。当分子在不同转动能级间跃迁时，会吸收或发射特定波长的光，这在微波或远红外光谱中尤为明显。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "43",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 44,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "振动：分子中的化学键振动也会导致能级变化，从而产生光谱。这些振动能级的变化通常伴随着红外光的吸收或发射。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "43",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 45,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 46,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "光谱的分析是基于这些能级跃迁产生的光谱线进行的，主要分为定性分析和定量分析两种：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "33",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 47,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "定性分析：这种分析的目的在于识别样品中存在的元素或化合物。通过对比样品的光谱与已知物质的光谱特征，可以确定样品中包含哪些特定的元素或化合物。每种元素或化合物都有其独特的光谱“指纹”，通过这些特征可以进行识别。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "9",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 48,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "定量分析：在确定了样品中包含哪些成分之后，定量分析旨在确定这些成分的具体含量。这通常涉及到对光谱中特定谱线的强度进行精确测量，并根据比尔-朗伯定律等关系，将谱线强度与样品中物质的浓度联系起来，从而计算出各成分的含量。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "9",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 49,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "[IMAGE:media/image1.png][IMAGE:media/image2.png]",
+      "style": "Normal",
+      "numPr": null,
+      "images": [
+        {
+          "rId": "rId2",
+          "target": "media/image1.png"
+        },
+        {
+          "rId": "rId3",
+          "target": "media/image2.png"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "图1 光谱与波长图",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 51,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 52,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "\t\t光栅方程：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "38",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 53,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "对同一衍射级数，波长不同衍射角就不同，从而产生色散。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "19",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 54,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "光谱仪通过对衍射角的测量来确定光源的波长。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "19",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 55,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "28",
+        "ilvl": "0",
+        "format": "decimalEnclosedCircle",
+        "label_pattern": "%1　",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 56,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "28",
+        "ilvl": "0",
+        "format": "decimalEnclosedCircle",
+        "label_pattern": "%1　",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 57,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "[IMAGE:media/image3.wmf]",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": [
+        {
+          "rId": "rId4",
+          "target": "media/image3.wmf"
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "[IMAGE:media/image4.png][IMAGE:media/image5.png]",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": [
+        {
+          "rId": "rId5",
+          "target": "media/image4.png"
+        },
+        {
+          "rId": "rId6",
+          "target": "media/image5.png"
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "图2 光栅原理光路图",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 60,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 61,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "\t\t光栅的两个重要特性：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "38",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 62,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "分辨本领：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "17",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 63,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "分辨本领是指光栅能够区分接近的两条光谱线的能力。它定义为光栅分辨出两条非常接近的谱线时，它们波长差的比值。分辨本领越高，光栅区分细微波长差异的能力越强，这对于精确识别和分析光谱线非常重要。分辨本领的大小与光栅的刻线数（N）和使用的光谱级数（k）有关，其表达式为：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 64,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "[IMAGE:media/image6.wmf]",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": [
+        {
+          "rId": "rId7",
+          "target": "media/image6.wmf"
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "28",
+        "ilvl": "0",
+        "format": "decimalEnclosedCircle",
+        "label_pattern": "%1　",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 66,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "28",
+        "ilvl": "0",
+        "format": "decimalEnclosedCircle",
+        "label_pattern": "%1　",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 67,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "光栅刻痕N、光谱级数k越大，分辨本领R就越大，可分辨的△λ越小。从这个公式可以看出，光栅的分辨本领随着刻线数的增加和光谱级数的增加而提高。在实验中，选择具有高分辨本领的光栅对于进行精细光谱分析至关重要。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 68,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 69,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "角色散：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "17",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 70,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "角色散描述了光栅将不同波长的光分散开来的能力，即光栅对光谱的分散程度。它定义为同一级次中，相邻两条谱线主最大衍射角之差与它们波长差的比值。角色散的大小直接影响到光谱仪的光谱分辨率和光谱线宽度。角色散的表达式为：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 71,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "[IMAGE:media/image7.wmf]",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": [
+        {
+          "rId": "rId8",
+          "target": "media/image7.wmf"
+        }
+      ]
+    },
+    {
+      "index": 72,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "28",
+        "ilvl": "0",
+        "format": "decimalEnclosedCircle",
+        "label_pattern": "%1　",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 73,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "28",
+        "ilvl": "0",
+        "format": "decimalEnclosedCircle",
+        "label_pattern": "%1　",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 74,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "角色散描述了分光元件将光谱散开能力的大小。角色散的大小与光栅的光栅常数和衍射角有关，光栅常数越小，角色散越大；衍射角越大，角色散也越大。在实验中，通过调整光栅的角度和选择合适的光栅常数，可以优化光谱的分散程度，以满足特定应用的需求。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 75,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 76,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "\t\t光栅的选择：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "38",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 77,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "选择的原则：在能达到实验目标的前提下，尽可能提升实验效果和降低误差。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "40",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 78,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 79,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "需要考虑的因素：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "40",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 80,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "光栅闪耀波长，测量范围和分辨率（光栅刻线），",
+      "style": "Normal",
+      "numPr": {
+        "numId": "22",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 81,
+      "section": "二、实验原理",
+      "table_index": 1,
+      "row_index": 1,
+      "text": "还需考虑实验经费。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "22",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 82,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "实验仪器",
+      "style": "Normal",
+      "numPr": {
+        "numId": "15",
+        "ilvl": "0",
+        "format": "chineseCountingThousand",
+        "label_pattern": "%1、",
+        "start": "2"
+      },
+      "images": []
+    },
+    {
+      "index": 83,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "实验仪器概述：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "11",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "（%1）",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 84,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "光学系统",
+      "style": "Normal",
+      "numPr": {
+        "numId": "36",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 85,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "光源：提供待测样品的照明光源，可以是氘灯、钨灯、钠灯、汞灯等，根据不同的实验需求选择合适的光源。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "21",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 86,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "入射狭缝S1：用于限制入射光束的宽度，以形成狭缝光源。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "21",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 87,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "准直球面反射镜M1：将入射狭缝发出的光束反射并变成平行光，以照射到光栅上。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "21",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 88,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "光栅G：实验的核心色散元件，用于将复合光分解成单色光。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "21",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 89,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "聚焦球面反射镜M2：将光栅衍射后的光束聚焦，形成光谱。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "21",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 90,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "出射狭缝S2/S3：选择特定波长的光进行检测，S2通常连接光电倍增管或硫化铅、钽酸锂、TGS等接收器件，而S3连接CCD接受器件。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "21",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 91,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 92,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "电子系统",
+      "style": "Normal",
+      "numPr": {
+        "numId": "36",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 93,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "电源系统：为仪器提供稳定的工作电压。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "5",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 94,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "接收系统：将光信号转换为电信号。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "5",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 95,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "信号放大系统：包括前置放大器和放大器，用于增强电信号。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "5",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 96,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "A/D转换系统：将模拟信号转换为数字信号，便于计算机处理。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "5",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 97,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 98,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "软件系统",
+      "style": "Normal",
+      "numPr": {
+        "numId": "36",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 99,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "控制和光谱数据处理操作由计算机完成，包括仪器系统复位、光谱扫描、动作控制、参数设置、数据采集、文件管理等。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "3",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 100,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "根据不同型号和接收仪器，软件系统可能包括PMT操作系统和CCD操作系统，均通过快捷键和下拉菜单进行操作。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "3",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 101,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 102,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "其他组件",
+      "style": "Normal",
+      "numPr": {
+        "numId": "36",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 103,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "电控箱：包含电源、信号放大、控制系统和光源系统，确保仪器的正常运行。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "45",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 104,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "狭缝调节装置：允许用户调整入射狭缝和出射狭缝的宽度，以适应不同的测量需求。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "45",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 105,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 106,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "使用注意事项",
+      "style": "Normal",
+      "numPr": {
+        "numId": "36",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 107,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "确保所有连线正确无误，并在开机前检查电控箱的开关状态。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "13",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 108,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "避免在光电倍增管加有负高压的情况下暴露于强光下，以保护器件不受损害。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "13",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 109,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "调整狭缝宽度时，注意不要超过最大调节宽度，以延长仪器使用寿命。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "13",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 110,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 111,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "实验光路",
+      "style": "Normal",
+      "numPr": {
+        "numId": "11",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "（%1）",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 112,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "光谱仪的实验光路如下图所示。待测光线从入射狭缝S1进入，经准直球面反射镜M1反射后变为平行光，再经光栅G衍射后，由聚焦球面反射镜M2汇聚到出射狭缝S2（光电倍增管）或S3（CCD）。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 113,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "[IMAGE:media/image8.png]",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": [
+        {
+          "rId": "rId9",
+          "target": "media/image8.png"
+        }
+      ]
+    },
+    {
+      "index": 114,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "图3 光谱仪的实验光路",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 115,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "仪器结构如下图所示：",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 116,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "[IMAGE:media/image9.wmf]",
+      "style": "Normal",
+      "numPr": null,
+      "images": [
+        {
+          "rId": "rId10",
+          "target": "media/image9.wmf"
+        }
+      ]
+    },
+    {
+      "index": 117,
+      "section": "三、实验仪器",
+      "table_index": 1,
+      "row_index": 2,
+      "text": "图4 仪器结构",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 118,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "四、实验内容与步骤",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 119,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "（1）实验内容概述：",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 120,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "在本次实验中，我们将深入了解光栅光谱仪的工作原理和操作流程，旨在通过实际操作掌握光谱学的基础知识和光栅光谱仪的使用技术。实验开始前，我们首先回顾光栅光谱仪的发展历史和科学原理，确保对实验背景有充分的理解。接着，我们将熟悉实验仪器的各个组成部分，包括光源、狭缝系统、光栅、反射镜和光电探测器等，并进行必要的安全检查，确保所有仪器连接正确，电源和信号线无误，以保障实验过程的安全。",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 121,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "实验操作步骤如下：首先，我们选择合适的光源，并调整其位置，确保光源稳定且在其工作范围内。然后，我们调节入射狭缝和出射狭缝的宽度，以控制光束的宽度和光谱的分辨率。光栅的安装必须确保平整且固定牢靠。接下来，我们调整光路，确保入射光正确照射到光栅上，并经反射后聚焦到出射狭缝。波长校准是关键步骤，我们使用已知波长的光源对光谱仪进行校准，以确保测量结果的准确性。随后，我们开启电子系统，通过软件控制光谱仪进行光谱扫描，并采集数据。在数据采集过程中，我们将记录所有相关的光谱数据和仪器设置，以便后续分析。",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 122,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "实验数据记录与分析是实验的核心部分。我们将对采集到的光谱数据进行处理，包括基线校正、峰值分析和定量分析等。通过分析光谱数据，我们可以识别样品中的成分，并确定其浓度或含量。最后，我们将根据实验结果撰写详细的实验报告，包括实验目的、原理、步骤、数据分析和结论，并讨论实验中可能的误差来源，提出改进实验方法的建议。",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 123,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "实验结束后，我们将进行仪器复位，将光栅光谱仪恢复到初始状态，并关闭电源。同时，我们将确保所有实验数据已经妥善保存和备份，并清洁仪器表面，确保光学元件不受污染。通过这一系列步骤，学生将能够掌握光栅光谱仪的使用技巧，学会如何进行光谱测量和数据分析，并能够独立完成光谱实验，为将来在科研或工业领域的工作打下坚实的基础。",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 124,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 125,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "（2）具体实验步骤",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 126,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "1.实验设置：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 127,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "将汞灯下端铜柱对准入射狭缝下的铜柱保证高度一致；",
+      "style": "Normal",
+      "numPr": {
+        "numId": "44",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 128,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "将出入射狭缝调节至0.1-0.2mm；",
+      "style": "Normal",
+      "numPr": {
+        "numId": "44",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 129,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "确保电控箱的负高压旋钮逆时针旋至最小值。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "44",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 130,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "注意：使用光电倍增管时，一定不要在光电倍增管加有高压的情况下，暴露于自然光或任何强光下，否则将使倍增管寿命减小、灵敏度降低，甚至损坏倍增管。",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 131,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "",
+      "style": "Normal",
+      "numPr": null,
+      "images": []
+    },
+    {
+      "index": 132,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "\t\t开机与系统复位：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "1",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "2"
+      },
+      "images": []
+    },
+    {
+      "index": 133,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "确认光谱仪已经正确连接并打开电源。执行光栅光谱仪的操作程序。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "2",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 134,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "若复位异常，请检查电控箱电源开关与USB接线，确认开关打开接线正常后，根据系统提示重新复位，即进入仪器系统复位。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "2",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 135,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "复位时间约5-7分钟。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "2",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 136,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "[IMAGE:media/image10.png][IMAGE:media/image11.png]",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": [
+        {
+          "rId": "rId11",
+          "target": "media/image10.png"
+        },
+        {
+          "rId": "rId12",
+          "target": "media/image11.png"
+        }
+      ]
+    },
+    {
+      "index": 137,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "图5 计算机界面",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 138,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 139,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "\t\t波长校准：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "1",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "2"
+      },
+      "images": []
+    },
+    {
+      "index": 140,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "将负高压调节至240左右，点击光谱扫描。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "29",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 141,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "扫描完成后，点击峰值检索，系统将当前图谱中一定范围内的峰值检索出来。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "29",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 142,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "在对话框中输入系统值与实际波长值的差值，点击确定即可。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "29",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 143,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "表1 汞谱线",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 144,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "[IMAGE:media/image12.wmf]",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": [
+        {
+          "rId": "rId13",
+          "target": "media/image12.wmf"
+        }
+      ]
+    },
+    {
+      "index": 145,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 146,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "\t\t测量：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "1",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "2"
+      },
+      "images": []
+    },
+    {
+      "index": 147,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "将钨灯放置在入射狭缝处，将负高压调节至240~260左右，点击光谱扫描。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "32",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 148,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "扫描完成后，点击数据处理，点击检索数据，数据列表，然后右键复制所有数据（指读当前图谱文件所有的强度数据检索并将结果显示出来），导入至EXCEL中。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "32",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 149,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "保存文件后装入玻璃片，然后重复4.1和4.2步骤。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "32",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 150,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "当系统测试结束后，将入射狭缝调节至0.1mm左右，将电控箱的负高压旋钮逆时针旋至最小值。点击菜单栏中“文件\\退出系统”，按照提示关闭电源退出仪器操作系统。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "32",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 151,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 152,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "\t\t重要参数的选择：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "1",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "2"
+      },
+      "images": []
+    },
+    {
+      "index": 153,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "狭缝宽度的选择：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "37",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 154,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "宽度小可以提高谱线精度，但会影响信号强度。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "16",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 155,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "实验中根据光源强度、待测样品性质进行调节试验，在确保检测信号强度前提下，尽可能减小狭缝宽度。参考值0.2mm附近。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "16",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 156,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "在同组实验中，狭缝宽度保持一定。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "16",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 157,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 158,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "负高压大小的选择：",
+      "style": "Normal",
+      "numPr": {
+        "numId": "37",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 159,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "负高压太小影响检测强度，太大影响光电倍增管灵敏度和寿命。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "25",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 160,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "实验中根据光源强度、待测样品性质进行调节试验，在确保检测信号强度前提下，尽可能减小负高压。此项可与狭缝宽度综合考虑。参考值240V附件。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "25",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 161,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "在同组实验中，负高压保持一定。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "25",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 162,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 163,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "波长校准范围的选择:",
+      "style": "Normal",
+      "numPr": {
+        "numId": "37",
+        "ilvl": "0",
+        "format": "lowerLetter",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 164,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "由于光栅的测量范围有限，并且不同的光栅范围不同，在进行波长校准时不能做到线性校准，而是只能校准一个范围。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "7",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 165,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "所以波长校准时在实验需要波长的附件，选择一条或多条标准谱线进行校准。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "7",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 166,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "当改变测量范围时，校准范围也相应改变。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "7",
+        "ilvl": "0",
+        "format": "bullet",
+        "label_pattern": "",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 167,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "",
+      "style": "Normal",
+      "numPr": {
+        "numId": "0",
+        "ilvl": "0"
+      },
+      "images": []
+    },
+    {
+      "index": 168,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "实验要求",
+      "style": "Normal",
+      "numPr": {
+        "numId": "11",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "（%1）",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 169,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "打印汞灯校准谱线，标示波长。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "27",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    },
+    {
+      "index": 170,
+      "section": "四、实验内容与步骤",
+      "table_index": 1,
+      "row_index": 3,
+      "text": "在同一坐标下作出放置玻璃片前后的钨灯谱线图，并做透过率对比（选择3-5个点）。",
+      "style": "Normal",
+      "numPr": {
+        "numId": "27",
+        "ilvl": "0",
+        "format": "decimal",
+        "label_pattern": "%1.",
+        "start": "1"
+      },
+      "images": []
+    }
+  ]
+}

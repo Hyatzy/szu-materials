@@ -1,0 +1,29 @@
+# SZU Materials｜深圳大学课程实验与学习资料
+
+深圳大学本科课程实验报告、预习报告、数据处理脚本及 XeLaTeX 排版源码归档（已完成个人信息、教师姓名、组号与课程编号脱敏）。
+
+## 目录规划
+
+- [`大物实验2/`](./大物实验2/)：《大学物理实验（二）》全学期 9 项完整实验报告 PDF、XeLaTeX 源码与数据处理/绘图脚本（已收录完整）。
+- `电路分析实验/`：预留目录，后续补充《电路分析基础实验》相关资料。
+- `应用光学实验/`：预留目录，后续补充《应用光学实验》相关资料。
+
+## 环境与编译说明
+
+本仓库实验报告主体使用原生 **XeLaTeX** 排版，部分实验附带 Python 数据计算与绘图脚本（`calc.py` / `fig.py`）：
+
+- **TeX 发行版**：TeX Live（需包含 `xeCJK`、`fontspec`、`unicode-math`、`eso-pic`、`needspace`、`multirow`、`tikz`、`pgfplots` 等宏包）。
+- **字体**：正文中文字体默认查找 macOS 版 Microsoft Word 自带的 `Simsun.ttc`（若不存在则回退为 `FandolSong-Regular.otf`），英文及公式数字使用 `Times New Roman`（回退为 `TeX Gyre Termes`）与 `TeX Gyre Termes Math`。
+- **编译方法**：进入对应实验的 `源文件/` 目录，连续运行两遍 `xelatex` 以更新页码引用（如 `\label{rawpage}` / `\label{gradepage}`）：
+
+```bash
+cd 大物实验2/09_弗兰克-赫兹实验/源文件
+xelatex -interaction=nonstopmode 弗兰克赫兹实验_完整版.tex
+xelatex -interaction=nonstopmode 弗兰克赫兹实验_完整版.tex
+```
+
+## 脱敏说明
+
+- 所有报告封面及正文中的个人姓名、学号、组号、指导教师姓名、课程编号均已脱敏并保留模板填写线，方便直接复用。
+- 手写原始数据记录表照片（`01`、`03`）中的组号、姓名及教师签字区域均已做遮盖处理，保留实验测量数据部分。
+- 所有导出 PDF 的元数据（`Author` / `Creator` 等）均已清空。

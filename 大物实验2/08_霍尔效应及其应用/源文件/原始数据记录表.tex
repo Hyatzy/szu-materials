@@ -1,0 +1,59 @@
+% 原始数据记录表：单独起页，不加正文边框（实验时手填）
+% 三段分别对应三次测量：VH–IS、VH–IM、螺线管轴向分布
+\clearpage
+\label{rawpage}%
+\vspace*{14bp}
+\IndPara{33}{{\fontsize{15bp}{18bp}\selectfont\B{原始数据记录表}}}
+\vspace{6bp}
+\IndPara{33}{组号\ \underline{\makebox[52bp]{\GroupNo}}\qquad 姓名\ \underline{\makebox[96bp]{\StuName}}}
+\vspace{2bp}
+\IndPara{33}{$K_{\mathrm{H}}=$\,\underline{\makebox[52bp]{}}\ \ mV/(mA$\cdot$T)\qquad $d=$\,\underline{\makebox[40bp]{}}\ \ mm\qquad $I_{\mathrm{M}}=$\,\underline{\makebox[44bp]{}}\ \ A}
+\vspace{2bp}
+\newcommand{\RawHead}[1]{\par\vspace{6bp}\IndPara{33}{\B{#1}}\vspace{3bp}}
+\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{0pt}
+% 三张表统一：左边与小标题同在 33bp，总宽都是 420bp
+\newcommand{\RawTab}[2]{\par\noindent\hspace*{33bp}\begin{tabular}{#1}\hline #2\end{tabular}\par}
+
+\RawHead{1. $I_{\mathrm{M}}=0.500$~A，测 $V_{\mathrm{H}}$ 随 $I_{\mathrm{S}}$ 的变化}
+\RawTab{|T{60}|T{90}|T{90}|T{90}|T{90}|}{%
+$I_{\mathrm{S}}$（mA） & $V_1$（mV） & $V_2$（mV） & $V_3$（mV） & $V_4$（mV）\\\hline
+1.00 & & & & \\\hline
+1.25 & & & & \\\hline
+1.50 & & & & \\\hline
+1.75 & & & & \\\hline
+2.00 & & & & \\\hline
+2.25 & & & & \\\hline
+2.50 & & & & \\\hline
+2.75 & & & & \\\hline
+3.00 & & & & \\\hline
+3.25 & & & & \\\hline
+3.50 & & & & \\\hline
+3.66 & & & & \\\hline}
+
+\RawHead{2. $I_{\mathrm{S}}=3.00$~mA，测 $V_{\mathrm{H}}$ 随 $I_{\mathrm{M}}$ 的变化}
+\RawTab{|T{60}|T{90}|T{90}|T{90}|T{90}|}{%
+$I_{\mathrm{M}}$（A） & $V_1$（mV） & $V_2$（mV） & $V_3$（mV） & $V_4$（mV）\\\hline
+0.100 & & & & \\\hline
+0.200 & & & & \\\hline
+0.300 & & & & \\\hline
+0.400 & & & & \\\hline
+0.500 & & & & \\\hline
+0.537 & & & & \\\hline}
+
+\RawHead{3. $I_{\mathrm{S}}=3.00$~mA、$I_{\mathrm{M}}=0.500$~A，测螺线管轴线上的磁场}
+\RawTab{|T{60}|T{72}|T{72}|T{72}|T{72}|T{72}|}{%
+$x$（mm） & $V_1$（mV） & $V_2$（mV） & $V_3$（mV） & $V_4$（mV） & $V_{\mathrm{H}}$（mV）\\\hline
+220 & & & & & \\\hline
+200 & & & & & \\\hline
+180 & & & & & \\\hline
+160 & & & & & \\\hline
+140 & & & & & \\\hline
+120 & & & & & \\\hline
+100 & & & & & \\\hline
+80 & & & & & \\\hline
+60 & & & & & \\\hline
+40 & & & & & \\\hline
+20 & & & & & \\\hline}
+
+\vspace{16bp}
+\IndPara{33}{指导教师签字\ \underline{\makebox[100bp]{}}\qquad 日期\ \underline{\makebox[80bp]{}}}
