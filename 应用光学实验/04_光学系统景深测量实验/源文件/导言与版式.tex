@@ -1,0 +1,148 @@
+% !TeX program = xelatex
+% 应用光学实验报告（2026 版课程模板）：封面、批阅页按模板坐标复刻，正文为原生 LaTeX 排版。
+% 本文件由 预习版 / 完整版 两个入口文件 \input，不单独编译。
+
+% ---------------- 当次信息（改这里即可） ----------------
+\newcommand{\CourseName}{应用光学实验}
+\newcommand{\ExperimentName}{光学系统景深测量实验}
+\newcommand{\CollegeName}{物理与光电工程学院}
+\newcommand{\MajorName}{光电信息科学与工程}
+\newcommand{\TeacherName}{}
+\newcommand{\StudentName}{}
+\newcommand{\StudentID}{}
+\newcommand{\LabBench}{3}
+\newcommand{\ExperimentDate}{}
+\newcommand{\SubmissionDate}{}
+
+\documentclass{article}
+\usepackage[paperwidth=595.44bp,paperheight=841.92bp,margin=0bp]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,eso-pic,graphicx,xcolor,array,tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ---------------- 字体 ----------------
+\newcommand{\WordFonts}{/Applications/Microsoft Word.app/Contents/Resources/DFonts/}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}[BoldFont={Times New Roman},BoldFeatures={FakeBold=5}]%
+}{%
+  \setmainfont{texgyretermes-regular.otf}[BoldFont={texgyretermes-regular.otf},BoldFeatures={FakeBold=5}]}
+% 公式：字母、数字用 Times New Roman，运算符用配套的 TeX Gyre Termes Math
+\setmathfont{texgyretermes-math.otf}
+\IfFontExistsTF{Times New Roman}{%
+  \setmathfont[range=up/{Latin,latin,Greek,greek,num}]{Times New Roman}%
+  % 小写斜体用 Termes Math：Times New Roman Italic 的 f、j、y 等两头伸出字宽，紧挨 |、(、/ 或下标时会叠字
+  \setmathfont[range=it/{Latin,Greek,greek}]{Times New Roman Italic}%
+  \setmathrm{Times New Roman}%
+}{\setmathrm{texgyretermes-regular.otf}}
+\setoperatorfont\mathrm
+% 斜体 f 的尾钩向左下伸出字宽，紧挨 |、(、负号或前一个下标时会叠字；公式里每个 f 前统一补 1.5mu
+\AtBeginDocument{%
+  \edef\MathFChar{\Umathcharnum\the\Umathcodenum`f\relax}%
+  \mathcode`f="8000 }
+\begingroup\lccode`\~=`\f\lowercase{\endgroup\gdef~}{\mkern1.5mu\MathFChar}
+\usepackage{xeCJK,needspace,multirow}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\xeCJKDeclareCharClass{CJK}{"2460->"2473} % 圈码①–⑳用宋体，Times New Roman 里没有
+\IfFileExists{\WordFonts Simsun.ttc}{%
+  \setCJKmainfont[Path={\WordFonts},FontIndex=0,AutoFakeBold=5]{Simsun.ttc}%
+}{\setCJKmainfont[AutoFakeBold=5]{FandolSong-Regular.otf}}
+
+% ---------------- 封面、批阅页用的坐标排布命令 ----------------
+% 坐标单位 bp，以纸张左上角为原点，数值来自课程模板的 Word 原生 PDF。
+\newcommand{\SourceStyle}[3]{%
+  \fontsize{#1bp}{15.6bp}\selectfont
+  \ifnum#2=1\bfseries\else\mdseries\fi\color{#3}}
+\newcommand{\FixedText}[4]{%
+  \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (#1,#2)
+    {\resizebox{#3bp}{\height}{#4}};}
+\newsavebox{\FieldBox}
+% CoverValue：第 1 参数为水平中轴；长字段等比例缩小；文字上移 1.5bp 留出横线间距。
+\newcommand{\CoverValue}[4]{%
+  \node[anchor=base,inner sep=0pt,outer sep=0pt] at (#1,{#2-1.5}) {%
+    \sbox{\FieldBox}{\SourceStyle{13.78286}{1}{black}%
+      \xeCJKsetup{CJKglue={\hskip .49bp}}#4}%
+    \ifdim\wd\FieldBox>#3bp\resizebox{#3bp}{!}{\usebox{\FieldBox}}%
+    \else\usebox{\FieldBox}\fi};}
+\newenvironment{ReportPage}{%
+  \null\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+  \begin{scope}[shift={(current page.north west)}]
+}{\end{scope}\end{tikzpicture}\newpage}
+
+% ---------------- 正文版式 ----------------
+\newcommand{\B}[1]{\textbf{#1}}
+\newcommand{\Red}[1]{{\color{red}#1}}
+\setlength{\abovedisplayskip}{3bp}
+\setlength{\belowdisplayskip}{3bp}
+\setlength{\abovedisplayshortskip}{3bp}
+\setlength{\belowdisplayshortskip}{3bp}
+% 大节之间的通栏横线：放在可丢弃的 leaders 里，落在页首时自动消失
+\newcommand{\SectionRule}{\par\addvspace{7bp}%
+  \cleaders\vbox to .48bp{\hbox to\hsize{\hskip-5.52bp\vrule height .48bp width 410.4bp\hss}\vss}\vskip .5bp
+  \nobreak\vskip 3bp}
+% 大节标题：与模板一致，五号加粗
+\newcommand{\MainHead}[1]{\par\Needspace{80bp}\SectionRule{\B{#1}\par}\nobreak}
+% 模板在大节标题下印的“要求”“说明”行
+\newcommand{\TplLine}[1]{{\noindent #1\par}\nobreak}
+\newcommand{\SubHead}[1]{\par\addvspace{5bp}\Needspace{36bp}{\B{#1}\par}\nobreak}
+\newcommand{\ItemHead}[1]{\par\addvspace{4bp}\Needspace{34bp}{\B{#1}\par}\nobreak}
+% 首行缩进两字的正文段
+\newcommand{\BodyPara}[1]{\par\noindent\hspace*{2em}#1\par}
+% 接在公式、图之后的续接段，或整体缩进的段：#1 为左缩进（bp）
+\newcommand{\IndPara}[2]{\par\begingroup\leftskip=#1bp\noindent #2\par\endgroup}
+\newcommand{\ContPara}[1]{\IndPara{0}{#1}}
+% 引出公式的短行：与后面的公式留在同一页
+\newcommand{\LeadPara}[2]{\par\Needspace{58bp}\IndPara{#1}{#2}\nobreak}
+% 分点：#1 左缩进，#2 编号占位宽度，#3 编号，#4 内容；续行悬挂对齐
+\newcommand{\ListPara}[4]{\par\begingroup\interlinepenalty=10000\leftskip=#1bp\hangindent=#2bp\hangafter=1
+  \noindent\makebox[#2bp][l]{#3}#4\par\endgroup}
+\newcommand{\Num}[2]{\ListPara{0}{21}{#1}{#2}}            % 一级：1. 2. 3.
+\newcommand{\Let}[2]{\ListPara{10.5}{21}{#1}{#2}}         % 二级：a. b. c.，比数字父项右移一字
+\newcommand{\LetHead}[1]{\par\addvspace{3bp}\Needspace{32bp}\IndPara{10.5}{\B{#1}}\nobreak} % 二级的加粗小标题
+\newcommand{\Bul}[1]{\ListPara{31.5}{12}{\textbullet}{#1}} % 三级：圆点，再右移
+\newcommand{\BulTwo}[1]{\ListPara{10.5}{12}{\textbullet}{#1}} % 数字父项下直接跟圆点时，圆点右移一字
+\newcommand{\Caption}[1]{\par\vspace{2bp}{\fontsize{9.5bp}{12bp}\selectfont\B{#1}\par}}
+\newcommand{\Fig}[3][]{\par\addvspace{4bp}\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[#1]{figures/#2}\Caption{#3}\end{minipage}\par\addvspace{8bp}}
+% 多幅图共用一个题注：#1 为排好的一行图
+\newcommand{\FigRow}[2]{\par\addvspace{4bp}\noindent\begin{minipage}{\linewidth}\centering
+  #1\Caption{#2}\end{minipage}\par\addvspace{8bp}}
+% 带小题注的子图（局部放大用）：#1 文件名，#2 小题注
+\newcommand{\SubFig}[2]{\begin{minipage}[t]{129bp}\centering\includegraphics[height=180bp]{figures/#1}\par
+  \vspace{1bp}{\fontsize{9bp}{11bp}\selectfont #2\par}\end{minipage}}
+\newcommand{\Eq}[2]{\par\Needspace{34bp}\vspace{3bp}\noindent
+  \hbox to\linewidth{\hfil$\displaystyle #1$\hfil\llap{\textup{(#2)}}}\par\vspace{4bp}}
+\newcommand{\EqNoNum}[1]{\par\Needspace{30bp}\vspace{3bp}\noindent\hbox to\linewidth{\hfil$\displaystyle #1$\hfil}\par\vspace{4bp}}
+% 问答题：题目顶格；回答以“答：”开头并缩进一级；其下字母分点、圆点逐级再缩进
+\newcommand{\Ques}[1]{\par\addvspace{5bp}\Needspace{46bp}{\B{#1}\par}\nobreak}
+\newcommand{\Ans}[1]{\IndPara{21}{\B{答：}#1}}
+\newcommand{\AnsPara}[1]{\IndPara{21}{#1}}
+\newcommand{\AnsLead}[1]{\par\Needspace{58bp}\IndPara{21}{#1}\nobreak}
+\newcommand{\AnsHead}[1]{\par\addvspace{3bp}\Needspace{32bp}\IndPara{21}{\B{#1}}\nobreak}
+\newcommand{\AnsItem}[2]{\ListPara{31.5}{21}{#1}{#2}}
+% 答案内的圈码条目：圈码与“答：”同列；Lead 版引出公式，与公式留在同一页
+\newcommand{\AnsCirc}[2]{\ListPara{21}{21}{#1}{#2}}
+\newcommand{\AnsCircLead}[2]{\par\Needspace{58bp}\AnsCirc{#1}{#2}\nobreak}
+\newcommand{\AnsBullet}[1]{\ListPara{42}{12}{\textbullet}{#1}}
+
+% ---------------- 公式与物理量的简写 ----------------
+\newcommand{\Q}[2]{$#1\,\mathrm{#2}$}                     % 数值 + 单位
+\newcommand{\mm}{\,\mathrm{mm}}
+
+% ---------------- 正文页：边框、字号 ----------------
+% 边框位置取自模板：左 91.92bp、右 502.32bp、上 72.24bp、下 756.24bp（自纸张上沿量）。
+\newif\ifBodyFrame
+\newcommand{\BodyStart}{%
+  \newgeometry{left=97.44bp,right=99bp,top=75.4bp,bottom=91.4bp}%
+  \global\BodyFrametrue
+  \AddToShipoutPictureBG{\ifBodyFrame\AtPageLowerLeft{\setlength{\unitlength}{1bp}%
+    \linethickness{.48bp}\put(91.92,85.68){\framebox(410.4,684){}}}\fi}%
+  \fontsize{10.5bp}{15.6bp}\selectfont
+  \xeCJKsetup{PunctStyle=quanjiao}%
+  \raggedbottom\emergencystretch=12bp\widowpenalty=10000\clubpenalty=10000
+  % 行内公式不在等号、运算符处断行，避免“f′ =”与“200 mm”分在两行
+  \relpenalty=10000\binoppenalty=10000
+  % 运算符两侧的间距只许拉宽、不许压窄，避免两端对齐时“−f′”“+f”贴在一起
+  \medmuskip=4mu plus 2mu\relax\thickmuskip=5mu plus 5mu\relax}
+% 离开正文：之后的页面不再画正文边框
+\newcommand{\BodyEnd}{\clearpage\global\BodyFramefalse}

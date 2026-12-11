@@ -1,0 +1,193 @@
+% 课前完成部分：一、预习问题 —— 四、实验原理
+% 内容依据讲义《实验4 光学系统景深测量实验》；预习问题沿用往届典范的三题。
+% 孔径光阑的判断按高斯公式重新计算（讲义该段把 L2 的焦距、放大率代错），数值见 calc.py。
+\MainHead{一、预习问题（\Red{课前完成}）：}
+\Ques{（1）什么是景深？景深是指物方空间还是像方\mbox{空间？}}
+\Ans{入射光瞳直径一定时，在景像平面上能够成清晰像的物方空间深度称为成像空间的景深，简称\mbox{景深。}}
+\AnsCirc{①}{\B{成因：}物空间只有对准平面与景像平面共轭，对准平面前后的物点在景像平面上成弥散斑。弥散斑小于接收器允许的限度时，仍可看作\mbox{点像。}}
+\AnsCirc{②}{\B{组成：}能成清晰像的最远平面为远景平面，最近平面为近景平面，它们到对准平面的距离分别为远景深度~$\Delta_1$~和近景深度~$\Delta_2$，景深~$\Delta=\Delta_1+\Delta_2$。}
+\AnsCirc{③}{\B{所属空间：}景深指物方空间，是物体沿光轴前后移动而像仍然清晰的范围。像方与之对应的量是焦深，即接收面沿光轴前后移动而像仍然清晰的\mbox{范围。}}
+
+\Ques{（2）孔径光阑、入瞳与出瞳三者的定义和\mbox{关系？}}
+\AnsLead{\B{答：}}
+\AnsHead{① 定义：}
+\AnsItem{a.}{\B{孔径光阑：}光学系统中限制轴上物点成像光束孔径角的光孔，可以是专设的光阑，也可以是某个透镜的\mbox{边框。}}
+\AnsItem{b.}{\B{入瞳：}孔径光阑经它前面的光学系统在物空间所成的像，决定进入系统的光束\mbox{孔径。}}
+\AnsItem{c.}{\B{出瞳：}孔径光阑经它后面的光学系统在像空间所成的像，决定从系统出射的光束\mbox{孔径。}}
+\AnsHead{② 关系：}
+\AnsItem{a.}{入瞳与孔径光阑对前面的系统共轭，出瞳与孔径光阑对后面的系统共轭，因此入瞳与出瞳对整个系统\mbox{共轭。}}
+\AnsItem{b.}{孔径光阑前面没有成像元件时，入瞳就是孔径光阑本身；后面没有成像元件时，出瞳就是孔径光阑\mbox{本身。}}
+\AnsItem{c.}{判断孔径光阑的方法：把系统中所有光孔分别经其前面的系统成像到物空间，对轴上物点张角最小的像是入瞳，对应的光孔就是孔径\mbox{光阑。}}
+\AnsItem{d.}{本实验的可变光阑放在节点镜头前面，前面没有成像元件，它作为孔径光阑时，入瞳就是可变光阑本身，入瞳直径~$2a$~等于光阑的通光\mbox{孔径。}}
+
+\Ques{（3）阅读实验讲义，本次实验的光路示意图如下，可变光阑的直径为~28\,mm，当节点镜头透镜组的距离~$d=110$\,mm 时，若要可变光阑为孔径光阑，可变光阑距离节点镜头的距离~$x$~最远为多少？写出计算\mbox{步骤。}}
+% 图 1：预习问题 3 的光路（横向 0.78bp/mm，纵向 1.25bp/mm；原点为轴上物点 A）
+\par\addvspace{4bp}\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.78bp,y=1.25bp,font=\fontsize{8.5bp}{10bp}\selectfont]
+  % 光轴
+  \draw[dash dot,line width=.4bp] (-22,0) -- (462,0);
+  % 分辨率板
+  \draw[line width=1.2bp,blue!60!black] (0,-30) -- (0,30);
+  \node[anchor=south] at (0,31) {分辨率板};
+  \node[anchor=north east,inner sep=1.5pt] at (0,0) {$A$};
+  % 可变光阑（x 取 46.3 mm）
+  \draw[line width=1.2bp,red!75!black] (133.7,14) -- (133.7,34);
+  \draw[line width=1.2bp,red!75!black] (133.7,-14) -- (133.7,-34);
+  \node[anchor=south east,inner sep=1.5pt] at (150,35) {可变光阑~$\Phi28$};
+  % L1、L2
+  \draw[line width=1bp,{Stealth[length=4bp]}-{Stealth[length=4bp]}] (180,-20) -- (180,20);
+  \draw[line width=1bp,{Stealth[length=4bp]}-{Stealth[length=4bp]}] (290,-20) -- (290,20);
+  \node[anchor=south west,inner sep=1.5pt] at (157,36) {$\mathrm{L_1}$：$f'=200$，$\Phi40$};
+  \node[anchor=north west,inner sep=1.5pt] at (293,-6) {$\mathrm{L_2}$：$f'=350$，$\Phi40$};
+  % L2 边框经 L1 成的像 L2'
+  \draw[line width=.8bp,dashed] (424.4,-44.4) -- (424.4,44.4);
+  \node[anchor=south] at (424.4,45.5) {$\mathrm{L_2'}$};
+  % 张角射线
+  \draw[line width=.4bp,red!75!black] (0,0) -- (133.7,14);
+  \draw[line width=.4bp] (0,0) -- (180,20);
+  \draw[line width=.4bp,dashed] (0,0) -- (424.4,44.4);
+  \node[anchor=west,inner sep=1pt] at (62,2.6) {$u$};
+  % 尺寸
+  \draw[{Stealth[length=3bp]}-{Stealth[length=3bp]},line width=.4bp] (0,-41) -- node[fill=white,inner sep=1pt]{180\,mm} (180,-41);
+  \draw[{Stealth[length=3bp]}-{Stealth[length=3bp]},line width=.4bp] (133.7,-27) -- node[fill=white,inner sep=1pt]{$x$} (180,-27);
+  \draw[{Stealth[length=3bp]}-{Stealth[length=3bp]},line width=.4bp] (180,-27) -- node[fill=white,inner sep=1pt]{$d$} (290,-27);
+  \draw[{Stealth[length=3bp]}-{Stealth[length=3bp]},line width=.4bp] (180,-41) -- node[fill=white,inner sep=1pt]{244.4\,mm} (424.4,-41);
+  \foreach \u in {0,180}{\draw[line width=.3bp] (\u,-32) -- (\u,-44);}
+  \draw[line width=.3bp] (290,-21) -- (290,-30);
+  \draw[line width=.3bp] (424.4,-45) -- (424.4,-48);
+\end{tikzpicture}
+\Caption{图~1\ \ 实验光路图}
+\end{minipage}\par\addvspace{8bp}
+\AnsLead{\B{答：}$x$~最远约为~46.3\,mm，计算步骤如下。}
+\AnsCirc{①}{\B{判断依据：}把可变光阑、透镜~$\mathrm{L_1}$~的边框、透镜~$\mathrm{L_2}$~的边框分别经各自前面的系统成像到物空间，对轴上物点~$A$~张角最小的像是入瞳。要使可变光阑成为孔径光阑，它对~$A$~点的张角~$u$~应当\mbox{最小。}}
+\AnsCircLead{②}{\B{$\mathrm{L_1}$~的边框：}$\mathrm{L_1}$~前面没有成像元件，边框的像就是它本身，半径~20\,mm，到~$A$~点~180\,mm：}
+\Eq{\tan u_1=\frac{20}{180}=0.111}{1}
+\AnsCircLead{③}{\B{$\mathrm{L_2}$~的边框：}$\mathrm{L_2}$~的边框经~$\mathrm{L_1}$~成像到物空间。光线自右向左通过~$\mathrm{L_1}$，物距~$l=-110$\,mm，$f'=200$\,mm，由高斯公式}
+\Eq{\frac{1}{l'}-\frac{1}{l}=\frac{1}{f'},\qquad \frac{1}{l'}=\frac{1}{200}-\frac{1}{110},\qquad l'=-244.4\ \mathrm{mm}}{2}
+\AnsPara{像~$\mathrm{L_2'}$~是放大的虚像，位于~$\mathrm{L_1}$~右侧~244.4\,mm 处，见图~1。像的半径和对~$A$~点的\mbox{张角为}}
+\Eq{y'=20\times\frac{244.4}{110}=44.4\ \mathrm{mm},\qquad \tan u_2=\frac{44.4}{180+244.4}=0.1047}{3}
+\AnsCircLead{④}{\B{可变光阑：}光阑前面没有成像元件，像就是它本身，半径~14\,mm，到~$A$~点的距离为~$180-x$：}
+\Eq{\tan u=\frac{14}{180-x}}{4}
+\AnsCircLead{⑤}{\B{求~$x$：}$\tan u_2<\tan u_1$，可变光阑成为孔径光阑的条件是~$\tan u<\tan u_2$：}
+\Eq{\frac{14}{180-x}<0.1047,\qquad 180-x>133.7\ \mathrm{mm},\qquad x<46.3\ \mathrm{mm}}{5}
+\AnsPara{可变光阑到节点镜头的距离最远约为~46.3\,mm。实验中把光阑放在镜头前约~20\,mm 处，满足这一\mbox{条件。}}
+
+\MainHead{二、实验目的与要求（\Red{课前完成}）：}
+\SubHead{（1）实验目的}
+\Num{1.}{\B{理解光学系统景深与孔径光阑的关系：}改变可变光阑的孔径，观察景深随孔径角的\mbox{变化。}}
+\Num{2.}{\B{掌握测量景深的方法：}用相机和软件的清晰度评价系数确定近景平面和远景平面的位置，由侧推平移台千分丝杆的读数得到\mbox{景深。}}
+\Num{3.}{\B{验证景深与焦距的关系：}改变节点镜头两透镜的间距，得到不同的系统焦距，比较景深的\mbox{大小。}}
+
+\SubHead{（2）实验要求}
+\Num{1.}{\B{预习：}课前阅读讲义，完成预习问题，掌握景深公式和孔径光阑的判断\mbox{方法。}}
+\Num{2.}{\B{光路搭建：}按装配图安装 LED 光源、分辨率板、可变光阑、节点镜头和相机，各元件共轴，可变光阑贴近节点镜头，成为系统的孔径\mbox{光阑。}}
+\Num{3.}{\B{测量：}相机固定在评价系数最大的位置，移动分辨率板，找到评价系数降为最大值一半的两个位置，读出千分丝杆的读数，估读到~0.001\,mm。}
+\Num{4.}{\B{记录：}如实记录光阑尺寸、孔径角、节点镜头间距、两次丝杆读数和调节过程中的现象，记录表请指导教师\mbox{签名。}}
+\Num{5.}{\B{分析：}计算景深和系统焦距，比较不同孔径角、不同焦距下的景深，分析误差来源并回答\mbox{思考题。}}
+
+\Needspace{300bp}\MainHead{三、实验器材（\Red{课前完成}）：}
+\BodyPara{实验器材的名称、规格和数量列于表~1，产品编号取自讲义仪器\mbox{清单。}}
+\par\addvspace{4bp}\noindent\begin{minipage}{\linewidth}\centering
+{\fontsize{9.5bp}{12bp}\selectfont\B{表~1\ \ 实验器材}\par}\vspace{3bp}
+{\fontsize{9bp}{11.5bp}\selectfont\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.25}%
+\newcolumntype{Z}[1]{>{\centering\arraybackslash}p{#1}}%
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\leftskip=3bp\rightskip=3bp plus 2em}p{#1}}%
+\begin{tabular}{|Z{26bp}|Z{56bp}|Z{70bp}|L{95bp}|L{118bp}|Z{30bp}|}\hline
+序号 & 类别 & 产品编号 & 名称 & 规格 & 数量\\\hline
+1 & \multirow{2}{*}{光源} & 1.106.1.08.301 & LED 可调光源 & 外形~85×100\,mm，220\,V 输入，12\,V 输出 & 1\\\cline{1-1}\cline{3-6}
+2 & & 1.302.0.05 & LED 白色照明光源 & 发光面积~100×100\,mm，白色光 & 1\\\hline
+3 & 导轨 & 1.301.0.12 & 90\,mm 导轨 & 90\,mm 宽，30\,mm 高，\newline 1200\,mm 长 & 1\\\hline
+4 & \multirow{3}{*}{滑块} & 1.301.0.13 & 90\,mm 滑块 & 120\,mm 宽，40\,mm 长 & 2\\\cline{1-1}\cline{3-6}
+5 & & 1.301.0.14 & 90\,mm 滑块 & 120\,mm 宽，65\,mm 长 & 1\\\cline{1-1}\cline{3-6}
+6 & & 1.301.0.15 & 90\,mm Y 向移动滑块 & 120\,mm 宽，40\,mm 长，Y 轴平移 & 1\\\hline
+7 & \multirow{2}{*}{调节套筒} & 1.301.0.18 & 调节套筒 & L51\,mm & 2\\\cline{1-1}\cline{3-6}
+8 & & 1.301.0.19 & 调节套筒 & L76\,mm & 3\\\hline
+9 & \multirow{2}{*}{支杆} & 1.301.0.20 & 支杆 & L51\,mm，双头阳螺纹 & 2\\\cline{1-1}\cline{3-6}
+10 & & 1.301.0.21 & 支杆 & L76\,mm，双头阳螺纹 & 3\\\hline
+11 & \multirow{2}{*}{平移台} & 1.301.0.24 & 侧推平移台 & 65×65\,mm 台面，一维侧推，行程~±12.5\,mm，钢丝滚珠 & 1\\\cline{1-1}\cline{3-6}
+12 & & 1.301.0.38 & 齿轮齿条平移台 & 行程~±75\,mm & 1\\\hline
+13 & \multirow{2}{*}{夹具与支架} & 1.301.1.06 & 可调棱镜支架 & 最大夹持物体~44×50×50\,mm & 1\\\cline{1-1}\cline{3-6}
+14 & & 1.301.1.15 & 透镜/反射镜座 & 装 Φ25.4\,mm 镜片，底部带~\mbox{M4 螺纹孔} & 1\\\hline
+15 & 光阑 & 1.301.2.04 & 可变光阑 & 通光 Φ2\,–\,28\,mm，外径 Φ50\,mm & 1\\\hline
+16 & \multirow{3}{*}{镜头与透镜} & 1.303.0.28 & 节点镜头 & 节点镜头 & 1\\\cline{1-1}\cline{3-6}
+17 & & 2.01.01.01.0025 & 平凸透镜 & Φ40\,mm，$f'=200$\,mm，装在节点镜头中 & 1\\\cline{1-1}\cline{3-6}
+18 & & 2.01.01.01.0026 & 平凸透镜 & Φ40\,mm，$f'=350$\,mm，装在节点镜头中 & 1\\\hline
+19 & 目标物 & 1.303.2.2.03 & RT-GBA3-TPS001 & 国标分辨率板 A3 & 1\\\hline
+20 & \multirow{2}{*}{观测与采集} & 2.09.05.016 & 显微目镜 & 10×，最小刻度~0.1\,mm & 1\\\cline{1-1}\cline{3-6}
+21 & & — & 相机与几何光学软件 & 像元~5.2\,μm & 1\\\hline
+22 & 电源线 & 2.03.06.0004 & 电源线 & 三相电源线，220\,V & 1\\\hline
+\end{tabular}}\par
+\end{minipage}\par\addvspace{4bp}
+
+\MainHead{四、实验原理（\Red{课前完成}）：}
+\SubHead{（1）景深的定义}
+\BodyPara{按理想光学系统的特性，物空间的一个平面在像空间只有一个平面与之共轭。除对准平面上的点能成点像外，其他空间点在景像平面上只能成弥散斑。任何光能接收器都有一定的分辨限度，弥散斑小于允许值时，仍可认为是一个点。入射光瞳直径为定值时，在景像平面上所获得的成清晰像的物空间深度称为成像空间的景深，简称\mbox{景深。}}
+\BodyPara{能成清晰像的最远平面称为远景平面，最近平面称为近景平面，它们到对准平面的距离称为远景深度~$\Delta_1$~和近景深度~$\Delta_2$，景深是两者\mbox{之和：}}
+\Eq{\Delta=\Delta_1+\Delta_2}{6}
+\ContPara{远景平面、对准平面和近景平面到入射光瞳的距离分别为~$p_1$、$p$~和~$p_2$，像空间对应的共轭面到出射光瞳的距离分别为~$p_1'$、$p'$~和~$p_2'$，入射光瞳直径为~$2a$，如图~2。以下公式中各量均取\mbox{绝对值。}}
+\Fig[width=330bp]{dof.png}{图~2\ \ 光学系统的景深}
+
+\SubHead{（2）弥散斑与入射光瞳的关系}
+\BodyPara{远景点~$B_1$~和近景点~$B_2$~的成像光束在对准平面上截出直径为~$z_1$、$z_2$~的弥散斑，它们在景像平面上的共轭像直径为~$z_1'$、$z_2'$。景像平面与对准平面之间的垂轴放大率为~$\beta$，\mbox{于是}}
+\Eq{z_1'=\beta z_1,\qquad z_2'=\beta z_2}{7}
+\LeadPara{0}{由图~2 中的相似三角形：}
+\Eq{\frac{z_1}{2a}=\frac{p_1-p}{p_1},\qquad \frac{z_2}{2a}=\frac{p-p_2}{p_2}}{8}
+\LeadPara{0}{由此得}
+\Eq{z_1'=2\beta a\,\frac{p_1-p}{p_1},\qquad z_2'=2\beta a\,\frac{p-p_2}{p_2}}{9}
+\ContPara{景像平面上弥散斑的大小与入射光瞳直径有关，也与距离~$p_1$、$p$~和~$p_2$~\mbox{有关。}}
+
+\SubHead{（3）弥散斑的允许值与正确透视距离}
+\BodyPara{弥散斑直径的允许值决定于光学系统的用途。对普通照相物镜，照片上各点的弥散斑对人眼的张角小于人眼的极限分辨角~$\varepsilon$~时，图像可认为是清晰的。允许的弥散斑大小还与观察距离有关：像上各点对眼睛的张角与直接观察空间各对应点时的张角相等，才能得到正确的空间感觉，满足这一条件的观察距离称为正确透视距离~$D$。}
+\Fig[width=300bp]{persp.png}{图~3\ \ 正确透视}
+\LeadPara{0}{如图~3，眼睛在~$R$~处，景像平面上的像~$y'$~对~$R$~点的张角~$\omega'$~与物~$y$~对入射光瞳中心~$P$~的张角~$\omega$~相等：}
+\Eq{\tan\omega=\frac{y}{p}=\tan\omega'=\frac{y'}{D},\qquad D=\frac{y'}{y}\,p=\beta p}{10}
+\LeadPara{0}{景像平面上和对准平面上弥散斑直径的允许值分别为}
+\Eq{z'=z_1'=z_2'=D\varepsilon=\beta p\varepsilon,\qquad z=z_1=z_2=\frac{z'}{\beta}=p\varepsilon}{11}
+\ContPara{这相当于从入射光瞳中心观察对准平面时，弥散斑~$z_1$、$z_2$~对眼睛的张角都等于极限分辨角~$\varepsilon$。}
+
+\SubHead{（4）景深公式}
+\LeadPara{0}{\hspace*{2em}由式~(8) 解出远景平面和近景平面到入射光瞳的距离：}
+\Eq{p_1=\frac{2ap}{2a-z_1},\qquad p_2=\frac{2ap}{2a+z_2}}{12}
+\LeadPara{0}{远景深度和近景深度为}
+\Eq{\Delta_1=p_1-p=\frac{pz_1}{2a-z_1},\qquad \Delta_2=p-p_2=\frac{pz_2}{2a+z_2}}{13}
+\LeadPara{0}{把~$z_1=z_2=p\varepsilon$~代入：}
+\Eq{\Delta_1=\frac{p^2\varepsilon}{2a-p\varepsilon},\qquad \Delta_2=\frac{p^2\varepsilon}{2a+p\varepsilon}}{14}
+\ContPara{入射光瞳直径、对准平面位置和极限分辨角确定后，远景深度~$\Delta_1$~大于近景深度~$\Delta_2$。总的景深\mbox{为}}
+\Eq{\Delta=\Delta_1+\Delta_2=\frac{4ap^2\varepsilon}{4a^2-p^2\varepsilon^2}}{15}
+\LeadPara{0}{用孔径角~$U$~代替入射光瞳直径，由图~3 有~$2a=2p\tan U$，代入式~(15)：}
+\Eq{\Delta=\frac{4p\varepsilon\tan U}{4\tan^2U-\varepsilon^2}}{16}
+\LeadPara{0}{弥散斑允许值~$z=p\varepsilon$~远小于入瞳直径~$2a$~时，$\varepsilon\ll2\tan U$，式~(16) 简化为}
+\Eq{\Delta\approx\frac{p\varepsilon}{\tan U}=\frac{z}{\tan U}}{17}
+\ContPara{对准平面上允许的弥散斑一定时，景深与孔径角的正切成反比。入射光瞳直径越小，孔径角越小，景深越大，拍照时缩小光圈可以得到更大的清晰范围。本实验中~$p$~是分辨率板到可变光阑的距离，$\tan U=a/p$。}
+
+\SubHead{（5）影响景深的因素}
+\Num{1.}{\B{清晰度要求：}对像的清晰度要求越低，允许的弥散斑越大，景深越大；要求越高，景深\mbox{越小。}}
+\Num{2.}{\B{孔径角：}孔径角越小，景深越大；孔径角越大，景深\mbox{越小。}}
+\Num{3.}{\B{焦距：}焦距越短，景深越大；焦距越长，景深越小。接收器允许的弥散斑~$z'$~一定时，$z=z'/\beta$。对准平面到系统物方主面的距离一定时，焦距越长，放大率~$\beta$~越大，折算到对准平面上的允许值~$z$~越小，由式~(17) 景深\mbox{越小。}}
+
+\SubHead{（6）节点镜头的系统焦距}
+\LeadPara{0}{\hspace*{2em}验证焦距与景深的关系时，要计算节点镜头的系统焦距：}
+\Eq{f'=\frac{f_1'\mkern2mu f_2'}{f_1'+f_2'-d}}{18}
+\ContPara{式中~$f_1'=200$\,mm、$f_2'=350$\,mm 为节点镜头两片透镜的焦距，$d$~为两镜片的间距。实验用到的两种间距\mbox{对应}}
+\EqNoNum{d=60\ \mathrm{mm}:\ f'=\frac{200\times350}{550-60}=142.9\ \mathrm{mm};\qquad d=110\ \mathrm{mm}:\ f'=\frac{200\times350}{550-110}=159.1\ \mathrm{mm}}
+\ContPara{间距由~60\,mm 增大到~110\,mm，系统焦距增大~11.4\%。}
+
+\SubHead{（7）可变光阑成为孔径光阑的条件}
+\BodyPara{实验中可变光阑作为系统的入瞳，要求它对轴上物点的张角小于两片透镜边框在物空间的像的张角。分辨率板到节点镜头~180\,mm，光阑开到最大~28\,mm，按预习问题（3）的方法分别计算两种间距，结果列于表~2。}
+\par\addvspace{4bp}\noindent\begin{minipage}{\linewidth}\centering
+{\fontsize{9.5bp}{12bp}\selectfont\B{表~2\ \ 可变光阑成为孔径光阑的条件}\par}\vspace{3bp}
+{\fontsize{9.5bp}{12bp}\selectfont\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.3}%
+\newcolumntype{Z}[1]{>{\centering\arraybackslash}p{#1}}%
+\begin{tabular}{|Z{44bp}|Z{74bp}|Z{74bp}|Z{46bp}|Z{46bp}|Z{56bp}|Z{56bp}|}\hline
+$d$（mm） & $\mathrm{L_2'}$~位置（mm） & $\mathrm{L_2'}$~半径（mm） & $\tan u_1$ & $\tan u_2$ & $p_{\min}$（mm） & $x_{\max}$（mm）\\\hline
+60 & 85.7 & 28.6 & 0.111 & 0.1075 & 130.2 & 49.8\\\hline
+110 & 244.4 & 44.4 & 0.111 & 0.1047 & 133.7 & 46.3\\\hline
+\end{tabular}}\par
+\end{minipage}\par\addvspace{4bp}
+\ContPara{表中~$\mathrm{L_2'}$~位置从~$\mathrm{L_1}$~向右量起，$p_{\min}$~是分辨率板到可变光阑的最小距离，$x_{\max}=180-p_{\min}$~是光阑到节点镜头的最远距离。讲义给出的条件是分辨率板到光阑的距离大于~147\,mm，比表~2 的两个~$p_{\min}$~都严。光阑放在镜头前约~20\,mm 处时这一距离为~160\,mm，两种间距下可变光阑都是孔径光阑，入瞳直径等于光阑\mbox{孔径。}}
+
+\SubHead{（8）清晰度的判断方法}
+\BodyPara{实验软件在预览图上给出一条红色取样线，自动读取线上每个像素的灰度值，对相邻像素的灰度值求差，取差值的最大值作为清晰度评价系数。成像越清晰，图像边沿处的灰度变化越陡，评价系数越大；图像模糊时评价系数\mbox{变小。}}
+\BodyPara{根据瑞利判据，取评价系数降为最大值一半的位置作为模糊点。相机固定在评价系数最大的位置，沿光轴移动分辨率板，评价系数降为一半的两个位置就是近景平面和远景平面，侧推平移台千分丝杆在这两个位置的读数之差即为\mbox{景深：}}
+\Eq{\Delta=\left|s_1-s_2\right|}{19}
+\ContPara{式中~$s_1$、$s_2$~为两次丝杆读数。相机像元为~5.2\,μm，取样线放在线宽较大的线对上，一条线占的像素多，像素大小带来的误差\mbox{较小。}}

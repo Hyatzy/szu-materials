@@ -1,0 +1,421 @@
+% !TeX program = xelatex
+% 应用光学实验报告 2026 · 实验1完成版。实际操作顺序：平行平晶法、自准直法。
+% 编译：latexmk -xelatex main.tex（或 xelatex main.tex 连续运行两次）
+% 文字、横线和表格由 XeLaTeX 排版；assets/ 包含课程原理图与本次实验原始照片。
+\documentclass{article}
+\usepackage[paperwidth=595.44bp,paperheight=841.92bp,margin=0bp]{geometry}
+\usepackage{lmodern}
+\usepackage{fontspec,xeCJK}
+\usepackage{tikz,graphicx,amsmath}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% 中文使用 TeX Live 自带的 Fandol 宋体；粗体绑定独立字重，避免模拟加粗。
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \setmainfont{TeX Gyre Termes}%
+  \PackageWarningNoLine{optics-template}{Times New Roman unavailable; TeX Gyre Termes substituted}%
+}
+\xeCJKsetup{PunctStyle=plain,CJKglue={\hskip 0pt},CJKecglue={\hskip 0pt}}
+
+% ==================== 在这里填写封面 ====================
+\newcommand{\CourseName}{应用光学实验}
+\newcommand{\ExperimentName}{光学实验基本光路调整与光学元件特性实验}
+\newcommand{\CollegeName}{物理与光电工程学院}
+\newcommand{\MajorName}{光电信息科学与工程}
+\newcommand{\TeacherName}{}
+\newcommand{\StudentName}{}
+\newcommand{\StudentID}{}
+\newcommand{\LabBench}{3}
+\newcommand{\ExperimentDate}{}
+\newcommand{\SubmissionDate}{}
+
+% ==================== 在这里填写正文 ====================
+% 每个大括号内可直接写中文段落、\par、equation、tabular、\includegraphics。
+% 各栏按已填写内容调整留白；内容不会自动流入下一格。超过格高会在日志中警告。
+% 实验结果扩为两页，结论放在评分页顶部，末页为原始记录照片。
+\newcommand{\PreviewContent}{%
+\setlength{\parskip}{3bp}%
+\noindent\textbf{1. 概念：什么是共轴、什么是准直？}\par
+共轴：使需要对准的光学元件的光轴与选定参考光轴重合，调节内容包括横向位置、高度和倾角。准直：使光束各部分的传播方向尽可能平行，减小会聚或发散程度，使光束在实验传播距离内的横向尺寸近似不变。共轴描述元件的位置与方向关系，准直描述光束自身的传播状态。\par
+\noindent\textbf{2. 如何获得准直光束？}\par
+将近似点光源置于会聚透镜的前焦点处，发散光经透镜后形成近似平行光。本实验中，激光先经空间滤波器的物镜与针孔，针孔后的光近似来自一个点光源；将焦距为150 mm的准直透镜置于针孔后约一个焦距处，完成共轴后沿光轴微调，并用自准直法或平行平晶法检验。\par
+\noindent\textbf{3. 检验光束是否准直的两种方法：自准直法、平行平晶法，其各自的原理是什么？}\par
+自准直法利用光路可逆性。在光源与准直透镜之间放置目标板，透镜后放置平面反射镜。光束准直且反射镜垂直于光轴时，反射光近似沿原路返回，目标板处形成等大、正立的返回图样；保持反射镜倾角不变，沿轴向前后移动反射镜，图样大小基本不变。\par
+平行平晶法利用平晶前、后表面反射光的干涉。光束的会聚或发散越明显，条纹越密；接近准直时，条纹变粗、变少。固定平晶姿态，沿光轴微调准直透镜，找到条纹最少、最粗或接近消失的位置，即可判断准直程度较好。\par
+}
+\newcommand{\PurposeContent}{%
+\setlength{\parskip}{3bp}%
+\noindent （1）认识常用光学元件及光机械部件，掌握基本光路调整方法，完成光学系统的共轴调节。\par
+\noindent （2）掌握空间滤波器的调节方法，利用准直透镜获得均匀、较宽的准直光束。\par
+\noindent （3）掌握自准直法和平行平晶法的原理、调节方法及准直判据。\par
+\noindent 实验要求：光源调好后保持固定；轻拿轻放光学器件，避免直视激光；如实记录两种检验方法的实验现象，并请教师在原始记录表上签名。\par
+}
+\newcommand{\EquipmentContent}{%
+\setlength{\parskip}{3bp}%
+\noindent 光学器材：氦氖激光器、空间滤波器（物镜与25 μm针孔）、双凸准直透镜（焦距150 mm、直径40 mm）、加强铝平面反射镜、平行平晶、目标板、可变光阑、带刻度白屏及棱镜。\par
+\noindent 光机械部件：光学导轨、滑块、接杆及支架、调节套筒、镜圈、干板夹和激光管夹持器等。\par
+\par\vspace{2bp}
+{\centering
+\includegraphics[height=80bp]{assets/spatial-filter.jpg}\par
+\vspace{1bp}{\fontsize{9bp}{11bp}\selectfont 图1 空间滤波器\par}}
+}
+\newcommand{\PrincipleContent}{%
+\setlength{\parskip}{2bp}%
+\noindent\textbf{1. 共轴调节原理}\par
+固定可变光阑的高度，使其沿导轨在近端、远端移动时，激光均能通过孔中心，由此建立与导轨平行的参考光轴。随后调节空间滤波器、准直透镜等元件的高度、横向位置与倾角，使它们与参考光轴重合。光源完成调节后保持固定。\par
+\noindent\textbf{2. 空间滤波与光束准直}\par
+空间滤波器由物镜与针孔组成。调节二者的相对位置，使物镜聚焦后的光通过针孔，获得较均匀的发散光。针孔可近似看作点光源，在其后放置准直透镜，使等效点光源位于透镜前焦点。采用薄透镜、近轴近似，并取实物物距和实像像距为正，有：\par
+\begin{equation}\frac{1}{f}=\frac{1}{u}+\frac{1}{v}\tag*{（1）}\end{equation}
+式中，f为透镜焦距，u为物距，v为像距。当物距等于焦距时，像位于无穷远，对应出射光近似平行。本实验先根据针孔与透镜间距、远近处光斑大小变化进行粗调，再利用两种检验方法精调。\par
+\noindent\textbf{3. 平行平晶法检验原理}\par
+将平行平晶倾斜放在准直透镜后，使其前、后表面的反射光在白屏上重叠并发生干涉。会聚或发散光束各处的入射方向不同，两束反射光的相位差随位置变化，形成明暗条纹。光束越接近准直，相位差的空间变化越小，条纹越宽、越稀少。\par
+固定平晶角度，沿光轴微调准直透镜，条纹会由密变疏，在准直附近最少、最粗或接近消失；越过该位置后，条纹再次变密。应在先观察到条纹的基础上逐渐调稀，实际残余条纹还受平晶平行度和光束准直度影响。\par
+\noindent\textbf{4. 自准直法检验原理}\par
+当针孔等效点光源位于准直透镜前焦点时，透镜后得到近似平行光；经垂直于光轴的平面反射镜反射后，光束近似沿原路返回。目标板位于光源与透镜之间，用于观察返回图样。按本实验讲义的判据，目标板处应出现等大、正立的图样，沿轴向移动反射镜时图样大小基本不变。\par
+出射光存在会聚或发散时，目标板处返回图样的大小通常与目标不匹配。调节准直透镜位置，可逐渐减小这种差异，检验并改善准直状态。\par
+\par\vspace{3bp}
+\noindent\makebox[\linewidth][c]{%
+\begin{minipage}[t]{190bp}\centering
+\includegraphics[height=110bp]{assets/parallel-plate.png}\par
+{\fontsize{8.5bp}{11bp}\selectfont 图2 平行平晶法光路\par}
+\end{minipage}\hspace{14bp}%
+\begin{minipage}[t]{190bp}\centering
+\includegraphics[height=110bp]{assets/autocollimation.png}\par
+{\fontsize{8.5bp}{11bp}\selectfont 图3 自准直法光路\par}
+\end{minipage}}\par\vspace{3bp}
+}
+\newcommand{\ProcedureContent}{%
+\setlength{\parskip}{5bp}%
+\noindent 本次实验依次进行共轴调节与空间滤波、平行平晶法检验和自准直法检验。\par
+\noindent\textbf{1. 建立参考光轴}\par
+将激光器、可变光阑及所需支架安装在光学导轨上，调整元件的高度。利用光阑在导轨近端与远端的位置检查激光，通过调节光源的位置和方向，使光束在两处均通过光阑中心，建立与导轨平行的参考光轴。随后固定光源，后续主要调整待加入的元件。\par
+\noindent\textbf{2. 调节空间滤波器与准直透镜}\par
+将空间滤波器置于光路中，调节物镜、针孔的横向位置及轴向间距，使聚焦光通过针孔，形成较均匀的发散光束。将准直透镜置于针孔后约一个焦距处，使透镜中心与参考光轴重合。沿轴向微调透镜，观察不同传播位置的光斑变化，完成准直粗调。\par
+\noindent\textbf{3. 先用平行平晶法检验}\par
+在准直透镜后放置平行平晶，并在反射光方向放置白屏。缓慢调节平晶姿态，使其前、后表面的反射光在屏上重叠，观察明暗干涉条纹。出现可辨条纹后，保持平晶姿态基本不变，小幅前后移动准直透镜，比较条纹疏密，寻找条纹最少、最粗的位置。\par
+调节至条纹最少、最粗的位置后，固定准直透镜并拍摄屏上图样，随后进行自准直法检验。\par
+\noindent\textbf{4. 再用自准直法检验}\par
+保留已调好的光源、空间滤波器与准直透镜，改为自准直光路。在光源与准直透镜之间设置目标板，在透镜后设置平面反射镜。调节反射镜倾角，使返回光到达目标板附近，观察三角孔对应的返回图样，比较其朝向与大小。\par
+在不改变反射镜倾角的情况下，沿导轨将反射镜由近处移至远处，观察目标板处返回图样的朝向与大小变化，分别拍摄近、远位置的实验现象。\par
+\noindent\textbf{5. 对比检验结果}\par
+结合平行平晶法的条纹疏密、宽度变化，以及自准直法中返回图样的正立特征和大小变化，对光束的准直状态进行综合判断。\par
+}
+\newcommand{\DataContent}{%
+\setlength{\parskip}{4bp}%
+\noindent\textbf{1. 实验原始记录}\par
+{\centering
+\includegraphics[width=390bp]{assets/original-record.jpg}\par
+\vspace{2bp}{\fontsize{9bp}{12bp}\selectfont 图4 实验原始记录照片（含教师签名）\par}}
+\noindent\textbf{2. 平行平晶法观察结果}\par
+白屏上出现红色光斑，光斑内的明暗干涉条纹清晰可辨。调节过程中，条纹逐渐变疏、变宽；在最终位置，条纹数量较少、宽度较大。图5中，中央亮区两侧分布着弯曲暗带，亮暗轮廓整体呈眼状。\par
+{\centering
+\begin{minipage}[t]{137bp}\centering
+\includegraphics[height=205bp]{assets/parallel-result.jpg}\par
+{\fontsize{9bp}{12bp}\selectfont （a）原始照片\par}
+\end{minipage}\hspace{12bp}%
+\begin{minipage}[t]{240bp}\centering
+\includegraphics[height=205bp,trim=50bp 630bp 50bp 380bp,clip]{assets/parallel-result.jpg}\par
+{\fontsize{9bp}{12bp}\selectfont （b）条纹区域局部放大\par}
+\end{minipage}\par
+\vspace{2bp}{\fontsize{9bp}{12bp}\selectfont 图5 平行平晶法的屏上图样\par}}
+}
+\newcommand{\AutocollimationData}{%
+\setlength{\parskip}{4bp}%
+\noindent\textbf{3. 自准直法观察结果}\par
+目标板上出现尖端向上的红色三角形返回像，与三角孔朝向一致，呈正立状态。沿光轴将反射镜由近处移至远处后，返回像仍保持正立，大小基本不变。近、远位置的返回图样如图6所示。\par
+{\centering
+\begin{minipage}[t]{188bp}\centering
+\includegraphics[height=260bp]{assets/autocollimation-near.jpg}\par
+{\fontsize{9bp}{12bp}\selectfont （a）反射镜在近处\par}
+\end{minipage}\hspace{10bp}%
+\begin{minipage}[t]{188bp}\centering
+\includegraphics[height=260bp]{assets/autocollimation-far.jpg}\par
+{\fontsize{9bp}{12bp}\selectfont （b）反射镜移至远处\par}
+\end{minipage}\par
+\vspace{2bp}{\fontsize{9bp}{12bp}\selectfont 图6 反射镜处于近、远位置时的返回图样\par}}
+}
+\newcommand{\AnalysisContent}{%
+\setlength{\parskip}{3bp}%
+\noindent\textbf{1. 实验结果分析}\par
+固定平晶倾角，沿轴向微调准直透镜，使针孔接近其前焦面，出射光各处的传播方向趋于一致。此时，平晶前、后表面反射光的相位差随横向位置的变化减缓，干涉条纹因而变宽、变疏。这解释了为何可将条纹最少、最粗作为准直调节的判据。\par
+自准直法通过改变镜距检验光束的传播特性。会聚或发散光束的横向尺度随传播距离变化，移动反射镜后，返回图样的大小通常也会变化；光束近似平行时，改变镜距主要改变传播路程，返回图样的大小基本不变。实验中近、远镜位的返回像均正立且大小基本不变，与上述规律相符。\par
+本实验先根据条纹变化调整透镜，再保持透镜位置进行自准直检验。两种方法分别利用干涉条纹和返回像对镜距的响应，从不同方面验证了光束的准直状态。\par
+\noindent\textbf{2. 误差与影响因素}\par
+\noindent （1）\textbf{方向与位置。}透镜偏心或倾斜、反射镜倾角变化主要表现为光束或返回像偏移。应先完成共轴，移动反射镜时保持倾角稳定，减少额外偏移对大小比较的干扰。\par
+\noindent （2）\textbf{会聚与发散。}针孔到准直透镜的轴向间距决定出射光的会聚状态。应在焦距附近小步微调透镜，并固定平晶倾角比较条纹，避免混入平晶姿态变化的影响。\par
+\noindent （3）\textbf{观察与判断。}物镜与针孔的对准程度影响通光；平晶平行度、表面洁净度影响条纹辨识。保持元件洁净、观察位置固定，有利于比较条纹与返回像。\par
+\noindent\textbf{3. 思考题}\par
+\noindent\textbf{1）不同波长的光源对所测焦距有何影响？}\par
+同一玻璃透镜的折射率随波长变化，其焦距也随之变化。空气中的薄透镜满足：\par
+\begin{equation}
+\frac{1}{f(\lambda)}=[n(\lambda)-1]\left(\frac{1}{R_1}-\frac{1}{R_2}\right)\tag*{（2）}
+\end{equation}
+其中，$n(\lambda)$为材料折射率，$R_1$、$R_2$为按符号约定取值的两面曲率半径。在可见光正常色散范围内，短波长光的折射率较大，对普通凸透镜对应较短焦距；长波长光对应较长焦距。因此测量应注明所用波长；单色光可减少不同波长焦点分离的影响，但不使透镜的焦距与波长无关。\par
+\noindent\textbf{2）调节平行光时，由近及远移动准直镜产生的光斑如何变化？为什么？}\par
+保持针孔等效点光源固定，准直透镜由靠近光源向远处移动，物距$u$逐渐增大。由式（1）可知：$u<f$时出射光发散；$u=f$时近似平行；$u>f$时先会聚，在$v=fu/(u-f)$处形成最小光斑，再向外发散。对各透镜位置，若沿传播方向移动白屏，光斑分别表现为逐渐变大、大小近似不变，以及先变小后变大。\par
+若白屏固定、仅移动透镜，屏上光斑还受屏位置影响，不能笼统认为始终由大变小；扫过屏面成像位置时可先变小后变大。在上述屏面成像条件下，光斑最小表示像点落在屏面，并不等于准直。准直应结合远近光斑变化，并以平晶条纹及自准直返回图样检验。\par
+}
+\newcommand{\ConclusionContent}{%
+\setlength{\parskip}{3bp}%
+本实验完成了光路共轴、空间滤波和光束准直，两种检验结果一致，说明已获得近似平行光束。调节时应先建立并固定参考光轴，再微调准直透镜的轴向位置。本次先用平行平晶法寻找准直位置，再通过不同镜距下的返回像大小复核准直状态，掌握了由条纹变化进行调节、用返回像进行检验的方法。\par
+}
+\newcommand{\FormatRequirements}{%
+\fontsize{9bp}{11bp}\selectfont\setlength{\parindent}{0pt}\setlength{\parskip}{2bp}%
+报告格式要求：\par
+\textcolor{red}{\textbf{1. 提交pdf版本，最后一页需为原始记录表照片或扫描（含有老师签名），请只上传一个文件；}}\par
+2. 正文中文统一宋体，英文Times New Roman，五号，单倍行距，标题可大一号加粗，图表名可小一号；\par
+3. 图、表居中编号、公式居中，编号右对齐，公式需使用公式编辑器输入，不允许截图；\par
+4. 实验现象、数字记录均需有照片佐证，注意有效数字与误差。\par
+}
+
+% ==================== 以下为原版版式 ====================
+% 坐标单位 bp=1/72 英寸，以纸张左上角为原点。数值来自 Word 原生 PDF。
+% Word 的字距、标点压缩和合成粗体与 TeX 不同，固定印刷文字按原行宽校准。
+\newcommand{\SourceStyle}[3]{%
+  \fontsize{#1bp}{15.6bp}\selectfont
+  \ifnum#2=1\bfseries\else\mdseries\fi\color{#3}}
+\newcommand{\FixedText}[4]{%
+  \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (#1,#2)
+    {\resizebox{#3bp}{\height}{#4}};}
+\newsavebox{\FieldBox}
+% CoverValue：第1参数为水平中轴；长字段等比例缩小；文字上移1.5bp留出横线间距。
+\newcommand{\CoverValue}[4]{%
+  \node[anchor=base,inner sep=0pt,outer sep=0pt] at (#1,{#2-1.5}) {%
+    \sbox{\FieldBox}{\SourceStyle{13.78286}{1}{black}%
+      \xeCJKsetup{CJKglue={\hskip .49bp}}#4}%
+    \ifdim\wd\FieldBox>#3bp\resizebox{#3bp}{!}{\usebox{\FieldBox}}%
+    \else\usebox{\FieldBox}\fi};}
+\newsavebox{\BodyBox}
+\newcommand{\BodyArea}[6]{%
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (#1,#2) {%
+    \sbox{\BodyBox}{\begin{minipage}[t]{#3bp}%
+      \SourceStyle{10.5}{0}{black}\setlength{\parindent}{21bp}%
+      \xeCJKsetup{PunctStyle=quanjiao,CJKglue={\hskip 0pt plus .08em minus .02em},CJKecglue={\hskip .25em}}%
+      #6\end{minipage}}%
+    \ifdim\dimexpr\ht\BodyBox+\dp\BodyBox\relax>#4bp%
+      \PackageWarningNoLine{optics-template}{Content '#5' exceeds its fixed box. Shorten or split it}%
+    \fi\typeout{REPORT-HEIGHT #5: \the\dimexpr\ht\BodyBox+\dp\BodyBox\relax}\usebox{\BodyBox}};}
+\newenvironment{ReportPage}{%
+  \null\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+  \begin{scope}[shift={(current page.north west)}]
+}{\end{scope}\end{tikzpicture}\newpage}
+
+\begin{document}
+
+% -------------------- 第 1 页：封面 --------------------
+\begin{ReportPage}
+% 封面横线（纯矢量）：各行右端统一为 505.440bp；同行内部短线保留。
+\fill[black] (204.000,234.720) rectangle (505.440,235.920);
+\fill[black] (218.160,296.880) rectangle (505.440,298.320);
+\fill[black] (163.200,359.520) rectangle (505.440,360.720);
+\fill[black] (161.040,421.680) rectangle (505.440,423.120);
+\fill[black] (189.600,484.080) rectangle (505.440,485.280);
+\fill[black] (175.440,546.480) rectangle (268.080,547.920);
+\fill[black] (296.640,546.480) rectangle (396.720,547.920);
+\fill[black] (453.840,546.480) rectangle (505.440,547.920);
+\fill[black] (204.000,608.880) rectangle (505.440,610.320);
+\fill[black] (261.120,671.280) rectangle (505.440,672.720);
+% 原版文字：位置、基线、行宽
+\FixedText{168.61424}{142.04466}{257.59166}{\SourceStyle{21.86246}{1}{black}深\hspace{11.8bp}圳\hspace{11.8bp}大\hspace{11.8bp}学\hspace{11.8bp}实\hspace{11.8bp}验\hspace{11.8bp}报\hspace{11.8bp}告}
+\FixedText{132.58032}{232.84468}{71.01428}{\SourceStyle{13.78286}{1}{black}课程名称：}
+\CoverValue{360.75}{232.84468}{280}{\CourseName}
+\FixedText{132.58032}{295.24469}{99.56064}{\SourceStyle{13.78286}{1}{black}实验项目名称：}
+\FixedText{134.70996}{357.64465}{42.46687}{\SourceStyle{13.78286}{1}{black}学院：}
+\CoverValue{360.75}{357.64465}{280}{\CollegeName}
+\FixedText{132.58032}{420.04468}{42.46686}{\SourceStyle{13.78286}{1}{black}专业：}
+\FixedText{132.58032}{482.44461}{71.01376}{\SourceStyle{13.78286}{1}{black}指导教师：}
+\CoverValue{360.75}{482.44461}{266}{\TeacherName}
+\FixedText{132.58032}{544.84460}{56.74031}{\SourceStyle{13.78286}{1}{black}报告人：}
+\FixedText{268.17792}{544.84460}{42.46704}{\SourceStyle{13.78286}{1}{black}学号：}
+\FixedText{396.63885}{544.84460}{56.74033}{\SourceStyle{13.78286}{1}{black}实验台：}
+\FixedText{132.58032}{607.24463}{71.01428}{\SourceStyle{13.78286}{1}{black}实验时间：}
+\FixedText{132.58032}{669.64459}{128.10855}{\SourceStyle{13.78286}{1}{black}实验报告提交时间：}
+\FixedText{273.11615}{723.66351}{48.70200}{\SourceStyle{11.88177}{1}{black}教务处制}
+\CoverValue{360.75}{295.24}{252}{\ExperimentName}
+\CoverValue{360.75}{420.04}{252}{\MajorName}
+\CoverValue{228.7}{544.84}{74}{\StudentName}
+\CoverValue{353.68}{544.84}{80}{\StudentID}
+\CoverValue{479.64}{544.84}{46}{\LabBench}
+\CoverValue{360.75}{607.24}{266}{\ExperimentDate}
+\CoverValue{360.75}{669.64}{196}{\SubmissionDate}
+\end{ReportPage}
+
+% -------------------- 第 2 页：预习问题、目的与器材 --------------------
+\begin{ReportPage}
+\draw[black,line width=.48bp] (91.92,72.24) rectangle (502.32,756.24);
+\draw[black,line width=.48bp] (91.92,390.24) -- (502.32,390.24);
+\draw[black,line width=.48bp] (91.92,532.24) -- (502.32,532.24);
+\FixedText{97.44}{83.83761}{134.90329}{\SourceStyle{10.45559}{1}{black}一、预习问题（\textcolor{red}{课前完成}）：}
+\BodyArea{97.44}{99}{399}{282}{preview}{\PreviewContent}
+\FixedText{97.44}{402.0}{168.55}{\SourceStyle{10.45559}{1}{black}二、实验目的与要求（\textcolor{red}{课前完成}）：}
+\BodyArea{97.44}{417}{399}{106}{purpose}{\PurposeContent}
+\FixedText{97.44}{544.0}{134.90329}{\SourceStyle{10.45559}{1}{black}三、实验器材（\textcolor{red}{课前完成}）：}
+\BodyArea{97.44}{559}{399}{187}{equipment}{\EquipmentContent}
+\end{ReportPage}
+
+% -------------------- 第 3 页：实验原理 --------------------
+\begin{ReportPage}
+\draw[black,line width=.48bp] (91.92,72.24) rectangle (502.32,756.24);
+\FixedText{97.44}{83.83761}{134.90329}{\SourceStyle{10.45559}{1}{black}四、实验原理（\textcolor{red}{课前完成}）：}
+\FixedText{119.19}{99.6}{157.56}{\SourceStyle{10.56}{0}{black}要求：简要阐述实验的基本原理，}
+\FixedText{276.69}{99.6}{105.06}{\SourceStyle{10.56}{0}{red}切勿全盘照抄实验讲义}
+\FixedText{381.69}{99.6}{10.56}{\SourceStyle{10.56}{0}{black}。}
+\BodyArea{97.44}{115}{399}{630}{principle}{\PrincipleContent}
+\end{ReportPage}
+
+% -------------------- 第 4 页：实验内容与步骤 --------------------
+\begin{ReportPage}
+% 原版横线和表格边框（纯矢量）
+\fill[black] (89.520,72.000) rectangle (502.560,72.480);
+\fill[black] (89.520,72.480) rectangle (90.000,759.600);
+\fill[black] (89.520,759.600) rectangle (502.560,760.080);
+\fill[black] (502.080,72.480) rectangle (502.560,759.600);
+% 原版文字：位置、基线、行宽
+\FixedText{95.28002}{83.83761}{21.26467}{\SourceStyle{10.45596}{1}{black}五、}
+\FixedText{117.78002}{83.83761}{85.49268}{\SourceStyle{10.45596}{1}{black}实验内容与步骤：}
+\FixedText{95.28002}{99.59997}{178.55692}{\SourceStyle{10.56000}{0}{black}要求：列出实验要求的内容和主要步骤}
+\FixedText{95.28002}{115.19997}{378.05360}{\SourceStyle{10.56000}{0}{red}说明：实际步骤可能与讲义略有不同，请按照实验中实际执行的操作步骤如实记录}
+\FixedText{473.28000}{115.19997}{10.56000}{\SourceStyle{10.56000}{0}{black}。}
+\BodyArea{95.28}{125}{401}{622}{procedure}{\ProcedureContent}
+\end{ReportPage}
+
+% -------------------- 第 5 页：实验数据记录 --------------------
+\begin{ReportPage}
+% 原版横线和表格边框（纯矢量）
+\fill[black] (91.680,72.000) rectangle (504.000,72.480);
+\fill[black] (91.680,72.480) rectangle (92.160,756.000);
+\fill[black] (91.680,756.000) rectangle (504.000,756.480);
+\fill[black] (503.520,72.480) rectangle (504.000,756.000);
+% 原版文字：位置、基线、行宽
+\FixedText{97.43995}{83.83761}{21.26467}{\SourceStyle{10.45596}{1}{black}六、}
+\FixedText{119.93995}{83.83761}{74.79046}{\SourceStyle{10.45596}{1}{black}实验数据记录：}
+\FixedText{97.43995}{99.59997}{378.05962}{\SourceStyle{10.56000}{0}{black}要求：如实记录实验过程和现象，誊抄原始记录表中的相关数据，图表绘制要规范}
+\FixedText{97.43995}{115.19997}{380.25402}{\SourceStyle{10.56000}{0}{red}说明：观察到的实验现象文字描述并提供图片予以辅助证明，图片添加题注，例如：}
+\FixedText{477.38998}{115.19997}{21.05978}{\SourceStyle{10.56000}{0}{red}“图}
+\FixedText{97.43995}{130.79996}{5.28000}{\SourceStyle{10.56000}{0}{red}1}
+\FixedText{102.68995}{130.79996}{84.05865}{\SourceStyle{10.56000}{0}{red}：聚焦后的光斑”}
+\FixedText{181.43996}{130.79996}{10.56000}{\SourceStyle{10.56000}{0}{black}。}
+\BodyArea{97.44}{141}{399}{604}{data}{\DataContent}
+\end{ReportPage}
+
+% -------------------- 第 6 页：自准直法记录 --------------------
+\begin{ReportPage}
+\draw[black,line width=.48bp] (91.92,72.24) rectangle (502.32,756.24);
+\FixedText{97.44}{83.83761}{126}{\SourceStyle{10.45559}{1}{black}六、实验数据记录（续）：}
+\BodyArea{97.44}{102}{399}{643}{autocollimation-data}{\AutocollimationData}
+\end{ReportPage}
+
+% -------------------- 第 7 页：数据分析与思考题 --------------------
+\begin{ReportPage}
+\draw[black,line width=.48bp] (94.32,72.24) rectangle (502.32,759.60);
+\FixedText{99.84}{83.83761}{141}{\SourceStyle{10.45596}{1}{black}七、实验数据分析及思考题：}
+\FixedText{99.84}{99.60}{325.56}{\SourceStyle{10.56}{0}{black}要求：对实验数据进行分析，回答实验讲义或实验现场遇到的思考题。}
+\FixedText{99.84}{115.20}{397.25}{\SourceStyle{10.56}{0}{red}说明：实验数据分析包括根据原始数据记录的数据进行必要的计算、误差及误差来源等}
+\FixedText{99.84}{130.80}{31.56}{\SourceStyle{10.56}{0}{red}分析。}
+\BodyArea{99.84}{141}{397}{607}{analysis}{\AnalysisContent}
+\end{ReportPage}
+
+% -------------------- 第 8 页：实验结论、教师批阅、格式要求 --------------------
+\begin{ReportPage}
+% 原版横线和表格边框（纯矢量）
+\fill[black] (94.080,72.000) rectangle (502.560,72.480);
+\fill[black] (94.080,72.480) rectangle (94.560,604.800);
+\fill[black] (94.080,605.280) rectangle (94.560,667.440);
+\fill[black] (502.080,72.480) rectangle (502.560,604.800);
+\fill[black] (502.080,605.280) rectangle (502.560,667.440);
+\fill[black] (99.840,208.080) rectangle (100.320,448.800);
+\fill[black] (100.320,208.080) rectangle (161.520,208.560);
+\fill[black] (162.000,208.080) rectangle (237.840,208.560);
+\fill[black] (238.320,208.080) rectangle (441.600,208.560);
+\fill[black] (442.080,208.080) rectangle (490.800,208.560);
+\fill[black] (161.520,208.080) rectangle (162.000,448.800);
+\fill[black] (237.840,208.080) rectangle (238.320,448.800);
+\fill[black] (441.600,208.080) rectangle (442.080,448.800);
+\fill[black] (490.800,208.080) rectangle (491.280,448.800);
+\fill[black] (162.000,239.520) rectangle (237.840,240.000);
+\fill[black] (238.320,239.520) rectangle (309.840,240.000);
+\fill[black] (310.320,239.520) rectangle (377.520,240.000);
+\fill[black] (378.000,239.520) rectangle (441.600,240.000);
+\fill[black] (309.840,239.520) rectangle (310.320,383.760);
+\fill[black] (309.840,384.240) rectangle (310.320,426.480);
+\fill[black] (309.840,426.960) rectangle (310.320,448.320);
+\fill[black] (377.520,239.520) rectangle (378.000,448.800);
+\fill[black] (100.320,383.760) rectangle (161.520,384.240);
+\fill[black] (162.000,383.760) rectangle (237.840,384.240);
+\fill[black] (238.320,383.760) rectangle (377.520,384.240);
+\fill[black] (378.000,383.760) rectangle (441.600,384.240);
+\fill[black] (442.080,383.760) rectangle (490.800,384.240);
+\fill[black] (100.320,404.880) rectangle (161.520,405.360);
+\fill[black] (162.000,404.880) rectangle (237.840,405.360);
+\fill[black] (238.320,404.880) rectangle (309.840,405.360);
+\fill[black] (310.320,404.880) rectangle (377.520,405.360);
+\fill[black] (378.000,404.880) rectangle (441.600,405.360);
+\fill[black] (100.320,426.480) rectangle (161.520,426.960);
+\fill[black] (162.000,426.480) rectangle (237.840,426.960);
+\fill[black] (238.320,426.480) rectangle (377.520,426.960);
+\fill[black] (378.000,426.480) rectangle (441.600,426.960);
+\fill[black] (100.320,448.320) rectangle (161.520,448.800);
+\fill[black] (162.000,448.320) rectangle (237.840,448.800);
+\fill[black] (238.320,448.320) rectangle (377.520,448.800);
+\fill[black] (378.000,448.320) rectangle (441.600,448.800);
+\fill[black] (442.080,448.320) rectangle (490.800,448.800);
+\fill[black] (94.560,176.400) rectangle (502.080,176.880);
+\fill[black] (94.080,604.800) rectangle (502.560,605.280);
+\fill[black] (94.560,666.960) rectangle (502.080,667.440);
+% 原版文字：位置、基线、行宽
+\FixedText{99.84010}{188.23761}{96.19735}{\SourceStyle{10.45596}{1}{black}指导教师批阅意见：}
+\FixedText{109.73511}{299.99997}{42.05942}{\SourceStyle{10.56000}{0}{black}评价等级}
+\FixedText{178.88989}{227.75996}{42.05943}{\SourceStyle{10.56000}{0}{black}预习情况}
+\FixedText{318.83496}{227.75996}{42.05939}{\SourceStyle{10.56000}{0}{black}报告撰写}
+\FixedText{450.49512}{292.07996}{31.55957}{\SourceStyle{10.56000}{0}{black}总体评}
+\FixedText{460.99512}{307.67996}{10.56000}{\SourceStyle{10.56000}{0}{black}价}
+\FixedText{167.04004}{251.51996}{52.55923}{\SourceStyle{10.56000}{0}{black}完成预习问}
+\FixedText{167.04004}{267.11996}{63.05905}{\SourceStyle{10.56000}{0}{black}题，并于课前}
+\FixedText{167.04004}{282.71997}{63.05905}{\SourceStyle{10.56000}{0}{black}完成实验报告}
+\FixedText{167.04004}{298.31995}{52.55923}{\SourceStyle{10.56000}{0}{black}中的实验目}
+\FixedText{167.04004}{313.91995}{71.00333}{\SourceStyle{10.56000}{0}{black}的、实验器材、}
+\FixedText{167.04004}{329.51996}{63.05905}{\SourceStyle{10.56000}{0}{black}实验原理部分}
+\FixedText{243.36000}{251.51996}{52.55916}{\SourceStyle{10.56000}{0}{black}按实验要求}
+\FixedText{243.36000}{267.11996}{52.55916}{\SourceStyle{10.56000}{0}{black}如实记录实}
+\FixedText{243.36000}{282.71997}{52.55916}{\SourceStyle{10.56000}{0}{black}验过程和现}
+\FixedText{243.36000}{298.31995}{10.56000}{\SourceStyle{10.56000}{0}{black}象}
+\FixedText{315.35999}{251.51996}{52.55917}{\SourceStyle{10.56000}{0}{black}实验结果表}
+\FixedText{315.35999}{267.11996}{52.55917}{\SourceStyle{10.56000}{0}{black}述规范并有}
+\FixedText{315.35999}{282.71997}{52.55917}{\SourceStyle{10.56000}{0}{black}适当的文字}
+\FixedText{315.35999}{298.31995}{21.05981}{\SourceStyle{10.56000}{0}{black}说明}
+\FixedText{383.03998}{251.51996}{52.55920}{\SourceStyle{10.56000}{0}{black}对实验结果}
+\FixedText{383.03998}{267.11996}{52.55920}{\SourceStyle{10.56000}{0}{black}进行适当的}
+\FixedText{383.03998}{282.71997}{52.55920}{\SourceStyle{10.56000}{0}{black}分析并回答}
+\FixedText{383.03998}{298.31995}{31.55960}{\SourceStyle{10.56000}{0}{black}思考题}
+\FixedText{105.36009}{398.39996}{21.05981}{\SourceStyle{10.56000}{0}{black}好（}
+\FixedText{126.36010}{398.39996}{24.52703}{\SourceStyle{10.56000}{0}{black}20-25}
+\FixedText{150.85669}{398.39996}{10.56000}{\SourceStyle{10.56000}{0}{black}）}
+\FixedText{105.36009}{419.75995}{21.05981}{\SourceStyle{10.56000}{0}{black}中（}
+\FixedText{126.36010}{419.75995}{24.52703}{\SourceStyle{10.56000}{0}{black}15-20}
+\FixedText{150.85669}{419.75995}{10.56000}{\SourceStyle{10.56000}{0}{black}）}
+\FixedText{105.36182}{441.35995}{21.05981}{\SourceStyle{10.56000}{0}{black}差（}
+\FixedText{126.36183}{441.35995}{19.27701}{\SourceStyle{10.56000}{0}{black}0-15}
+\FixedText{145.60841}{441.35995}{10.56000}{\SourceStyle{10.56000}{0}{black}）}
+\FixedText{99.84010}{475.75772}{53.37867}{\SourceStyle{10.45596}{1}{black}成绩评定：}
+\FixedText{362.11441}{584.95770}{74.78799}{\SourceStyle{10.45596}{1}{black}指导教师签字：}
+\FixedText{378.17209}{600.55774}{10.56000}{\SourceStyle{10.45596}{1}{black}年}
+\FixedText{410.28745}{600.55774}{10.56000}{\SourceStyle{10.45596}{1}{black}月}
+\FixedText{442.40256}{600.55774}{10.56000}{\SourceStyle{10.45596}{1}{black}日}
+\FixedText{99.84010}{616.63770}{31.96934}{\SourceStyle{10.45596}{1}{black}备注：}
+\FixedText{99.84}{83.84}{77}{\SourceStyle{10.45596}{1}{black}八、实验结论：}
+\BodyArea{99.84}{94}{397}{76}{conclusion}{\ConclusionContent}
+\BodyArea{89.76}{676}{416}{119}{format-requirements}{\FormatRequirements}
+\end{ReportPage}
+
+% -------------------- 第 9 页：完整原始记录照片 --------------------
+\begin{ReportPage}
+\node[anchor=base,inner sep=0pt,outer sep=0pt] at (297.72,58)
+  {\fontsize{14bp}{18bp}\selectfont\bfseries 实验原始记录};
+\node[anchor=north,inner sep=0pt,outer sep=0pt] at (297.72,78)
+  {\includegraphics[width=510bp,height=680bp,keepaspectratio]{assets/original-record-full.jpg}};
+\node[anchor=base,inner sep=0pt,outer sep=0pt] at (297.72,781)
+  {\fontsize{9bp}{12bp}\selectfont 原始记录表照片（含教师签名）};
+\end{ReportPage}
+\end{document}
