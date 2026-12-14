@@ -1,6 +1,6 @@
-# SZU Materials｜深圳大学课程实验与学习资料
+# SZU Materials｜深圳大学课程资料
 
-深圳大学本科课程实验报告、预习报告、数据处理脚本及 XeLaTeX 排版源码归档（已完成个人信息、教师姓名、组号与课程编号脱敏）。
+这个仓库放我自己做的、跟深圳大学课程有关的资料：实验报告、大作业模板，以及配套的数据处理和绘图脚本。内容都做过脱敏，可以直接拿去改。
 
 ## 目录规划
 
@@ -22,6 +22,8 @@ cd 大物实验2/09_弗兰克-赫兹实验/源文件
 xelatex -interaction=nonstopmode 弗兰克赫兹实验_完整版.tex
 xelatex -interaction=nonstopmode 弗兰克赫兹实验_完整版.tex
 ```
+
+大作业报告模板单独编译，进入 `大作业报告LaTeX模板/` 目录，一条 `latexmk main.tex` 即可（或手动 `xelatex → bibtex → xelatex ×2`）。它的字体走 `ctex` 自动探测，不依赖上面两条系统字体设置。
 
 ## 脱敏说明
 
