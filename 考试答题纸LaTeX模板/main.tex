@@ -1,0 +1,69 @@
+%!TeX program = xelatex
+% [INPUT]: 下方四项信息与报告正文
+% [OUTPUT]: main.pdf，含示例正文和可选的末页评分表
+% [POS]: 基于 SZUAnswerSheet.cls 的报告入口
+% [PROTOCOL]: Update this header on change, then check CLAUDE.md
+\documentclass{SZUAnswerSheet}
+
+% 学年只填末两位。例如二〇二六至二〇二七学年第一学期写作 \SheetTerm{二六}{二七}{一}。
+\SheetTerm{}{}{}
+\SheetCourse{}{}{}   % 课程编号、课程名称、主讲教师
+\SheetStudent{}{}{}  % 学号、姓名、专业年级
+\SheetTitle{均值滤波对孤立亮点的影响}{} % 题目、第二行（可留空）
+
+\begin{document}
+% 从这里开始替换示例。以下灰度值均为构造数据。
+\section{实验目的}
+在一幅黑色图像中放入一个白点。经过一次均值滤波，这个点会消失吗？
+如果调大滤波窗口，原来集中在一个像素上的亮度会怎样分布？
+
+\section{实验方法}
+\subsection{构造输入图像}
+取一幅 $9\times9$ 的灰度图像，令中心像素的灰度为 $255$，其余像素均为 $0$。
+图像外的像素按 $0$ 处理。计算时保留浮点数，只在表格中将结果保留两位小数。
+
+\subsection{计算窗口均值}
+分别选取边长 $k=3$ 和 $k=5$ 的正方形窗口，在原图上各计算一次。
+设 $r=(k-1)/2$，像素 $(i,j)$ 处的输出为
+\begin{equation}\label{eq:mean}
+  J_k(i,j)=\frac{1}{k^2}\sum_{u=-r}^{r}\sum_{v=-r}^{r} I(i+u,j+v).
+\end{equation}
+以 $3\times3$ 窗口为例，窗口覆盖白点时，九个像素的灰度之和为 $255$，
+输出为 $255/9\approx28.33$。窗口移出白点后，输出为 $0$。
+
+\clearpage % 示例将结果和评分表放在同一页，正文可自然跨页
+\section{实验结果}
+根据式~\eqref{eq:mean}，只要窗口覆盖白点，窗口内的灰度之和就相同。
+以白点为中心，横向和纵向各有 $k$ 个窗口位置满足这一条件。
+表~\ref{tab:peak} 列出两种窗口下的结果。
+
+\begin{table}[htbp]
+  \centering
+  \caption{窗口大小对亮点峰值和覆盖范围的影响}\label{tab:peak}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular*}{0.9\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    处理方式 & 中心灰度 & 非零像素数 & 全图灰度之和 \\
+    \midrule
+    原图           & 255.00 &  1 & 255 \\
+    $3\times3$ 均值 &  28.33 &  9 & 255 \\
+    $5\times5$ 均值 &  10.20 & 25 & 255 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{分析与心得}
+只看中心灰度，原来的白点似乎已接近消失。但把所有像素相加，两次输出的灰度总和都为
+$255$。均值滤波将亮度分摊到了周围的像素。窗口越大，亮点的峰值越低，影响的范围越广。
+
+这次计算让我注意到边界条件。若把白点移到左上角，仍在图像外补零，则只有四个
+$3\times3$ 窗口能覆盖它。此时输出的灰度总和降至 $4\times255/9\approx113.33$。
+因此，比较滤波前后的灰度总和时，还要说明亮点位置和边界的处理方式。
+
+% 仅在课程要求评分表时保留下面的命令。四列名称和分值均可改。
+\ReviewTable
+  {实验方法与\newline 任务理解\newline（20 分）}
+  {程序实现及\newline 结果正确性\newline（30 分）}
+  {结果对比与\newline 问题分析\newline（35 分）}
+  {报告规范与\newline 可复现性\newline（15 分）}
+\end{document}
