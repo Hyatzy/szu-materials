@@ -1,0 +1,333 @@
+\input{preamble.tex}
+\begin{document}
+\Cover{片外存储器读写实验}{}{}{}
+\ReportTitle{片外存储器读写实验}
+\Head{一、实验内容}
+\Num{1.}{学习使用 GD32 单片机的 I2C 和 SPI 串行通信协议，通过 I2C 读写 E2PROM 或 SPI 读写 FLASH。}
+\Head{二、实验目的}
+\Num{1.}{掌握 I2C 和 SPI 串行通信的基础知识、通信原理和通信协议；}
+\Num{2.}{掌握 E2PROM 和 FLASH 的读写原理和使用方法。}
+\Head{三、实验仪器与器件}
+\noindent\hspace{21bp}兆易创新 GD32F303CBT6 开发套件（4T8003 实训考核套件）
+\Head{四、实验报告}
+\Num{1.}{写出编写的程序}
+\Num{2.}{写出软件调试过程}
+\Num{3.}{描述实验结果}
+\Num{4.}{分析实验中故障原因}
+
+\par\vspace{6bp}
+\begin{RowHead}\setlength{\parindent}{0pt}{\bfseries 实验记录：}\end{RowHead}
+\vspace{-.5bp}
+\begin{RowBody}
+\Sec{1\quad 编写的程序}
+
+节点 A 的 I2C 总线（PB6、PB7）上挂有 AT24C02 EEPROM 和 OLED，SPI1（PB12～PB15）上接有 SX1278 无线芯片。板上未配 SPI FLASH，SPI 部分改为读写 SX1278 内部的 256 字节 FIFO RAM，同样验证了 SPI 对片外存储单元的读写时序。
+
+\Sub{（1）I2C 总线读：收尾时序}
+
+写操作时序是起始、器件地址、单元地址、数据、停止。读操作要先写单元地址，再发重复起始转为接收，最后一个字节回 NACK 并发停止信号。所有等待都带超时，从机无应答时返回错误。
+
+\begin{Code}
+ErrStatus I2C_Bus_Read(uint8_t addr, uint8_t reg, uint8_t *buf, uint16_t len)
+{
+    uint16_t left = len;
+    uint32_t t;
+
+    if(0U == len){
+        return SUCCESS;
+    }
+    if(ERROR == wait_flag(I2C_FLAG_I2CBSY, RESET)){
+        reinit_after_error();
+    }
+    if(ERROR == start_addr(addr, I2C_TRANSMITTER)){
+        stop_bus();
+        return ERROR;
+    }
+    i2c_flag_clear(I2C_PERIPH, I2C_FLAG_ADDSEND);
+    if(ERROR == wait_flag(I2C_FLAG_TBE, SET)){
+        reinit_after_error();
+        return ERROR;
+    }
+    i2c_data_transmit(I2C_PERIPH, reg);
+    if(ERROR == wait_flag(I2C_FLAG_BTC, SET)){
+        reinit_after_error();
+        return ERROR;
+    }
+
+    /* 重复起始，转为接收。N 个字节的收尾时序按用户手册：
+       最后一个字节回 NACK，然后发 STOP；N=2 时要提前设置 ACK 位置 */
+    if(2U == len){
+        i2c_ackpos_config(I2C_PERIPH, I2C_ACKPOS_NEXT);
+    }
+    if(ERROR == start_addr(addr, I2C_RECEIVER)){
+        stop_bus();
+        i2c_ackpos_config(I2C_PERIPH, I2C_ACKPOS_CURRENT);
+        return ERROR;
+    }
+    if(len < 3U){
+        i2c_ack_config(I2C_PERIPH, I2C_ACK_DISABLE);
+    }
+    i2c_flag_clear(I2C_PERIPH, I2C_FLAG_ADDSEND);
+    if(1U == len){
+        i2c_stop_on_bus(I2C_PERIPH);
+    }
+
+    t = I2C_TIMEOUT;
+    while(left > 0U){
+        if(3U == left){
+            if(ERROR == wait_flag(I2C_FLAG_BTC, SET)){
+                break;
+            }
+            i2c_ack_config(I2C_PERIPH, I2C_ACK_DISABLE);
+        }
+        if(2U == left){
+            if(ERROR == wait_flag(I2C_FLAG_BTC, SET)){
+                break;
+            }
+            i2c_stop_on_bus(I2C_PERIPH);
+        }
+        if(RESET != i2c_flag_get(I2C_PERIPH, I2C_FLAG_RBNE)){
+            *buf++ = i2c_data_receive(I2C_PERIPH);
+            left--;
+            t = I2C_TIMEOUT;
+        }else if(0U == --t){
+            break;
+        }
+    }
+
+    t = I2C_TIMEOUT;
+    while((I2C_CTL0(I2C_PERIPH) & I2C_CTL0_STOP) && --t){
+    }
+    i2c_ack_config(I2C_PERIPH, I2C_ACK_ENABLE);
+    i2c_ackpos_config(I2C_PERIPH, I2C_ACKPOS_CURRENT);
+
+    if(left > 0U){
+        reinit_after_error();
+        return ERROR;
+    }
+    return SUCCESS;
+}
+\end{Code}
+
+\Sub{（2）AT24C02 写入：按页拆分和 ACK 轮询}
+
+EEPROM 收到数据后要进行内部写周期，这段时间器件不应答。程序反复探测器件地址，收到应答就说明写完了，比固定延时 5~ms 更快。
+
+\begin{Code}
+/*!
+    \brief      写周期期间器件不应答，反复探测到应答就说明写完了
+    \param[out] polls: 探测次数，可传 NULL
+*/
+ErrStatus AT24C02_WaitReady(uint32_t *polls)
+{
+    uint32_t n = 0U;
+
+    while(ERROR == I2C_Bus_Probe(AT24C02_ADDR)){
+        if(++n > 2000U){
+            return ERROR;
+        }
+    }
+    if(NULL != polls){
+        *polls = n;
+    }
+    return SUCCESS;
+}
+
+ErrStatus AT24C02_WriteBuf(uint8_t mem, const uint8_t *buf, uint16_t len)
+{
+    uint16_t addr = mem;
+    uint16_t chunk;
+
+    while(len > 0U){
+        /* 本次最多写到当前页末尾 */
+        chunk = (uint16_t)(AT24C02_PAGE - (addr % AT24C02_PAGE));
+        if(chunk > len){
+            chunk = len;
+        }
+        if(ERROR == AT24C02_WritePageRaw((uint8_t)addr, buf, (uint8_t)chunk)){
+            return ERROR;
+        }
+        addr = (uint16_t)(addr + chunk);
+        buf += chunk;
+        len = (uint16_t)(len - chunk);
+    }
+    return SUCCESS;
+}
+\end{Code}
+
+\Sub{（3）SPI 读写}
+
+SPI 是全双工的，发一个字节的同时收一个字节。SX1278 的地址字节最高位为 1 表示写、为 0 表示读，片选拉低期间可以连续传输。
+
+\begin{Code}
+/* 全双工：发一个字节的同时收一个字节 */
+static uint8_t spi_xfer(uint8_t tx)
+{
+    while(RESET == spi_i2s_flag_get(SPI1, SPI_FLAG_TBE)){
+    }
+    spi_i2s_data_transmit(SPI1, tx);
+    while(RESET == spi_i2s_flag_get(SPI1, SPI_FLAG_RBNE)){
+    }
+    return (uint8_t)spi_i2s_data_receive(SPI1);
+}
+
+void SX_BurstWrite(uint8_t reg, const uint8_t *buf, uint16_t len)
+{
+    uint16_t i;
+
+    SX_CS_LOW();
+    (void)spi_xfer((uint8_t)(reg | 0x80U));
+    for(i = 0U; i < len; i++){
+        (void)spi_xfer(buf[i]);
+    }
+    SX_CS_HIGH();
+}
+
+void SX_BurstRead(uint8_t reg, uint8_t *buf, uint16_t len)
+{
+    uint16_t i;
+
+    SX_CS_LOW();
+    (void)spi_xfer((uint8_t)(reg & 0x7FU));
+    for(i = 0U; i < len; i++){
+        buf[i] = spi_xfer(0x00U);
+    }
+    SX_CS_HIGH();
+}
+\end{Code}
+
+\Sec{2\quad 软件调试过程}
+
+\Item{①}{\textbf{编译下载。}工程编译结果 0~Error、0~Warning，Flash 占用 17.8~KB，SRAM 占用 2.5~KB。}
+
+\Item{②}{\textbf{在线调试。}在 \C{AT24C02_WriteBuf} 入口设断点，命令窗口读取 I2C0 寄存器（基地址 0x40005400），见图~1 和表~1，局部变量窗口显示了函数参数。}
+
+\Fig{345bp}{../figures/keil_mem.png}{图~1\quad Keil 调试界面，命令窗口显示 I2C0 寄存器}
+
+\TabCap{表~1\quad 调试器读到的 I2C0 寄存器}
+\begin{Tab}{llL{235bp}}
+\textbf{寄存器} & \textbf{读数} & \textbf{含义} \\
+\midrule
+I2C\_CTL0 & 0x00000401 & I2CEN、ACKEN 为 1，I2C 已打开，自动回应答 \\
+I2C\_CTL1 & 0x0000003C & I2C 外设时钟频率设置为 60~MHz（APB1 时钟） \\
+I2C\_CKCFG & 0x0000012C & 分频值 300，对应 SCL 100~kHz，见式~\eqref{eq:scl} \\
+I2C\_DATA & 0x0000005A & 最近一次传输的数据，和单字节测试写入的 0x5A 一致 \\
+\end{Tab}
+\begin{equation}
+f_{\mathrm{SCL}}=\frac{f_{\mathrm{APB1}}}{2N}=\frac{60~\mathrm{MHz}}{2\times 300}=100~\mathrm{kHz}
+\label{eq:scl}
+\end{equation}
+\Item{③}{\textbf{串口查看测试结果。}程序上电后自动运行全部测试，并从串口打印结果，实际输出如下：}
+
+\begin{Code}
+==== Lab external memory: AT24C02 + SX1278 FIFO ====
+[I2C] scan 8-bit addr: 0x78 0xA0
+[I2C] byte write/read @0x10
+  wrote 0x5A read 0x5A, write-cycle ack polls=12, total=1.748 ms
+[I2C] pattern test, 248 bytes, page write + sequential read
+  kind   write(ms)   read(ms)  errors
+  addr       73.73      22.63       0
+  0x55       73.73      22.63       0
+  0xAA       73.73      22.63       0
+  lfsr       73.73      22.63       0
+  last pattern first 32 bytes read back:
+  00: EA 75 82 41 98 4C 26 13 B1 E0 70 38 1C 0E 07 BB
+  10: E5 CA 65 8A 45 9A 4D 9E 4F 9F F7 C3 D9 D4 6A 35
+[I2C] page rollover test, area 0x40~0x7F preset to 0xEE, write 01 02 ... without split
+  start=0x44 crosses  8-byte boundary: continuous
+  40: EE EE EE EE 01 02 03 04 05 06 07 08 EE EE EE EE
+  50: EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE
+  60: EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE
+  start=0x4C crosses 16-byte boundary: ROLLED OVER
+  40: 05 06 07 08 EE EE EE EE EE EE EE EE 01 02 03 04
+  50: EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE
+  60: EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE
+  start=0x5C crosses 32-byte boundary: ROLLED OVER
+  40: EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE
+  50: 05 06 07 08 EE EE EE EE EE EE EE EE 01 02 03 04
+  60: EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE EE
+[I2C] split by 8-byte page, write 8 bytes at 0x24:
+  20: EE EE EE EE 11 22 33 44 55 66 77 88 EE EE EE EE
+[I2C] boot counter in EEPROM @0xFC = 3
+[SPI] SX1278 RegVersion=0x12 (expect 0x12), RegOcp=0x2B (0x2B), RegLna=0x20 (0x20)
+  RegOpMode=0x81 (expect 0x81 LoRa standby)
+  FIFO test 256 bytes @ SCK=3750000 Hz
+  kind   write(us)   read(us)  errors
+  0          887.6      883.3       0
+  1          887.2      883.0       0
+  2          887.3      883.3       0
+  last pattern first 16 bytes read back:
+  00: 0B 30 55 7A 9F C4 E9 0E 33 58 7D A2 C7 EC 11 36
+==== test done ====
+[I2C] read speed, 248 bytes sequential
+  SCL=100000 Hz  ok   22.63 ms  11.0 kB/s  mismatch=0 CKCFG=0x012C RT=0x3C
+  SCL=200000 Hz  ok   11.31 ms  21.9 kB/s  mismatch=0 CKCFG=0x8064 RT=0x13
+  SCL=400000 Hz  ok   5.66 ms  43.8 kB/s  mismatch=0 CKCFG=0x8032 RT=0x13
+\end{Code}
+
+\Sec{3\quad 实验结果}
+
+\Sub{（1）I2C 读写 AT24C02}
+
+\Item{①}{总线扫描找到两个器件：0x78 是 OLED，0xA0 是 AT24C02，和原理图一致。}
+
+\Item{②}{单字节写入 0x5A 后读回 0x5A。从写入到器件恢复应答共 1.748~ms，优于手册规定的最长 5~ms 写周期。}
+
+\Item{③}{全片前 248 字节用地址值、0x55、0xAA、伪随机序列四种图案写入并回读，错误字节都是 0。按 8 字节一页写入共耗时 73.73~ms。不同 I2C 时钟下的读速度见表~2。}
+
+\TabCap{表~2\quad 不同 I2C 时钟下的读速度}
+\begin{Tab}{cccc}
+\textbf{SCL 频率} & \textbf{读 248 字节耗时} & \textbf{读速度} & \textbf{回读比对} \\
+\midrule
+100~kHz & 22.63~ms & 11.0~kB/s & 0 错 \\
+200~kHz & 11.31~ms & 21.9~kB/s & 0 错 \\
+400~kHz & 5.66~ms & 43.8~kB/s & 0 错 \\
+\end{Tab}
+
+读时间和理论值吻合。每字节传输 9 位，400~kHz 时
+\begin{equation}
+t=\frac{248\times 9}{400~\mathrm{kHz}}=5.58~\mathrm{ms}
+\end{equation}
+实测 5.66~ms，多出的部分是地址阶段。
+
+\textbf{数据保持。}程序在 0xFC 存放一个上电计数器。擦除芯片 Flash 并重新烧录后读到 3，随后两次复位读到 4、5。计数不受 Flash 擦除和复位影响，说明数据确实保存在片外；拍照时屏幕上的计数从 8 变为 9，见图~2、图~3。AT24C02 属于非易失存储器，手册规定断电后数据保持，本次未单独做断电测试。
+
+\Fig{250bp}{../photos_report/photo4.jpg}{图~2\quad OLED 显示上电次数 Boot=8、SPI 错误数 e=0}
+
+\Fig{250bp}{../photos_report/photo5.jpg}{图~3\quad 按复位键后上电次数变为 Boot=9}
+
+\Sub{（2）SPI 读写 SX1278}
+
+读到 RegVersion=0x12、RegOcp=0x2B、RegLna=0x20，和芯片默认值一致，SPI 通信正常。切换到 LoRa 待机模式后，RegOpMode 读回 0x81。在 3.75~MHz 时钟下，256 字节 FIFO 写入约 887~µs、读取约 883~µs，3 种图案回读错误都是 0。理论传输时间为
+\begin{equation}
+t=\frac{257\times 8}{3.75~\mathrm{MHz}}\approx 548~\upmu\mathrm{s}
+\end{equation}
+其余时间花在等待标志和软件循环上。
+
+\Sec{4\quad 实验中故障原因分析}
+
+\Item{（1）}{\textbf{提高 I2C 时钟后反而变慢。}第一次测试时 400~kHz 读取耗时约 36~ms，比 100~kHz 还慢。读取寄存器发现 CKCFG=0x816C，和 100~kHz 的 0x012C、200~kHz 应有的 0x8064 都对不上。查阅固件库源码后确认，\C{i2c_clock_config()} 用按位或写入分频值，运行中改速度时新旧值混在了一起。改速度前先调用 \C{i2c_deinit()} 复位外设，读时间随即恢复为 5.66~ms。}
+
+\Item{（2）}{\textbf{页回卷现象和手册不符。}按手册，AT24C02 页大小为 8 字节，第一版演示程序从 0x24 写 8 字节，预期发生回卷，实际却连续写入。于是逐级测试：跨 8 字节边界时连续写入，跨 16 字节边界时才回卷（0x05～0x08 落到了页首），这颗芯片实测页大小是 16 字节。程序仍按 8 字节分页，可以兼容两种器件，代价是写入略慢。}
+
+\Item{（3）}{\textbf{I2C 初始化顺序。}OLED 的电源由 PB5 控制，低电平时屏幕通电，程序先让 PB5 输出低电平，等待 100~ms 后再初始化 I2C。}
+
+\Item{（4）}{\textbf{其他常见原因。}SDA、SCL 未配置成开漏；器件地址的 7 位和 8 位写法混淆；写完没等写周期结束就读；SPI 模式设置和器件不一致；片选控制时序错误。}
+\end{RowBody}
+\vspace{-.5bp}
+\begin{RowHead}\setlength{\parindent}{0pt}{\bfseries 实验结论及思考：}\end{RowHead}
+\vspace{-.5bp}
+\begin{RowBody}
+\Sec{实验结论}
+
+本实验用硬件 I2C 完成了 AT24C02 的单字节、页写、连续读，全片校验 0 错误，并验证了复位和重新烧录后数据保留；用硬件 SPI 完成了 SX1278 寄存器和 256 字节 FIFO 的读写，校验 0 错误。实验中还实测了写周期时间、不同时钟下的读速度和器件的实际页大小。
+
+\Sec{思考}
+
+I2C 只需两根线，靠地址区分器件，适合连接多个低速器件，但属于半双工，速度较低。SPI 需要四根线，每个从机要一根片选，优点是全双工、速度高。本实验中 SPI（3.75~MHz）读 256 字节约 0.88~ms，I2C（400~kHz）读 248 字节约 5.66~ms。
+
+本次实验提醒我，手册和实物可能存在差异，实际器件要靠测试确认。按手册给出的最小页大小分页写入，兼容性最好；需要高写入速度时，再按实测页大小优化。EEPROM 的写入寿命有限，手册标称 100 万次，频繁写入的数据要做磨损均衡或减少写入次数。
+\end{RowBody}
+\vspace{-.5bp}
+\Review
+\end{document}

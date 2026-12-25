@@ -1,0 +1,263 @@
+\input{preamble.tex}
+\begin{document}
+\Cover{GD32 基本 I/O 实验}{}{}{}
+\ReportTitle{实验二\quad GD32 基本 I/O 实验}
+\Head{一、实验内容}
+\Num{1.}{学习使用 GD32 单片机的 GPIO 口，利用 GPIO 口实现按键控制、驱动 LED 灯等输入输出功能。}
+\Head{二、实验目的}
+\Num{1.}{掌握 GD32 开发套件使用方法、熟悉开发套件硬件资源；}
+\Num{2.}{掌握 GD32 单片机的软件编程环境、掌握开发套件配置和程序调试方法；}
+\Num{3.}{掌握 GD32 单片机的 GPIO 口的使用方法。}
+\Head{三、实验仪器与器件}
+\noindent\hspace{21bp}兆易创新 GD32F303CBT6 开发套件（4T8003 实训考核套件）
+\Head{四、实验报告}
+\Num{1.}{写出编写的程序}
+\Num{2.}{写出软件调试过程}
+\Num{3.}{描述实验结果}
+\Num{4.}{分析实验中故障原因}
+
+\par\vspace{6bp}
+\begin{RowHead}\setlength{\parindent}{0pt}{\bfseries 实验记录：}\end{RowHead}
+\vspace{-.5bp}
+\begin{RowBody}
+\Sec{1\quad 编写的程序}
+
+本实验使用 4T8003 套件的节点 A，主控为 GD32F303CBT6，系统时钟 120~MHz。LED 和按键的接法查自原理图，见表~1。LED 接成低电平点亮，按键按下时把引脚拉到地。
+
+\TabCap{表~1\quad 节点 A 的 LED 和按键引脚}
+\begin{Tab}{cccc}
+\textbf{器件} & \textbf{引脚} & \textbf{配置} & \textbf{有效电平} \\
+\midrule
+ALED1～ALED4 & PB0～PB3 & 推挽输出 50~MHz & 低电平亮 \\
+AKEY1～AKEY3（丝印 ASW1～ASW3） & PC15、PC14、PC13 & 上拉输入 & 按下读 0 \\
+AKEY4（丝印 ASW4） & PB4 & 上拉输入 & 按下读 0 \\
+\end{Tab}
+
+程序实现四种操作，分别对应 GPIO 的不同用法：
+
+\Item{①}{AKEY1 按住时 ALED1 亮、松开时灭，读取电平；}
+
+\Item{②}{AKEY2 每按一次 ALED2 翻转，读取边沿并消抖；}
+
+\Item{③}{AKEY3 每按一次跑一轮流水灯，直接写 GPIO 位操作寄存器；}
+
+\Item{④}{AKEY4 每按一次 ALED4 翻转，用寄存器方式读输入、写输出。}
+
+每次按键都从串口打印一条记录，并统计这次按下过程中引脚的原始跳变次数，用来检查按键抖动。
+
+\Sub{（1）LED 驱动：初始化}
+
+PB3、PB4 上电后默认是 JTAG 引脚，初始化时先关闭 JTAG、保留 SWD，这两个引脚才能作普通 IO，同时保留调试器下载功能。
+
+\begin{Code}
+/*!
+    \brief      使能时钟，把 PB0~PB3 配成推挽输出，默认全灭
+*/
+void LED_Init(void)
+{
+    uint8_t i;
+
+    rcu_periph_clock_enable(LED_CLK);
+    rcu_periph_clock_enable(RCU_AF);
+
+    /* 关闭 JTAG、保留 SWD，释放 PB3、PB4、PA15 */
+    gpio_pin_remap_config(GPIO_SWJ_SWDPENABLE_REMAP, ENABLE);
+
+    for(i = 0U; i < LED_NUM; i++){
+        gpio_bit_set(LED_PORT, LED_PIN(i));     /* 先置高，避免切换瞬间闪一下 */
+        gpio_init(LED_PORT, GPIO_MODE_OUT_PP, GPIO_OSPEED_50MHZ, LED_PIN(i));
+    }
+}
+\end{Code}
+
+\Sub{（2）按键驱动：1~ms 轮询和计时消抖}
+
+\C{KEY_Poll()} 每 1~ms 调用一次。原始电平变化时把计时器清零并累计跳变次数，电平连续稳定 20~ms 才更新按键状态，并在按下时产生一次事件。
+
+\begin{Code}
+void KEY_Poll(void)
+{
+    uint8_t i, raw;
+
+    for(i = 0U; i < KEY_NUM; i++){
+        raw = KEY_ReadRaw(i);
+        if(raw != s_last_raw[i]){
+            s_last_raw[i] = raw;
+            s_timer[i] = 0U;
+            s_edges[i]++;
+        }else if(s_timer[i] < KEY_DEBOUNCE_MS){
+            s_timer[i]++;
+            if((KEY_DEBOUNCE_MS == s_timer[i]) && (raw != s_stable[i])){
+                s_stable[i] = raw;
+                if(raw){
+                    s_bounce[i] = s_edges[i];
+                    if(0U == s_event){
+                        s_event = (uint8_t)(i + 1U);
+                    }
+                }
+                s_edges[i] = 0U;
+            }
+        }
+    }
+}
+\end{Code}
+
+\Sub{（3）主程序}
+
+\begin{Code}
+/* 流水灯：直接写 GPIO 的位操作寄存器，BC 写 1 清零（灯亮），BOP 写 1 置位（灯灭） */
+static void flow_once(void)
+{
+    uint8_t i;
+
+    for(i = 0U; i < LED_NUM; i++){
+        GPIO_BC(LED_PORT) = LED_PIN(i);
+        delay_1ms(FLOW_STEP_MS);
+        GPIO_BOP(LED_PORT) = LED_PIN(i);
+    }
+}
+
+int main(void)
+{
+    uint8_t ev;
+    uint8_t held = 0U;
+
+    systick_config();
+    LED_Init();
+    KEY_Init();
+    USART_Init(115200U);
+    OLED_Init();
+
+    printf("\r\n==== Lab GPIO: GD32F303CBT6 @ %lu Hz ====\r\n", (unsigned long)rcu_clock_freq_get(CK_SYS));
+    printf("AKEY1 hold=ALED1 | AKEY2 toggle ALED2 | AKEY3 flow | AKEY4 toggle ALED4 (reg)\r\n");
+    OLED_ShowString(0U, OLED_LINE0, "Lab GPIO  GD32");
+    OLED_ShowString(0U, OLED_LINE1, "Press AKEY1~4");
+
+    flow_once();
+    printf("boot flow done, RCU_APB2EN=0x%08lX GPIOB_CTL0=0x%08lX GPIOC_CTL1=0x%08lX\r\n",
+           (unsigned long)RCU_APB2EN, (unsigned long)GPIO_CTL0(GPIOB), (unsigned long)GPIO_CTL1(GPIOC));
+
+    while(1){
+        KEY_Poll();
+
+        /* AKEY1：读电平，灯跟着按键走 */
+        if(KEY_IsDown(0U) != held){
+            held = KEY_IsDown(0U);
+            LED_Set(0U, held);
+            report(held ? "KEY1 down" : "KEY1 up", 0U);
+        }
+
+        ev = KEY_GetEvent();
+        if(2U == ev){
+            LED_Toggle(1U);
+            report("KEY2", 1U);
+        }else if(3U == ev){
+            report("KEY3 flow", 2U);
+            flow_once();
+        }else if(4U == ev){
+            /* 寄存器方式：GPIO_ISTAT 读引脚，GPIO_OCTL 异或翻转 PB3 */
+            if(0U == (GPIO_ISTAT(GPIOB) & GPIO_PIN_4)){
+                GPIO_OCTL(GPIOB) ^= GPIO_PIN_3;
+            }
+            report("KEY4 reg", 3U);
+        }
+
+        delay_1ms(1U);
+    }
+}
+\end{Code}
+
+\Sec{2\quad 软件调试过程}
+
+\Item{①}{\textbf{编译。}在 Keil μVision5 中用 Arm Compiler~6 编译，宏定义 \C{USE_STDPERIPH_DRIVER}、\C{GD32F30X_HD}，结果为 0~Error、0~Warning，Flash 占用 12.6~KB，SRAM 占用 2.1~KB。}
+
+\Item{②}{\textbf{下载。}板载调试器经 SWD 接口连接节点 A，识别到 SWD ID 0x2BA01477，目标芯片 GD32F303CBT6，Flash 128~KB、SRAM 32~KB。}
+
+\Item{③}{\textbf{在线调试。}进入 Keil 调试模式，在 \C{KEY_Poll} 入口设置断点并运行，程序停在断点处，见图~1。在命令窗口读取 GPIOB 寄存器（基地址 0x40010C00），读数和配置逐项对应，见表~2。}
+
+\Fig{345bp}{../figures/keil_io.png}{图~1\quad Keil 调试界面，命令窗口显示 GPIOB 寄存器}
+
+\TabCap{表~2\quad 调试器读到的 GPIOB 寄存器}
+\begin{Tab}{llL{235bp}}
+\textbf{寄存器} & \textbf{读数} & \textbf{含义} \\
+\midrule
+GPIOB\_CTL0 & 0x77383333 & PB0～PB3 配置位为 3，推挽输出 50~MHz；PB4 配置位为 8，上下拉输入 \\
+GPIOB\_OCTL & 0x000000DF & 低 4 位为 1，四个 LED 全灭；bit4 为 1，PB4 选择上拉 \\
+GPIOB\_ISTAT & 0x00000EDF & bit4 为 1，AKEY4 处于松开状态 \\
+\end{Tab}
+
+\Item{④}{\textbf{串口观察。}程序上电后打印时钟和 GPIO 配置，原始内容如下。RCU\_APB2EN=0x19 表明 AFIO、GPIOB、GPIOC 的时钟都已打开，GPIOC\_CTL1 高 12 位为 0x888，表明 PC13～PC15 配成了上下拉输入。}
+
+\begin{Code}
+==== Lab GPIO: GD32F303CBT6 @ 120000000 Hz ====
+AKEY1 hold=ALED1 | AKEY2 toggle ALED2 | AKEY3 flow | AKEY4 toggle ALED4 (reg)
+boot flow done, RCU_APB2EN=0x00000019 GPIOB_CTL0=0x77383333 GPIOC_CTL1=0x88844444
+\end{Code}
+
+\Sec{3\quad 实验结果}
+
+上电后 ALED1 到 ALED4 依次点亮一轮，每颗 200~ms。按键功能和预期一致，见图~2、图~3。
+
+\Fig{250bp}{../photos_report/photo1.jpg}{图~2\quad 按住 AKEY1 时 ALED1 点亮}
+
+\Fig{250bp}{../photos_report/photo2.jpg}{图~3\quad 按 AKEY2、AKEY4 后 ALED2、ALED4 保持点亮}
+
+串口记录了每次按键的结果，下面节选前几条。ODR 是 LED 对应的输出位，0 表示亮；LED 一栏依次是 ALED1～ALED4 的状态，1 表示亮。
+
+\begin{Code}
+[   28448 ms] KEY1 down bounce_edges=1 ODR=0x000E LED=1000
+[   36285 ms] KEY1 up bounce_edges=1 ODR=0x000F LED=0000
+[   50491 ms] KEY2 bounce_edges=1 ODR=0x000D LED=0100
+[   52304 ms] KEY2 bounce_edges=1 ODR=0x000F LED=0000
+[   54064 ms] KEY2 bounce_edges=1 ODR=0x000D LED=0100
+[   69543 ms] KEY4 reg bounce_edges=1 ODR=0x0005 LED=0101
+[   85908 ms] KEY3 flow bounce_edges=1 ODR=0x0005 LED=0101
+\end{Code}
+
+\TabCap{表~3\quad 按键记录统计}
+\begin{Tab}{ccc}
+\textbf{按键} & \textbf{按下次数} & \textbf{每次的原始跳变次数} \\
+\midrule
+KEY1 & 1 & 1 \\
+KEY2 & 6 & 1 \\
+KEY3 & 2 & 1 \\
+KEY4 & 2 & 1 \\
+\end{Tab}
+
+一共记录到 11 次按下，每次的原始跳变次数都是 1，LED 翻转次数和按键次数一致。按 1~ms 间隔轮询时未观察到额外跳变。轮询可能漏掉两次采样之间的跳变，因此无法确定抖动持续时间。
+
+\Sec{4\quad 实验中故障原因分析}
+
+本实验功能正常。调试中按下列环节逐项确认，这些也是 GPIO 实验最常见的故障来源：
+
+\Item{（1）}{\textbf{外设时钟。}GPIO 寄存器要在时钟打开后才能写入，串口打印的 RCU\_APB2EN=0x19 确认了时钟已打开。}
+
+\Item{（2）}{\textbf{引脚复用。}PB3 接 ALED4、PB4 接 AKEY4，这两个脚上电默认属于 JTAG。漏掉 \C{gpio_pin_remap_config()} 时 ALED4 和 AKEY4 都会失效，程序把这一步放在 \C{LED_Init()} 开头。}
+
+\Item{（3）}{\textbf{电平极性。}LED 低电平亮、按键按下读 0。初始化时先把输出置高，再切换到输出模式，避免上电瞬间灯闪一下。}
+
+\Item{（4）}{\textbf{按键抖动。}机械触点通常会抖动，一次按下可能被识别成多次，翻转类功能的结果就会错。本次测试中未观察到重复触发。程序保留 20~ms 消抖，以降低短时跳变引起误触发的风险。}
+
+\Item{（5）}{\textbf{阻塞延时。}流水灯运行时主循环停在 \C{delay_1ms()} 里，约 800~ms 内不扫描按键，这段时间按键没有响应。需要立即响应时可改用定时器加状态机，或用外部中断。}
+
+\Item{（6）}{\textbf{OLED 显示被截断。}图~3 屏幕第二行显示 KEY4 reg LED=010，少了最后一位。OLED 每行最多 16 个字符，这条信息有 17 个字符，缓冲区按 16 个字符截断，图~2 的 KEY1 down 同样如此。LED 状态以串口记录为准（LED=0101），和实物一致。把 KEY4 reg 缩短即可解决。}
+\end{RowBody}
+\vspace{-.5bp}
+\begin{RowHead}\setlength{\parindent}{0pt}{\bfseries 实验结论及思考：}\end{RowHead}
+\vspace{-.5bp}
+\begin{RowBody}
+\Sec{实验结论}
+
+本实验完成了 GD32F303CBT6 的基本输入输出：推挽输出驱动 4 个 LED，上拉输入读取 4 个按键，并分别用固件库函数和寄存器两种方式实现。调试器读到的寄存器值和配置逐项一致，串口记录和实物现象一致，程序和硬件工作正常。
+
+通过实验，我熟悉了 Keil 工程配置、编译、下载和断点调试的流程，掌握了时钟使能、模式配置、读写引脚这一套 GPIO 使用步骤。
+
+\Sec{思考}
+
+固件库函数可读性好、移植方便；寄存器操作代码短、执行快，也更能看清硬件在做什么。两者最终都落到同一组寄存器上，所以调试时直接读寄存器是最可靠的判断依据。
+
+按键问题的关键在于，机械触点的抖动是物理现象，软件要用时间判断“稳定”。把扫描放到固定 1~ms 节拍里，主循环不用停下来等待，后面增加其他任务也更方便。
+\end{RowBody}
+\vspace{-.5bp}
+\Review
+\end{document}

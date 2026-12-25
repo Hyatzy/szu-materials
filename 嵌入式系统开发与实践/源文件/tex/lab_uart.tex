@@ -1,0 +1,263 @@
+\input{preamble.tex}
+\begin{document}
+\Cover{串口打印实验}{}{}{}
+\ReportTitle{串口打印实验}
+\Head{一、实验内容}
+\Num{1.}{学习使用 GD32 单片机的串口，通过串口使用 printf 函数来输出打印信息。}
+\Head{二、实验目的}
+\Num{1.}{掌握串口通信的基本工作原理和特点；}
+\Num{2.}{掌握 GD32 单片机的串口的使用方法。}
+\Head{三、实验仪器与器件}
+\noindent\hspace{21bp}兆易创新 GD32F303CBT6 开发套件（4T8003 实训考核套件）
+\Head{四、实验报告}
+\Num{1.}{写出编写的程序}
+\Num{2.}{写出软件调试过程}
+\Num{3.}{描述实验结果}
+\Num{4.}{分析实验中故障原因}
+
+\par\vspace{6bp}
+\begin{RowHead}\setlength{\parindent}{0pt}{\bfseries 实验记录：}\end{RowHead}
+\vspace{-.5bp}
+\begin{RowBody}
+\Sec{1\quad 编写的程序}
+
+节点 A 的 USART2 使用 PB10（TX）和 PB11（RX），经排线连到板载调试器，在电脑上显示为 COM3。程序完成三项功能：把 printf 重定向到串口；用中断和环形缓冲区接收电脑发来的命令，控制 LED 并回复；提供收发校验命令，测试不同波特率下的传输质量。
+
+\Sub{（1）串口初始化和 printf 重定向}
+
+使用 MicroLIB 时，printf 每输出一个字符都会调用 \C{fputc()}，重写这个函数把字符写入发送数据寄存器，就完成了重定向。
+
+\begin{Code}
+/*!
+    \brief      串口初始化：8 位数据、无校验、1 位停止位，打开接收中断
+*/
+void USART_Init(uint32_t baudrate)
+{
+    rcu_periph_clock_enable(DEBUG_GPIO_CLK);
+    rcu_periph_clock_enable(DEBUG_USART_CLK);
+
+    gpio_init(DEBUG_GPIO_PORT, GPIO_MODE_AF_PP, GPIO_OSPEED_50MHZ, DEBUG_TX_PIN);
+    gpio_init(DEBUG_GPIO_PORT, GPIO_MODE_IN_FLOATING, GPIO_OSPEED_50MHZ, DEBUG_RX_PIN);
+
+    usart_deinit(DEBUG_USART);
+    usart_baudrate_set(DEBUG_USART, baudrate);
+    usart_word_length_set(DEBUG_USART, USART_WL_8BIT);
+    usart_parity_config(DEBUG_USART, USART_PM_NONE);
+    usart_stop_bit_set(DEBUG_USART, USART_STB_1BIT);
+    usart_receive_config(DEBUG_USART, USART_RECEIVE_ENABLE);
+    usart_transmit_config(DEBUG_USART, USART_TRANSMIT_ENABLE);
+
+    nvic_irq_enable(DEBUG_USART_IRQ, 1U, 0U);
+    usart_interrupt_enable(DEBUG_USART, USART_INT_RBNE);
+    usart_enable(DEBUG_USART);
+}
+
+/*!
+    \brief      printf 每输出一个字符调用这里（MicroLIB 下生效）
+*/
+int fputc(int ch, FILE *f)
+{
+    (void)f;
+    USART_SendByte((uint8_t)ch);
+    return ch;
+}
+\end{Code}
+
+\Sub{（2）接收中断和环形缓冲区}
+
+中断里只把字节放进缓冲区，主循环再逐字节取出拼成一行。主循环处理命令或打印时，新到的数据也会被保存下来。
+
+\begin{Code}
+/*!
+    \brief      接收中断：把收到的字节放进环形缓冲区
+*/
+void USART2_IRQHandler(void)
+{
+    uint8_t ch;
+    uint16_t next;
+
+    if(RESET != usart_interrupt_flag_get(DEBUG_USART, USART_INT_FLAG_RBNE)){
+        ch = (uint8_t)usart_data_receive(DEBUG_USART);  /* 读数据寄存器顺带清标志 */
+        next = (uint16_t)((s_rx_head + 1U) & (USART_RX_BUF_SIZE - 1U));
+        if(next != s_rx_tail){
+            s_rx_buf[s_rx_head] = ch;
+            s_rx_head = next;
+        }else{
+            s_rx_overflow++;
+        }
+    }
+    /* 溢出错误不清掉会一直进中断 */
+    if(RESET != usart_flag_get(DEBUG_USART, USART_FLAG_ORERR)){
+        (void)usart_data_receive(DEBUG_USART);
+    }
+}
+
+int USART_ReadByte(void)
+{
+    uint8_t ch;
+
+    if(s_rx_tail == s_rx_head){
+        return -1;
+    }
+    ch = s_rx_buf[s_rx_tail];
+    s_rx_tail = (uint16_t)((s_rx_tail + 1U) & (USART_RX_BUF_SIZE - 1U));
+    return ch;
+}
+\end{Code}
+
+\Sub{（3）命令解析和主程序}
+
+命令 1～4 翻转对应 LED，led、status、clk、baud 分别用于设置 LED、查询状态、打印时钟和切换波特率。
+
+\begin{Code}
+int main(void)
+{
+    uint32_t last_beat = 0U;
+
+    systick_config();
+    LED_Init();
+    USART_Init(s_baud);
+    OLED_Init();
+
+    printf("\r\n==== Lab UART: printf over USART2 ====\r\n");
+    print_clock();
+    printf("Send 1~4 to toggle ALED, or: led/status/clk/baud/loop\r\n");
+    OLED_ShowString(0U, OLED_LINE0, "Lab UART 115200");
+    show_oled("Waiting cmd...");
+
+    while(1){
+        if(USART_ReadLine(s_cmd, sizeof(s_cmd)) > 0U){
+            handle(s_cmd);
+        }
+        if((g_ms - last_beat) >= 1000U){
+            last_beat = g_ms;
+            printf("[beat] uptime=%lu s\r\n", (unsigned long)(g_ms / 1000U));
+        }
+    }
+}
+\end{Code}
+
+\Sec{2\quad 软件调试过程}
+
+\Item{①}{\textbf{编译下载。}工程编译结果 0~Error、0~Warning，Flash 占用 14.6~KB，SRAM 占用 2.1~KB。}
+
+\Item{②}{\textbf{在线调试。}在 \C{USART_ReadLine} 入口设断点，命令窗口读取 USART2 寄存器（基地址 0x40004800），见图~1 和表~1。}
+
+\Fig{345bp}{../figures/keil_uart.png}{图~1\quad Keil 调试界面，命令窗口显示 USART2 寄存器}
+
+\TabCap{表~1\quad 调试器读到的 USART2 寄存器}
+\begin{Tab}{llL{235bp}}
+\textbf{寄存器} & \textbf{读数} & \textbf{含义} \\
+\midrule
+USART\_STAT0 & 0x000000C0 & TBE、TC 为 1，发送缓冲区空，发送已完成 \\
+USART\_BAUD & 0x00000209 & 整数部分 32，小数部分 9/16，分频值 32.5625 \\
+USART\_CTL0 & 0x0000202C & UEN、RBNEIE、TEN、REN 为 1，串口、接收中断、发送、接收都已打开 \\
+\end{Tab}
+
+波特率由 APB1 时钟 $f_{\mathrm{APB1}}=60~\mathrm{MHz}$ 分频得到：
+\begin{equation}
+\mathrm{DIV}=\frac{f_{\mathrm{APB1}}}{16B}=\frac{60\,000\,000}{16\times 115\,200}\approx 32.552
+\label{eq:div}
+\end{equation}
+取最接近的 1/16 倍数 32.5625，实际波特率和相对误差为
+\begin{equation}
+B'=\frac{60\,000\,000}{16\times 32.5625}\approx 115\,163~\mathrm{bps},\qquad \frac{B'-B}{B}\approx -0.03\,\%
+\label{eq:baud}
+\end{equation}
+\Item{③}{\textbf{串口验证。}电脑端以 115200 8N1 打开 COM3，收到上电打印的时钟信息，然后发送命令，板子逐条回复。实际收发记录如下：}
+
+\begin{Code}
+==== Lab UART: printf over USART2 ====
+CK_SYS =120000000 Hz
+CK_AHB =120000000 Hz
+CK_APB1=60000000 Hz
+CK_APB2=120000000 Hz
+USART2_BAUD=0x0209 actual=115163 bps
+Send 1~4 to toggle ALED, or: led/status/clk/baud/loop
+\end{Code}
+
+\begin{Code}
+---
+> 1
+OK ALED1=ON
+> 2
+OK ALED2=ON
+> 3
+OK ALED3=ON
+> 4
+OK ALED4=ON
+> status
+uptime=4792 ms baud=115200 LED=1111 overflow=0
+> 1
+OK ALED1=OFF
+> 3
+OK ALED3=OFF
+> led 2 off
+OK ALED2=OFF
+> led 4 off
+OK ALED4=OFF
+> status
+uptime=6425 ms baud=115200 LED=0000 overflow=0
+> clk
+CK_SYS =120000000 Hz
+CK_AHB =120000000 Hz
+CK_APB1=60000000 Hz
+CK_APB2=120000000 Hz
+USART2_BAUD=0x0209 actual=115163 bps
+> foo
+ERR unknown: foo
+\end{Code}
+
+\Sec{3\quad 实验结果}
+
+printf 输出、命令控制 LED、OLED 显示都和预期一致，见图~2。
+
+\Fig{270bp}{../photos_report/photo3.jpg}{图~2\quad 电脑发送命令 1、3 后 ALED1、ALED3 点亮}
+
+为了检验串口本身的可靠性，电脑和板子使用同一个伪随机序列互相校验：板子发送时由电脑比对，电脑发送时由板子比对。各波特率的结果见表~2。
+
+\TabCap{表~2\quad 不同波特率下的单向传输测试}
+\begin{Tab}{cccccc}
+\textbf{设定波特率} & \textbf{BAUD 寄存器} & \textbf{实际波特率} & \textbf{相对误差} & \textbf{板到电脑错误字节} & \textbf{电脑到板错误字节} \\
+\midrule
+9600 & 0x186A & 9600 & +0.00\,\% & 0 / 2048 & 0 / 2048 \\
+19200 & 0x0C35 & 19200 & +0.00\,\% & 0 / 2048 & 0 / 2048 \\
+38400 & 0x061B & 38387 & −0.03\,\% & 0 / 16384 & 0 / 16384 \\
+57600 & 0x0412 & 57581 & −0.03\,\% & 0 / 16384 & 0 / 16384 \\
+115200 & 0x0209 & 115163 & −0.03\,\% & 0 / 16384 & 0 / 16384 \\
+230400 & 0x0104 & 230769 & +0.16\,\% & 0 / 16384 & 0 / 16384 \\
+460800 & 0x0082 & 461538 & +0.16\,\% & 0 / 16384 & 0 / 16384 \\
+921600 & 0x0041 & 923076 & +0.16\,\% & 0 / 16384 & 0 / 16384 \\
+\end{Tab}
+
+从 9600 到 921600~bps，两个方向的错误字节都是 0，环形缓冲区也没有发生溢出。分频产生的波特率误差最大为 0.16\,\%，远小于异步串口通常能容忍的范围，所以传输可靠。
+
+\Sec{4\quad 实验中故障原因分析}
+
+\Item{（1）}{\textbf{回环测试数据错位。}第一版回环测试中，电脑收到的数据和发送的数据几乎全部不同。逐字节比对后发现整体错开了一个字节：命令以回车换行结束，行解析只吃掉回车，残留的换行被当成了第一个数据字节。进入测试前先清空接收缓冲区后，错位消失。}
+
+\Item{（2）}{\textbf{同时收发时数据出错。}电脑和板子同时收发（全双工回环）时，4096 字节中板子收到的数据有 962 字节出错，环形缓冲区溢出计数为 0，而单向测试全部正确。错误在板子接收之前就已经出现，最可能出在板载调试器的 USB 转串口桥上；本次未用逻辑分析仪直接测量线上波形，这一判断还有待验证。实际使用时采用一问一答的半双工方式，就能避开这个问题。}
+
+\Item{（3）}{\textbf{切换波特率后乱码。}电脑和板子切换波特率的时刻要配合，否则下一条命令就会变成乱码。程序在切换后等待 300~ms 再打印确认信息，电脑收到旧波特率下的回复后再切换。}
+
+\Item{（4）}{\textbf{其他常见原因。}波特率、数据位、校验位设置不一致；串口被其他软件占用；printf 未重定向或未勾选 MicroLIB；TX、RX 引脚配置错误。}
+\end{RowBody}
+\vspace{-.5bp}
+\begin{RowHead}\setlength{\parindent}{0pt}{\bfseries 实验结论及思考：}\end{RowHead}
+\vspace{-.5bp}
+\begin{RowBody}
+\Sec{实验结论}
+
+本实验完成了 USART2 的初始化、printf 重定向和中断接收，实现了电脑和单片机之间的命令交互。9600～921600~bps 共 8 档波特率的单向校验全部 0 错误，实际波特率和式~\eqref{eq:div}、式~\eqref{eq:baud} 的计算一致。
+
+\Sec{思考}
+
+串口协议简单、占用引脚少，是嵌入式开发最常用的调试手段。它的限制在于速率较低，而且只能点对点通信，设备较多时要改用 I2C、SPI 或 CAN。
+
+异步串口没有时钟线，收发双方靠约定的波特率保持同步，每个字节都用起始位重新对齐，累积误差只要在一帧之内足够小就能正确接收。本实验的波特率误差都在 0.16\,\% 以内。
+
+接收采用中断加环形缓冲区，比在主循环里查询更可靠：查询方式下主循环一旦忙于其他工作，下一个字节到来时上一个字节就会被覆盖。发送仍用查询，实现简单，代价是打印期间 CPU 要等待；打印量大的程序可以改用 DMA 发送。
+\end{RowBody}
+\vspace{-.5bp}
+\Review
+\end{document}

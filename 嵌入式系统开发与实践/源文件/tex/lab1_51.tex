@@ -1,0 +1,253 @@
+\input{preamble.tex}
+\begin{document}
+\Cover{51 单片机基本 I/O 实验}{}{}{}
+\ReportTitle{实验一\quad 基本 I/O 实验}
+\Head{一、实验要求}
+\Num{1.}{P6.0 口做输出口，编写程序，驱动 P6.0 口连接的 1 个 LED 灯闪烁；}
+\Num{2.}{P6 口做输出口，编写程序，使 P6 口连接的 LED 灯循环点亮；}
+\Num{3.}{P3.4、P3.5 作输入口连接 2 个独立按键，P6.4、P6.5 作输出口连接 2 个 LED 灯。编写程序读取 P3 口的按键状态，按键按下时点亮 P6 口连接的对应 LED 灯，延时显示 1 秒钟。}
+\Head{二、实验目的}
+\Num{1.}{掌握单片机开发实验箱使用方法、熟悉实验箱硬件资源；}
+\Num{2.}{掌握 Keil C251 软件编程环境、掌握实验箱配置和程序烧录方法；}
+\Num{3.}{学习单片机的 I/O 口的使用方法；}
+\Num{4.}{学习延时子程序的编写和使用。}
+\Head{三、实验仪器与器件}
+\noindent\hspace{21bp}STC 大学计划实验箱 9.6
+\Head{四、实验电路}
+实验箱上装有 8 只发光二极管及相应驱动电路，以及 2 个独立按键，见图~1。当 P6 口输出为低电平“0”时 LED 灯点亮，可以通过 P6 口直接进行控制，点亮或者熄灭发光二极管；当按键按下时，对应的 P3 口将产生低电平“0”输入。
+\Fig{290bp}{lab51_media/image1_crop.png}{图~1\quad LED 显示电路和独立按键电路}
+\Head{五、实验说明}
+\Num{1.}{实验箱上所用单片机为 STC32G12K128，相较于传统 8051 单片机，STC32G12K128 单片机提供了更丰富的片内资源与接口。}
+\Num{2.}{\C{"stc32g.h"} 头文件中定义了单片机的特殊功能寄存器和特殊功能位，使用时可翻阅，也可自行定义。}
+\Num{3.}{STC32G12K128 单片机的部分特殊功能寄存器位于扩展 RAM 区域，访问这些特殊功能寄存器，需先将特殊功能寄存器 \C{P_SW2} 的最高位设置为 1，才可对这些特殊功能寄存器进行正常读写。}
+\Num{4.}{STC32G12K128 单片机的 IO 端口相较于传统的 8051 单片机有了较明显的功能提升。其 IO 口有四种模式，第一种为通用 IO 口模式，即传统 8051 单片机 IO 口；第二种为推挽模式，即高电平与低电平均可提供一定强电流；第三种模式为高阻模式，即输入和输出均为高阻抗；第四种模式为开漏模式，低电平下可通过强电流，而高电平需外部提供。通过配置 PxM1 和 PxM0 两个寄存器对应的位即可实现端口的四种模式的转换：}
+\TabCap{表~1\quad Pn.x 口工作模式配置}
+\begin{Tab}{ccc}
+\textbf{PnM1.x} & \textbf{PnM0.x} & \textbf{Pn.x 口工作模式} \\ \midrule
+0 & 0 & 准双向口 \\
+0 & 1 & 推挽输出 \\
+1 & 0 & 高阻输入 \\
+1 & 1 & 开漏输出 \\
+\end{Tab}
+\Head{六、实验框图}
+\par\vspace{4bp}
+\begingroup\centering
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={font=\Small},
+  box/.style={draw,line width=.5bp,minimum height=20bp,inner sep=4bp},arr/.style={-{Stealth[length=5bp]},line width=.5bp}]
+  \node[box,rounded corners=2bp,minimum width=46bp] (a) at (0,0) {开始};
+  \node[box,minimum width=78bp] (b) at (0,36) {设置初始值};
+  \node[box,minimum width=78bp] (c) at (0,72) {设移位次数};
+  \node[box,minimum width=78bp] (d) at (0,112) {数据输出};
+  \node[box,minimum width=78bp] (e) at (0,148) {左移一位};
+  \node[box,minimum width=46bp] (f) at (0,184) {延时};
+  \node[draw,line width=.5bp,diamond,aspect=4,inner sep=1.5bp] (g) at (0,228) {移位次数完成？};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f); \draw[arr] (f)--(g);
+  \draw[arr] (g.west)--++(-22,0)|-(b.west) node[pos=.25,left,font=\Small] {是};
+  \draw[arr] (g.east)--++(22,0)|-(0,92) node[pos=.25,right,font=\Small] {否};
+\end{tikzpicture}\par\vspace{3bp}
+{\Small\bfseries 图~2\quad P6 口循环点灯程序框图}\par\endgroup
+\vspace{4bp}
+\Head{七、实验报告}
+\Num{1.}{写出编写的程序}
+\Num{2.}{写出软件调试过程}
+\Num{3.}{描述实验结果}
+\Num{4.}{分析实验中故障原因}
+
+\par\vspace{6bp}
+\begin{RowHead}\setlength{\parindent}{0pt}{\bfseries 实验记录：}\end{RowHead}
+\vspace{-.5bp}
+\begin{RowBody}
+\Sec{1\quad 编写的程序}
+
+\Sub{（1）P6.0 控制单个 LED 闪烁}
+
+本实验利用 P6.0 输出低电平点亮 LED、高电平熄灭 LED。根据实验箱 LED 驱动电路，还需将 P4.0 置低以打开 LED 公共端。P6 配置为推挽输出，提高输出电平的确定性。
+
+\begin{Code}
+#include "stc32g.h"
+void delay(void)
+{
+    volatile unsigned int i, j;
+    for(i = 0; i < 1000; i++)
+        for(j = 0; j < 500; j++);
+}
+void main(void)
+{
+    P_SW2 |= 0x80;
+    P4M1 &= ~0x01;
+    P4M0 |=  0x01;
+    P4 &= ~0x01;          // 打开LED公共端
+    P6M1 = 0x00;
+    P6M0 = 0xFF;          // P6推挽输出
+    while(1)
+    {
+        P6 = 0xFE;        // P6.0=0，LED亮
+        delay();
+        P6 = 0xFF;        // P6.0=1，LED灭
+        delay();
+    }
+}
+\end{Code}
+
+\Sub{（2）P6 口 8 个 LED 循环点亮}
+
+以 0xFE 作为初始灯码，使最低位为 0、其余位为 1；每次输出后将“0”向高位移动一位，从而实现 8 个 LED 依次循环点亮。
+
+\begin{Code}
+#include "stc32g.h"
+void delay(void)
+{
+    volatile unsigned int i, j;
+    for(i = 0; i < 1000; i++)
+        for(j = 0; j < 500; j++);
+}
+void main(void)
+{
+    unsigned char i;
+    unsigned char led;
+    P_SW2 |= 0x80;
+    P4M1 &= ~0x01;
+    P4M0 |=  0x01;
+    P4 &= ~0x01;
+    P6M1 = 0x00;
+    P6M0 = 0xFF;
+    while(1)
+    {
+        led = 0xFE;
+        for(i = 0; i < 8; i++)
+        {
+            P6 = led;
+            delay();
+            led = (led << 1) | 0x01;
+        }
+    }
+}
+\end{Code}
+
+\Sub{（3）P3.4、P3.5 按键控制 P6.4、P6.5 LED}
+
+T0、T1 分别接 P3.4、P3.5。按键按下时相应输入端为低电平。将 P3.4、P3.5 设置为高阻输入并开启内部上拉，使未按键时输入稳定为高电平；按键按下后，对应 LED 点亮约 1 s。
+
+\begin{Code}
+#include "stc32g.h"
+void delay_1s(void)
+{
+    volatile unsigned int i, j;
+    for(i = 0; i < 2000; i++)
+        for(j = 0; j < 500; j++);
+}
+void main(void)
+{
+    P_SW2 |= 0x80;
+    P4M1 &= ~0x01;
+    P4M0 |=  0x01;
+    P4 &= ~0x01;
+    P6M1 = 0x00;
+    P6M0 = 0xFF;
+    P6 = 0xFF;
+    P3M1 |=  0x30;
+    P3M0 &= ~0x30;       // P3.4、P3.5高阻输入
+    P3PU  |= 0x30;       // 开启内部上拉
+    while(1)
+    {
+        if((P3 & 0x10) == 0)
+        {
+            P6 &= ~0x10; // P6.4 LED亮
+            delay_1s();
+            P6 |= 0x10;
+            while((P3 & 0x10) == 0);
+        }
+        if((P3 & 0x20) == 0)
+        {
+            P6 &= ~0x20; // P6.5 LED亮
+            delay_1s();
+            P6 |= 0x20;
+            while((P3 & 0x20) == 0);
+        }
+    }
+}
+\end{Code}
+
+\Sec{2\quad 软件调试过程}
+
+\Item{①}{在 Keil C251 中建立 STC32G12K128 工程，添加 stc32g.h，分别建立三个 .c 文件保存三个实验程序；每次仅将当前实验文件设置为 Include in Target Build，避免多个 main() 同时参与编译。}
+
+\Item{②}{在 Options for Target 中开启 HEX 文件输出，执行 Build，确认工程为 0 Error、0 Warning 后生成 HEX 文件，再使用 STC-ISP 识别 STC32G12K128 并完成下载。}
+
+\Item{③}{第一个实验初始程序能正常编译和烧录，但 LED 无预期现象。结合实验箱 LED 驱动电路检查后，补充 P4.0 公共端控制，LED 随即实现稳定闪烁。}
+
+\Item{④}{第二个实验最初出现循环过程中多个 LED 同时亮的现象。将 P6 全部配置为推挽输出，并保证每个灯码仅保留一位低电平后，8 个 LED 能够单灯依次循环。}
+
+\Item{⑤}{第三个实验初始出现 LED 自行周期闪烁、按键无响应。检查 T0/T1 输入后，将 P3.4、P3.5 设置为高阻输入并开启内部约 4 kΩ 上拉，未按键时输入稳定为 1，按下时变为 0，按键控制恢复正常。}
+
+\Item{⑥}{调试过程中发现 T1 对应 LED 在熄灭状态下存在极微弱微光。改变 P6 输出模式、统一置高以及调整公共端后微光仍存在，判断为实验箱外围电路的微小漏电/旁路电流造成的“鬼影”，不影响按键逻辑与正常点亮状态的区分。}
+
+\Sub{下载验证记录}
+
+2026 年 11 月 7 日补测时，用 Keil C251 重新编译三个程序，再用 STC-ISP 下载到实验箱复核。编译结果均为 0~Error、0~Warning；下载时选择 STC32G12K128，IRC 频率 24.000~MHz，三次下载均提示“操作成功”，见图~3 和表~2。
+
+\Fig{330bp}{lab51_media/isp.png}{图~3\quad STC-ISP 下载完成界面}
+
+\TabCap{表~2\quad 三个程序的下载与运行结果}
+\begin{Tab}{lcclL{150bp}}
+\textbf{程序} & \textbf{代码长度 / B} & \textbf{下载结果} & \textbf{LED 编号} & \textbf{实测现象} \\ \midrule
+P6.0 单灯闪烁 & 106 & 操作成功 & LED4 & LED4 周期性亮、灭，其余熄灭 \\
+P6 口循环点灯 & 117 & 操作成功 & LED4～LED17 & 依次单独点亮，循环往复 \\
+按键控制 LED & 157 & 操作成功 & LED14、LED15 & 按 T0 时 LED14 亮约 1~s，按 T1 时 LED15 亮约 1~s \\
+\end{Tab}
+
+\Sec{3\quad 实验结果}
+
+\Item{（1）}{P6.0 控制实验：LED 能够按照程序设定的节奏周期性亮、灭，说明 P6.0 输出控制正确。}
+
+\Item{（2）}{P6 循环点灯实验：8 个 LED 按 P6.0 → P6.7 的顺序逐个点亮，循环过程连续、单灯状态清晰。}
+
+\Item{（3）}{按键输入实验：未按键时 P3.4、P3.5 保持高电平；按下 T0 时 P6.4 对应 LED 点亮，按下 T1 时 P6.5 对应 LED 点亮，点亮时间约为 1 s，松开后恢复熄灭状态。}
+
+三个实验均完成了实验指导书规定的基本 I/O 输出、循环移位输出以及按键输入控制功能。
+
+实验箱上 P6.0～P6.7 依次接 LED4、LED11～LED17（见图~1），实物 LED 为绿色。三个程序的运行照片见图~4～图~7，右图为同一位置的 LED 区放大。
+
+\FigPair{215bp}{lab51_media/p1_full.jpg}{(a) 实验箱整体}{lab51_media/p1_zoom.jpg}{(b) LED 区放大}{图~4\quad P6.0 控制单灯，LED4 点亮}
+
+\FigPair{215bp}{lab51_media/p2_full.jpg}{(a) 实验箱整体}{lab51_media/p2_zoom.jpg}{(b) LED 区放大}{图~5\quad P6 口循环点灯，拍摄时 LED13（P6.3）点亮}
+
+\FigPair{215bp}{lab51_media/p3_full.jpg}{(a) 按住 T0}{lab51_media/p3_zoom.jpg}{(b) LED 区放大}{图~6\quad 按住 T0，LED14（P6.4）点亮}
+
+\FigPair{215bp}{lab51_media/p4_full.jpg}{(a) 按住 T1}{lab51_media/p4_zoom.jpg}{(b) LED 区放大}{图~7\quad 按住 T1，LED15（P6.5）点亮}
+
+\Sec{4\quad 实验中故障原因分析}
+
+\Item{（1）}{LED 初始不亮：实验箱的 LED 具有公共端驱动，除 P6 输出灯码外还需正确控制 P4.0。只设置 P6 时，LED 回路未处于预期工作状态。}
+
+\Item{（2）}{流水灯出现多个 LED 同时亮：I/O 口工作模式和输出状态初始化不够明确。将 P6 统一设置为推挽输出，并采用“仅一位为 0”的灯码，可以得到稳定的单灯循环效果。}
+
+\Item{（3）}{按键无响应且 LED 自动闪烁：P3.4、P3.5 输入端在未按键时没有得到稳定高电平，程序持续把低电平判断为按键按下。设置高阻输入并开启内部上拉后，该问题消失。}
+
+\Item{（4）}{熄灭时存在极微弱微光：软件已将 LED 输出端置于明确的关断状态，微光仍可观察到，推测来自实验箱外围共享/驱动电路中的微小漏电或旁路电流。其亮度远低于正常点亮状态，不影响实验功能判断。}
+
+\Item{（5）}{延时误差：本实验采用空循环实现软件延时，其实际时间受系统时钟和编译器生成指令影响，因此“1 s”为近似值。若需要高精度定时，应进一步使用定时器中断。}
+
+\Sec{实验过程记录}
+
+连接与硬件：使用 STC 大学计划实验箱 V9.6，主控为 STC32G12K128；P6.0～P6.7 接 8 路 LED，T0、T1 分别接 P3.4、P3.5，按键按下产生低电平。
+
+编译与下载：Keil C251 编写并 Build 生成 HEX → STC-ISP 选择/识别 STC32G12K128 → 进入 USB 下载模式 → 下载程序 → 观察 LED 与按键现象。
+
+关键寄存器：先执行 P\_SW2 |= 0x80 以允许访问扩展特殊功能寄存器；P6M1/P6M0 用于配置 LED 输出模式；P3M1/P3M0 用于配置按键输入模式；P3PU 用于开启 P3.4、P3.5 内部上拉。
+\end{RowBody}
+\vspace{-.5bp}
+\begin{RowHead}\setlength{\parindent}{0pt}{\bfseries 实验结论及思考：}\end{RowHead}
+\vspace{-.5bp}
+\begin{RowBody}
+本次实验完成了 STC32G12K128 的三项基本 I/O 功能：单路 LED 输出控制、P6 口循环移位点灯以及 P3.4/P3.5 按键输入控制 P6.4/P6.5 LED。通过实际编译、烧录和调试，掌握了 Keil C251 工程建立、HEX 生成及 STC-ISP 下载流程，并理解了实验箱 LED 为低电平有效、按键按下为低电平输入的硬件逻辑。
+
+实验表明，单片机 I/O 的正确使用不仅取决于端口数据值，还取决于端口工作模式、外围驱动电路和输入端上拉状态。推挽输出适合直接驱动 LED；高阻输入配合上拉能够使按键未按下时保持稳定逻辑电平。
+
+本实验使用软件空循环完成延时，方法简单且适合基本 I/O 实验。进一步学习时可使用定时器中断替代软件延时，使主程序无需长时间阻塞，并获得更准确的时间控制。
+
+通过故障排查进一步认识到：调试嵌入式系统时应按“编译结果 → 程序下载 → I/O 模式 → 引脚逻辑 → 外围电路”的顺序逐层检查。软件能够成功下载只说明程序进入芯片，最终硬件现象仍需结合原理图和实际电平共同分析。
+\end{RowBody}
+\vspace{-.5bp}
+\Review
+\end{document}

@@ -1,0 +1,135 @@
+% [INPUT] 实验讲义批阅表、宋体、黑体和 Times New Roman。
+% [OUTPUT] 封面、实验记录、结论及批阅表的 XeLaTeX 命令。
+% [POS] 五份实验共用版式。旧课程设计只复用正文样式。
+% [PROTOCOL]: Update this header on change, then check CLAUDE.md
+% 深圳大学实验报告版式（版心、字号取自课程 Word 模板；字体和层级规则沿用大物实验报告）
+\documentclass{article}
+\usepackage[paperwidth=595.3bp,paperheight=841.9bp,left=89.85bp,right=89.85bp,top=56.7bp,bottom=56.7bp,noheadfoot]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{xeCJK}
+\usepackage{graphicx}
+\usepackage{array,booktabs,multirow}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fvextra}
+\usepackage{url}
+\usepackage{needspace}
+
+% 字体：宋体 + Times New Roman，粗体统一用伪粗，保证字重一致
+\IfFileExists{/Applications/Microsoft Word.app/Contents/Resources/DFonts/Simsun.ttc}{%
+\setmainfont{Times New Roman}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,UprightFont=times.ttf,ItalicFont=timesi.ttf,BoldFont=times.ttf,BoldFeatures={FakeBold=5},BoldItalicFont=timesi.ttf,BoldItalicFeatures={FakeBold=5}]
+\setCJKmainfont{SimSun}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,UprightFont=Simsun.ttc,AutoFakeBold=5]
+\setCJKmonofont{SimSun}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,UprightFont=Simsun.ttc]
+\newCJKfontfamily\heiti{SimHei}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,UprightFont=SimHei.ttf]
+\setmonofont{Consolas}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,UprightFont=Consola.ttf,BoldFont=Consolab.ttf]
+}{%
+\setmainfont{Times New Roman}[Path=C:/Windows/Fonts/,UprightFont=times.ttf,ItalicFont=timesi.ttf,BoldFont=times.ttf,BoldFeatures={FakeBold=5},BoldItalicFont=timesi.ttf,BoldItalicFeatures={FakeBold=5}]
+\setCJKmainfont{SimSun}[Path=C:/Windows/Fonts/,UprightFont=simsun.ttc,AutoFakeBold=5]
+\setCJKmonofont{SimSun}[Path=C:/Windows/Fonts/,UprightFont=simsun.ttc]
+\newCJKfontfamily\heiti{SimHei}[Path=C:/Windows/Fonts/,UprightFont=simhei.ttf]
+\setmonofont{Consolas}[Path=C:/Windows/Fonts/,UprightFont=consola.ttf,BoldFont=consolab.ttf]
+}
+\setmathfont{texgyretermes-math.otf}
+\xeCJKsetup{CJKecglue={\hskip 0.2em plus 0.08em minus 0.02em},CheckSingle=true}
+\xeCJKDeclareCharClass{CJK}{"2460->"2473,"2192,"221A,"FF5E}
+\tracinglostchars=1
+
+\pagestyle{empty}
+\setlength{\parindent}{21bp}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\tolerance=1600
+\widowpenalty=8000
+\clubpenalty=8000
+\binoppenalty=10000
+\relpenalty=10000
+\renewcommand{\normalsize}{\fontsize{10.5bp}{15.6bp}\selectfont}
+\normalsize
+\newcommand{\Small}{\fontsize{9bp}{13bp}\selectfont}
+\setlength{\abovedisplayskip}{4bp}
+\setlength{\belowdisplayskip}{4bp}
+\setlength{\abovedisplayshortskip}{3bp}
+\setlength{\belowdisplayshortskip}{3bp}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4bp}\setlength{\belowdisplayskip}{4bp}%
+  \setlength{\abovedisplayshortskip}{3bp}\setlength{\belowdisplayshortskip}{3bp}}
+
+% 行内标识符：等宽字体，下划线后可断行
+\makeatletter
+\def\UrlBreaks{\do\_\do\/\do\.\do\(\do\)}
+\def\UrlBigBreaks{}
+\makeatother
+\DeclareUrlCommand\C{\def\UrlFont{\fontsize{9.5bp}{15.6bp}\ttfamily}}
+
+% 封面：所有横线起止对齐，由坐标决定
+\newcommand{\CoverLine}[4]{% y, 标签, 起点x, 内容
+  \node[anchor=base west,inner sep=0pt] at (132,#1) {\fontsize{14bp}{14bp}\selectfont\bfseries #2};
+  \draw[line width=.6bp] (#3,#1+2.6)--(463,#1+2.6);
+  \node[anchor=base,inner sep=0pt] at (332,#1) {\fontsize{14bp}{14bp}\selectfont #4};}
+\newcommand{\Cover}[4]{% 项目名, 指导教师, 实验时间, 提交时间
+  \thispagestyle{empty}\mbox{}%
+  \begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+    \begin{scope}[shift={(current page.north west)}]
+      \node[anchor=base,inner sep=0pt] at (297.65,79) {\fontsize{22bp}{22bp}\selectfont\bfseries 深\hspace{.5em}圳\hspace{.5em}大\hspace{.5em}学\hspace{.5em}实\hspace{.5em}验\hspace{.5em}报\hspace{.5em}告};
+      \CoverLine{138}{课程名称：}{202}{嵌入式系统开发与实践}
+      \CoverLine{185}{实验项目名称：}{230}{#1}
+      \CoverLine{232}{学院：}{174}{物理与光电工程学院}
+      \CoverLine{279}{专业：}{174}{光电信息科学与工程}
+      \CoverLine{326}{指导教师：}{202}{#2}
+      \node[anchor=base west,inner sep=0pt] at (132,372.5) {\fontsize{14bp}{14bp}\selectfont\bfseries 报告人：};
+      \draw[line width=.6bp] (188,375.1)--(310,375.1);
+      \node[anchor=base west,inner sep=0pt] at (322,372.5) {\fontsize{14bp}{14bp}\selectfont\bfseries 学号：};
+      \draw[line width=.6bp] (364,375.1)--(463,375.1);
+      \CoverLine{419}{实验时间：}{202}{#3}
+      \CoverLine{466}{实验报告提交时间：}{258}{#4}
+      \node[anchor=base,inner sep=0pt] at (297.65,520) {\fontsize{12bp}{12bp}\selectfont\bfseries 教务处制};
+    \end{scope}
+  \end{tikzpicture}\newpage}
+
+% 章节和层级
+\newcommand{\ReportTitle}[1]{\begin{center}\fontsize{15bp}{20bp}\selectfont\bfseries #1\end{center}\vspace{14bp}}
+\def\LabHeading#1、#2\relax{#1、\ifnum\strcmp{#2}{实验报告}=0\else\hspace{15bp}\fi#2}
+\newcommand{\Head}[1]{\par\vspace{10bp}\noindent{\heiti\fontsize{12bp}{16bp}\selectfont\LabHeading#1\relax}\par\nopagebreak\vspace{1bp}}
+\newcommand{\Num}[2]{\par\noindent\hangindent=39bp\hangafter=1\hspace*{21bp}\makebox[18bp][l]{#1}#2\par\vspace{2bp}}
+\newcommand{\Sec}[1]{\par\vspace{6bp}\noindent{\fontsize{11bp}{15.6bp}\selectfont\bfseries #1}\par\nobreak\vspace{1bp}\nobreak}
+\newcommand{\Sub}[1]{\par\vspace{3bp}\noindent{\bfseries #1}\par\nobreak}
+% 分点：序号与正文起点对齐，续行悬挂；可再嵌一级
+\newcommand{\Item}[2]{\par\noindent\hangindent=21bp\hangafter=1\makebox[21bp][l]{#1}#2\par}
+\newcommand{\SubItem}[2]{\par\noindent\hangindent=42bp\hangafter=1\hspace*{21bp}\makebox[21bp][l]{#1}#2\par}
+% 思考题：题目顶格，回答“答：”缩进 21bp，答案分点再缩进
+\newcommand{\Q}[1]{\par\vspace{3bp}\noindent\hangindent=21bp\hangafter=1 {\bfseries #1}\par\nobreak}
+\newcommand{\Ans}[1]{\par\noindent\hangindent=21bp\hangafter=0 #1\par}
+\newcommand{\AnsItem}[2]{\par\noindent\hangindent=42bp\hangafter=1\hspace*{21bp}\makebox[21bp][l]{#1}#2\par}
+
+% 图、表：图题在下、表题在上，题注加粗
+\newcommand{\Fig}[3]{\par\vspace{5bp}\begingroup\centering\includegraphics[width=#1]{#2}\par\nobreak\vspace{3bp}{\Small\bfseries #3}\par\endgroup\vspace{5bp}}
+\newcommand{\FigPlaceholder}[1]{\par\vspace{5bp}\begingroup\centering{\color{red}\bfseries 【待插入照片】}\par\vspace{3bp}{\Small\bfseries #1}\par\endgroup\vspace{5bp}}
+\newcommand{\TabCap}[1]{\par\vspace{5bp}\begingroup\centering{\Small\bfseries #1}\par\endgroup\nobreak\vspace{2bp}\nobreak}
+\newcommand{\TabEnd}{\par\vspace{5bp}}
+\newenvironment{Tab}[1]{\begingroup\centering\Small\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4bp}\begin{tabular}{#1}\toprule}{\bottomrule\end{tabular}\par\endgroup\TabEnd}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% 程序和串口记录
+\DefineVerbatimEnvironment{Code}{Verbatim}{fontsize=\fontsize{8bp}{10.2bp}\selectfont,breaklines=true,breakanywhere=true,breaksymbolleft={},frame=leftline,framerule=.6bp,framesep=5bp,xleftmargin=6bp,baselinestretch=1}
+\AfterEndEnvironment{Code}{\par\vspace{4bp}}
+
+% 模板的表格：每一行一个框，跨页时每页都是封闭的框
+\tcbset{szurow/.style={enhanced,breakable,sharp corners,boxrule=0pt,frame hidden,colback=white,interior hidden,
+  left=5.4bp,right=5.4bp,top=3bp,bottom=4bp,boxsep=0pt,before skip=0pt,after skip=0pt,width=\linewidth,
+  overlay={\draw[line width=.5bp] (frame.south west) rectangle (frame.north east);},
+  before upper={\setlength{\parindent}{21bp}\normalsize}}}
+\newtcolorbox{RowHead}{szurow,unbreakable,before={\par\Needspace{306bp}\noindent}}
+\newtcolorbox{RowBody}{szurow}
+
+% 直接使用课程讲义末页的批阅表和备注栏。
+\newcommand{\Review}{%
+  \par\noindent\ifnum\strcmp{\jobname}{lab1_51}=0
+  \includegraphics[width=\linewidth]{review-51.pdf}%
+  \else\includegraphics[width=\linewidth]{review-gd.pdf}\fi\par}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+
+% 一张图两幅：左右等高，各带小标题
+\newcommand{\FigPair}[6]{\par\vspace{5bp}\begingroup\centering
+  \begin{tabular}{@{}c@{\hspace{14bp}}c@{}}\includegraphics[height=#1]{#2} & \includegraphics[height=#1]{#4}\\[2bp]{\Small #3} & {\Small #5}\end{tabular}\par\nobreak\vspace{3bp}{\Small\bfseries #6}\par\endgroup\vspace{5bp}}
